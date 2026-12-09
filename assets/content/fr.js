@@ -10,8 +10,8 @@ window.ORY4_CONTENT.fr = {
       { k: 'De quoi s’agit-il', t: 'Remplacer les tables de préparation par des tables élévatrices W400, plus confortables et plus sûres pour les opérateurs.' },
       { k: 'Pourquoi maintenant', t: 'La première mission a échoué sur l’organisation, pas sur la technique : 14 frictions, une seule cause.' },
       { k: 'Ce qui change', t: 'Ce dispositif pose le cadre qui manquait : gouvernance nommée, accès préparé, standards opposables, double validation.' },
-      { k: 'Ce qu’on demande', t: 'Approuver six décisions, arbitrer cinq points de stratégie d’équipe, figer les points ouverts avant signature.' },
-      { k: 'Ce que ça vaut', t: 'Tout se joue avant le jour J.' }
+      { k: 'Ce qu’on demande', t: 'Approuver six décisions et arbitrer cinq points de stratégie d’équipe avant le premier jour.' },
+      { k: 'Ce que ça vaut', t: 'Une cadence de 40 à 50 tables par semaine, zéro table en service sans PV signé.' }
     ],
     fig: [
       { n: '40–50', l: 'tables / semaine, terminées et validées' },
@@ -19,12 +19,12 @@ window.ORY4_CONTENT.fr = {
       { n: '2', l: 'intérimaires démontage, appelés au jalon' },
       { n: '6 + 5', l: 'décisions à approuver · points à arbitrer' }
     ],
-    kpiTitle: 'Sept indicateurs de suivi',
+    kpiTitle: 'Neuf indicateurs de suivi',
     kpiCols: ['Indicateur', 'Cible', 'Suivi'],
     stakesTitle: 'Quatre enjeux, quatre risques si on ne fait rien',
     askKicker: 'Décision attendue',
     askTitle: 'Ce qu’on vous demande aujourd’hui',
-    askBody: 'Approuver six décisions, arbitrer cinq points de stratégie d’équipe, figer les points ouverts avant signature. Le détail de chaque point est dans l’onglet Dossier complet.',
+    askBody: 'Approuver six décisions et arbitrer cinq points de stratégie d’équipe avant le premier jour. Le détail de chaque point est dans l’onglet Dossier complet.',
     toWork: 'Passer à l’outil de travail'
   },
 
@@ -173,7 +173,7 @@ window.ORY4_CONTENT.fr = {
     workflowTag: 'Workflow bloquant',
     step1: { q: 'Étape 1 — Contrôle interne Marchmont', crit: 'Binôme remplit la checklist · Manager contrôle et signe', nogo: 'NO-GO si non conforme → correction immédiate, aucune demande' },
     step2: { q: 'Étape 2 — Validation Amazon', crit: 'PV Ops + Safety + IT, chacun son volet', nogo: 'NO-GO si un bloc manque → table « Non validé — Ne pas utiliser »' },
-    kpiTitle: 'Sept indicateurs',
+    kpiTitle: 'Neuf indicateurs',
     kpiHeaders: ['Indicateur', 'Cible', 'Suivi'],
     kpiRows: [
       ['Cadence hebdomadaire', '40–50 / sem.', 'Terminées, validées, en attente'],

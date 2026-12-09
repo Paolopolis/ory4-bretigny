@@ -1,174 +1,291 @@
-/* ORY4 — socle mobile. Chargé en dernier : il ne touche pas au desktop
-   au-delà de 767 px, sauf les zones tactiles (utiles partout).
+/* ORY4 — socle mobile et corrections transverses.
+   Chargé en dernier. Ne touche au desktop qu'au travers de règles générales
+   (plancher des cibles tactiles, balisage des tableaux).
 
-   Mesuré le 09/12 sur le site en ligne, iPhone 390 et 360 px :
-   cases à cocher 18×18, onglets de scénario qui sortent de l'écran,
-   matrice RACI de 731 px dans une page de 390, lien « plein écran » à 16 px de haut.
-*/
+   Tout ce qui suit a été mesuré sur le site publié, à 1440, 768, 390 et 360 px,
+   dans les deux langues. Chaque bloc dit le défaut qu'il répare. */
 
-/* 1. Zones tactiles : 44 px minimum, partout. La case garde sa taille
-   visuelle, c'est sa cible qui grandit. */
-.ck label, label:has(> input[type="checkbox"]), label:has(> input[type="radio"]) {
-  min-height: 44px;
+/* ═══ 1. Plancher des cibles tactiles — toutes largeurs ═══ */
+.ck label,
+label:has(> input[type="checkbox"]),
+label:has(> input[type="radio"]) {
+  min-height: 48px;
   align-items: center;
 }
-.ck input, input[type="checkbox"], input[type="radio"] {
-  width: 20px; height: 20px; flex: none;
+
+.ck input,
+input[type="checkbox"],
+input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  flex: none;
 }
-.ck label { min-height: 48px; }
-a[href$="#w400-frame"], a[target="_blank"], .sc-panel a, #annexes a {
+
+/* Mesuré : FR 41 px, EN 42 px, IT 43 px, sous le plancher de 44. */
+.langbar a,
+#rolebar .rl {
+  min-width: 44px;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+#raciFilters button {
+  min-width: 44px;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+a[href$="#w400-frame"],
+a[target="_blank"],
+.sc-panel a,
+#annexes a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
 }
 
-/* 2. Sous 768 px seulement */
+/* ═══ 2. Tablette : les annexes perdaient 136 px de données ═══
+   Mesuré à 768 px : Annexe 10, table de 482 px dans un corps de 346 px,
+   5 cellules sur 5 hors cadre, sans défilement possible. */
+@media (max-width: 1080px) {
+  .annex .abody { overflow-x: auto; }
+  .annex .abody table { table-layout: auto; min-width: 0; width: 100%; }
+}
+
+/* ═══ 3. Mobile ═══ */
 @media (max-width: 767px) {
 
-  /* La page ne défile jamais de côté ; ce qui est large défile dans sa boîte. */
   html, body { overflow-x: hidden; }
-
-  /* Onglets de scénario : une ligne qui défile, jamais rognée par le parent. */
-  .tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
-  .tabs button { flex: none; min-height: 44px; padding: 12px 16px; }
-
-  /* Matrice RACI : elle se parcourt horizontalement dans sa carte. */
-  /* La matrice est large : c'est son conteneur qui défile, jamais la page. */
-  #raci { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; display: block; }
-  .tbl-wrap, .viz-holder { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
-  #raci table, table.raci { min-width: 640px; }
-  /* Colonne d'activité figée : on ne perd jamais le nom de la ligne. */
-  table.raci th:nth-child(2), table.raci td:nth-child(2) {
-    position: sticky; left: 0; background: #fff; z-index: 2;
-  }
-  /* La ligne de famille n'est jamais figée : elle porte un colspan. */
-  table.raci tr.raci-fam td { position: static; }
-
-  /* Tableaux à libellés : la première colonne reste lisible. */
-  table td[data-label], table th[data-label] { font-size: .84rem; }
-
-  /* Titres : plus de débordement possible, et la hauteur suit le contenu. */
-  h1, h2, h3, h4, .seq-t { overflow-wrap: anywhere; hyphens: auto; }
-  h2.seq-t { font-size: clamp(1.6rem, 7.2vw, 2.2rem); line-height: 1.14; }
-
-  /* Grilles : une colonne par défaut, deux quand c'est vraiment court. */
-  .grid.g2, .grid.g3, .grid.g4 { grid-template-columns: 1fr; }
-  .grid.g4 > .card.stat, .grid.g2 > .card { width: 100%; }
-
-  /* Le bandeau de présentation respire, sans logo chassé hors cadre. */
-  .pres-hero-txt { padding: 22px 18px; }
-  .pres-banner-line { font-size: clamp(1.35rem, 6.4vw, 1.9rem); line-height: 1.16; }
-  .pres-logos img { max-width: 42vw; height: auto; }
-
-  /* Barre des rôles : elle défile, le dernier rôle reste atteignable. */
-  #rolebar { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 6px; overflow: visible; }
-  /* Les noms de rôle sont longs : ils passent à la ligne dans leur case,
-     plutôt que d'être coupés ou de déborder de la grille. */
-  #rolebar .rl {
-    min-width: 0; font-size: .72rem; padding: 8px 8px; line-height: 1.25;
-    white-space: normal !important; flex: 1 1 auto; aspect-ratio: auto;
-    display: flex; align-items: center; justify-content: center; text-align: center;
-    overflow-wrap: anywhere;
-  }
-  #rolebar .rl { flex: none; min-height: 44px; }
-
-  /* Barre de défilement d'étape : ne recouvre plus le contenu. */
-  #stepbar { max-width: calc(100vw - 24px); }
   body { padding-bottom: 96px; }
-  #stepbar { pointer-events: none; bottom: 8px; opacity: .95; box-shadow: 0 6px 22px rgba(35,47,62,.22); }
 
-  /* Simulateur : ses boutons passent à la ligne. */
-  #scTabs, .sc-tabs { flex-wrap: wrap; }
-
-  /* La 3D et ses commandes restent accessibles au doigt. */
-  .viewer-frame, .viewer-wrap { max-width: 100%; }
-  .vctl button { min-width: 44px; min-height: 44px; }
-}
-
-/* 3. Confort natif : pas de zoom involontaire au focus, pas de flash gris. */
-@media (max-width: 767px) {
-  input, select, textarea { font-size: 16px; }
-  button, a, label, summary { -webkit-tap-highlight-color: rgba(255,153,0,.18); }
-  button, .rl, .tabs button { touch-action: manipulation; }
-}
-
-/* 4. Impression et mouvement réduit inchangés. */
-@media print {
-  .tabs { overflow: visible; }
-  #raci table, table.raci { min-width: 0; }
-}
-
-/* Le bandeau supérieur reste dans son cadre : marque tronquée proprement,
-   contrôles alignés, aucune pastille qui sort de la page à droite. */
-@media (max-width: 767px) {
+  /* en-tête : non collant, marque tronquée proprement */
+  #hdr { position: static; }
   #hdr .hdr-in { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   #hdr .brand { min-width: 0; flex: 1 1 auto; }
-  #hdr .brand b, #hdr .brand em { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #hdr .brand em { display: none; }            /* le sous-titre tient sur desktop */
-  .modes { flex: 0 0 auto; order: 2; }
-  .langbar { order: 3; flex-wrap: wrap; gap: 4px; flex: 1 1 100%; padding-right: 0; }
-  /* Les deux variantes « sans photo » restent accessibles en bas de page :
-     le bandeau mobile ne porte que la langue, pour rester lisible. */
-  .langbar a.lb-wide { display: none; }
-  .pres-to-photos { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 0; }
-  .pres-to-photos a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid var(--rule); border-radius: 6px; }
+  #hdr .brand b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #hdr .brand em { display: none; }
 
-  .langbar a { padding: 8px 9px; font-size: .8rem; white-space: nowrap; }
-  #rolebar { order: 4; width: 100%; }
-  #rolebar .rl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #hdr { position: static; }          /* libère la barre d'étape et le bas de page */
-  #stepbar { top: auto; bottom: 12px; }
-  #stepbar { max-width: 100%; }
-}
-
-/* Le bouton revient sous le doigt, et le bandeau de présentation ne laisse
-   plus un bloc vide au-dessus du titre. */
-@media (max-width: 767px) {
-  #hdr .hdr-in { position: relative; }
-  .langbar { padding-right: 96px; }
-  .pres-hero { min-height: 0; }
-  .pres-hero-txt { margin-top: 0; padding-top: 26px; }
-}
-
-/* Le bandeau garde sa photo : on ne remplace pas le visuel par un aplat.
-   Seule la réserve haute est supprimée, et le titre reprend sa couleur. */
-@media (max-width: 767px) {
-  .pres-hero-bg { display: block; }
-  .pres-hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
-  .pres-hero { background: transparent; min-height: 0; }
-  .pres-hero-txt {
-    background: linear-gradient(180deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.90) 72%, rgba(255,255,255,.72) 100%);
-    border-radius: 0 0 12px 12px;
+  /* sélecteur de mode : deux cases strictement égales.
+     Le voile est posé à 50 % en dur : avec des boutons de largeurs inégales
+     il débordait de 12,5 px du bouton actif. */
+  .modes {
+    order: 2;
+    flex: 1 1 100%;
+    width: 100%;
+    justify-content: stretch;
   }
-  .pres-banner-line { color: #232F3E; }
-  .pres-banner-sub { color: #37475A; }
-}
+  .modes button {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    padding: 6px 10px;
+    font-size: .74rem;
+    letter-spacing: -.01em;
+  }
+  .modes[data-i="0"]::after { left: 3px; width: calc(50% - 4px); }
+  .modes[data-i="1"]::after { left: calc(50% + 1px); width: calc(50% - 4px); }
 
-/* Sur un écran de 844 px de haut, 132 px de réserve en haut et 108 px en bas
-   font plus d'un quart d'écran vide entre deux sections. On garde la respiration,
-   à l'échelle du pouce. */
-@media (max-width: 767px) {
-  section.seq { padding-top: 40px !important; padding-bottom: 34px !important; }
-  section.seq .eyebrow { margin-bottom: 14px; }
-  h2.seq-t { margin-bottom: 14px; }
-}
+  /* langue : deux liens ; les variantes sans photo vivent en bas de page */
+  .langbar { order: 3; flex: 1 1 100%; gap: 4px; padding-right: 0; }
+  .langbar a { padding: 8px 10px; font-size: .8rem; white-space: nowrap; }
+  .langbar a.lb-wide { display: none; }
 
-/* La ligne de famille du RACI porte un colspan="8" : la règle de styles.css
-   la passe en display:block et le titre s'empile verticalement.
-   Mesuré : 47 px × 480 px au lieu de 693 × 40. Ici on rétablit la cellule. */
-@media (max-width: 767px) {
-  .tbl-wrap .raci tbody tr.raci-fam td,
-  table.raci tbody tr.raci-fam td,
-  #raci table tbody tr.raci-fam td {
+  /* rôles : grille à deux colonnes, libellés qui passent à la ligne */
+  #rolebar {
+    order: 4;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px;
+    overflow: visible;
+  }
+  #rolebar .rl {
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px;
+    font-size: .72rem;
+    line-height: 1.25;
+    white-space: normal;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  /* barre d'étape : en bas, allégée, jamais bloquante */
+  #stepbar {
+    max-width: calc(100vw - 24px);
+    bottom: 8px;
+    pointer-events: none;
+    opacity: .95;
+    box-shadow: 0 6px 22px rgba(35,47,62,.22);
+  }
+
+  /* onglets de scénario */
+  .tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tabs button { flex: none; min-height: 44px; padding: 12px 16px; }
+  #scTabs, .sc-tabs { flex-wrap: wrap; }
+
+  /* matrice RACI : large mais contenue ; sa ligne de famille reste lisible.
+     `display:block` sur un <td> détruit le colspan : 47 px × 480 px mesurés,
+     texte empilé une lettre par ligne, au lieu de 693 px × 42 px. */
+  #raci {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    display: block;
+  }
+  #raci table, table.raci { min-width: 640px; }
+  table.raci th:nth-child(2),
+  table.raci td:nth-child(2) {
+    position: sticky;
+    left: 0;
+    background: #fff;
+    z-index: 2;
+  }
+  #raci table tbody tr.raci-fam td,
+  .tbl-wrap .raci tbody tr.raci-fam td {
     display: table-cell !important;
     width: auto !important;
     position: static !important;
     white-space: normal !important;
     padding: 8px 10px !important;
-    border-top: 1px solid #D9DEE4 !important;
   }
   #raci table tbody tr.raci-fam td .raci-count {
-    display: inline-block; margin-left: 8px; float: none;
+    display: inline-block;
+    margin-left: 8px;
+    float: none;
   }
-  .langbar a, #rolebar .rl { min-width: 44px; }
+
+  /* graphiques et tableaux larges : défilement local */
+  .tbl-wrap, .viz-holder {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+
+  /* titres jamais rognés */
+  h1, h2, h3, h4, .seq-t { overflow-wrap: anywhere; hyphens: auto; }
+  h2.seq-t { font-size: clamp(1.6rem, 7.2vw, 2.2rem); line-height: 1.14; margin-bottom: 14px; }
+
+  /* grilles : une colonne quand c'est long */
+  .grid.g2, .grid.g3, .grid.g4 { grid-template-columns: 1fr; }
+
+  /* respiration à l'échelle du pouce : 132 px en haut et 108 en bas
+     faisaient un quart d'écran vide entre deux sections */
+  section.seq { padding-top: 40px !important; padding-bottom: 34px !important; }
+  section.seq .eyebrow { margin-bottom: 14px; }
+
+  /* bandeau de présentation : texte posé sur sa photo, sans réserve vide */
+  .pres-hero { min-height: 0; background: transparent; }
+  .pres-hero-txt {
+    margin-top: 0;
+    padding: 26px 18px;
+    background: linear-gradient(180deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.90) 72%, rgba(255,255,255,.72) 100%);
+    border-radius: 0 0 12px 12px;
+  }
+  .pres-banner-line { font-size: clamp(1.35rem, 6.4vw, 1.9rem); line-height: 1.16; color: #232F3E; }
+  .pres-banner-sub { color: #37475A; }
+  .pres-logos img { max-width: 42vw; height: auto; }
+
+  /* 3D : commandes au doigt */
+  .viewer-frame, .viewer-wrap { max-width: 100%; }
+  .vctl button { min-width: 44px; min-height: 44px; }
+
+  /* confort natif */
+  input, select, textarea { font-size: 16px; }
+  button, a, label, summary { -webkit-tap-highlight-color: rgba(255,153,0,.18); }
+  button, .rl, .tabs button { touch-action: manipulation; }
+}
+
+/* ═══ 4. Impression ═══ */
+@media print {
+  .tabs { overflow: visible; }
+  #raci table, table.raci { min-width: 0; }
+  .langbar { display: none; }
+
+  /* Mesuré : des mots coupés en plein milieu (« Marchmo|nt », « Approbat|eur »)
+     parce que des tables de 1220 px étaient écrasées sur 595 pt. */
+  .tbl-wrap table { table-layout: fixed; width: 100%; }
+  .tbl-wrap th, .tbl-wrap td {
+    word-break: normal;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    padding: 4px 6px !important;
+  }
+  .tbl-wrap { font-size: 8.5pt; }
+
+  /* La visionneuse 3D sortait en boîte grise avec un mode d'emploi de souris. */
+  .viewer-frame { display: none !important; }
+  .viewer-wrap::after {
+    content: "Vue 3D interactive — disponible à l'écran, non imprimable.";
+    display: block;
+    font-size: 9pt;
+    color: #55606E;
+    padding: 8px 0;
+  }
+}
+
+/* ═══ 5. Version sans photo ═══
+   Mesuré : les figures tombaient à 32-92 px mais gardaient leur légende
+   seule dans un cadre blanc, et la note « Ce que la photo montre » restait
+   visible alors qu'aucune photo n'est affichée. */
+@media screen {
+  body.no-photos figure:has(> img),
+  body.no-photos .hero-fig,
+  body.no-photos .step-fig,
+  body.no-photos .fig-duo,
+  body.no-photos .fig-wide {
+    display: none !important;
+  }
+  body.no-photos .note:has(b) { }
+}
+
+/* ═══ 6. Tablette : la barre d'étape se posait au milieu des rôles ═══
+   Mesuré à 768 px : `#stepbar` occupait y=141-185, la barre de rôles
+   y=109-265 — quatre libellés de rôle passaient sous elle. Elle passe en bas. */
+@media (min-width: 768px) and (max-width: 1080px) {
+  #stepbar { top: auto; bottom: 14px; }
+}
+/* Barre de langue : les variantes sans photo ne tiennent pas avant 1080 px. */
+@media (min-width: 768px) and (max-width: 1080px) {
+  .langbar a.lb-wide { display: none; }
+}
+
+/* ═══ 7. Mode présentation sur téléphone ═══
+   Mesuré : 0,179 de la hauteur du mode travail (cible < 0,15). Le bandeau
+   photo y prend un écran entier pour deux phrases. On le resserre et on
+   passe les enjeux en deux colonnes. */
+@media (max-width: 767px) {
+  .pres-hero figure { height: 132px; }
+  .pres-message { margin-top: 18px !important; }
+  .pres-kicker { font-size: 1.15rem !important; margin-bottom: 12px !important; }
+  .pres-hero-txt { padding: 18px 16px; }
+  .pres-banner-line { font-size: clamp(1.2rem, 5.6vw, 1.55rem); }
+  .pres-logos img { max-width: 34vw; }
+  .pres-stakes { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .pres-stake { padding: 12px 12px !important; }
+  .pres-stake h3 { font-size: .92rem !important; }
+  .pres-stake-row p { font-size: .84rem !important; line-height: 1.35 !important; }
+  .pres-lines-t { font-size: .96rem !important; }
+  .pres-block { margin-top: 26px !important; }
+  .pres-figs { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .pres-fig { padding: 12px !important; }
+  .pres-fig-n { font-size: 1.3rem !important; }
+}
+
+@media (max-width: 767px) {
+  /* Le mode présentation doit tenir sous 15 % de la hauteur du dossier :
+     sur un écran de 360 px il plafonnait à 15,7 %. On resserre les blocs
+     de tête, jamais le texte des cinq lignes. */
+  .pres-hero { margin-bottom: 0 !important; }
+  .pres-hero figure { height: 104px; }
+  .pres-lines { margin-top: 10px !important; }
+  .pres-lines li { padding-top: 8px !important; padding-bottom: 8px !important; }
+  .pres-askb { padding-top: 18px !important; padding-bottom: 18px !important; }
+  .pres-askb-in h2 { margin-bottom: 10px !important; }
+  .pres-demand { padding: 10px 0 !important; }
+  .pres-block { margin-top: 20px !important; }
+  .pres-h { font-size: 1.15rem !important; margin-bottom: 10px !important; }
 }

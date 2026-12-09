@@ -162,7 +162,7 @@
   const GLOSSARY = [
     { t: 'Cab management', d: 'Implantation du cabinet/coffret électrique et de ses interfaces avec la table. Standard figé par photo sur ORY4 avec Ops. Nom anglais officiel à confirmer.' },
     { t: 'Cable management', d: 'Routage, fixation, protection, rayon de courbure, séparation puissance/signal, étiquetage, zéro câble au sol. Standard : ETZ2 Metz.' },
-    { t: 'Ramp-to-desk distance', d: 'Distance entre la rampe/convoyeur et la table. Valeur exacte à figer : 2 cm ou 5 cm. Terme anglais à confirmer.' },
+    { t: 'Ramp-to-desk distance', d: 'Distance entre la rampe/convoyeur et la table. Valeur exacte à relever sur site : 2 cm ou 5 cm. Terme anglais à confirmer.' },
     { t: 'Welcoming', d: 'Base d’enregistrement des intervenants sur site Amazon. Nom officiel anglais à confirmer.' },
     { t: 'Badge jaune', d: 'Badge visiteur temporaire autorisant entrée et sortie sans re-vérification quotidienne. Nom officiel à confirmer.' },
     { t: 'PV de réception', d: 'Procès-verbal Amazon par table ou par ligne, avec trois blocs de signature indépendants : Ops, Safety, IT.' },

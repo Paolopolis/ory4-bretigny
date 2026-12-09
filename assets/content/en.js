@@ -14,7 +14,7 @@ window.ORY4_CONTENT.en = {
       { k: 'What it is about', t: 'Replace the preparation tables with W400 lifting tables, more comfortable and safer for operators.' },
       { k: 'Why now', t: 'The first mission failed on organization, not on technique: 14 frictions, one single cause.' },
       { k: 'What changes', t: 'This setup provides the missing frame: named governance, prepared access, enforceable standards, dual validation.' },
-      { k: 'What is asked', t: 'Approve six decisions, arbitrate five team strategy points, freeze open points before signature.' },
+      { k: 'What is asked', t: 'Approve six decisions and arbitrate five team strategy points before day one.' },
       { k: 'What it is worth', t: 'Everything is decided before day one.' }
     ],
     fig: [
@@ -23,12 +23,12 @@ window.ORY4_CONTENT.en = {
       { n: '2', l: 'dismantling temporary staff, called at the milestone' },
       { n: '6 + 5', l: 'decisions to approve · points to arbitrate' }
     ],
-    kpiTitle: 'Seven tracking indicators',
+    kpiTitle: 'Nine tracking indicators',
     kpiCols: ['Indicator', 'Target', 'Tracking'],
     stakesTitle: 'Four stakes, four risks if we do nothing',
     askKicker: 'Decision expected',
     askTitle: 'What we ask you today',
-    askBody: 'Approve six decisions, arbitrate five team strategy points, freeze open points before signature. The detail of each point is in the Full file tab.',
+    askBody: 'Approve six decisions and arbitrate five team strategy points before day one. The detail of each point is in the Full file tab.',
     toWork: 'Switch to the work tool'
   },
 
@@ -205,7 +205,6 @@ window.ORY4_CONTENT.en = {
   s12: {
     title: 'Decisions, site rules and annexes',
     lead: 'The enforceable site rules, the annexes the field team needs, the glossary and answers to common questions.',
-    freezeTitle: 'Points to freeze before signature',
     freeze: [
       { t: '"Cab management" terminology', d: 'Confirm "cabinet layout / cabinet management" with the Amazon ORY4 business team.' },
       { t: 'Ramp-to-table distance', d: 'Freeze the exact value: 2 cm or 5 cm.' },
@@ -262,8 +261,8 @@ window.ORY4_CONTENT.en = {
     brand: 'ORY4 · Bretigny',
     brandSub: 'Marchmont × Amazon: W400 lifting tables',
     modeGroup: 'Display mode',
-    presentation: 'Presentation',
-    work: 'Full file',
+    presentation: 'Summary',
+    work: 'Full dossier',
     rolebarLabel: 'Reading',
     all: 'Everyone',
     top: 'Top management',
@@ -809,7 +808,7 @@ window.ORY4_CONTENT.en = {
     },
     {
       "t": "Ramp-to-desk distance",
-      "d": "Distance between the ramp or conveyor and the table. Exact value to freeze: 2 cm or 5 cm. English term to be confirmed."
+      "d": "Distance between the ramp or conveyor and the table. Exact value to record on site: 2 cm or 5 cm. English term to be confirmed."
     },
     {
       "t": "Welcoming",
@@ -873,7 +872,7 @@ window.ORY4_CONTENT.en = {
     },
     {
       "t": "Ramp-to-table distance",
-      "d": "Freeze the exact value: 2 cm or 5 cm."
+      "d": "Record the exact value: 2 cm or 5 cm."
     },
     {
       "t": "Official \"welcoming\" name",
@@ -1282,7 +1281,7 @@ window.ORY4_CONTENT.en = {
   "Ce qui change": "What changes",
   "Une cadence de 40 à 50 tables par semaine, 8 personnes en binômes, 2 intérimaires dédiés au démontage, et un cadre écrit avec les trois départements Amazon.": "A pace of 40 to 50 tables per week, held by 8 people in pairs. Two temporary staff handle dismantling, and a written frame binds the three Amazon departments.",
   "Ce qu’on demande": "What is asked",
-  "Approuver six décisions, arbitrer cinq points de stratégie d’équipe, figer les points ouverts avant signature.": "Approve six decisions, arbitrate five team strategy points, freeze open points before signature.",
+  "Approuver six décisions, arbitrer cinq points de stratégie d’équipe, figer les points ouverts avant signature.": "Approve six decisions and arbitrate five team strategy points before day one.",
   "Ce que ça vaut": "What it is worth",
   "Zéro table en service sans validation, 100 % de conformité au standard ETZ2, et un planning tenu au lieu d’être repris.": "Zero table in service without validation, 100% compliance with the ETZ2 standard, and a schedule met instead of reworked.",
   "Sécurité": "Safety",
@@ -1310,7 +1309,7 @@ window.ORY4_CONTENT.en = {
   "Badges nominatifs, contacts Ops / Safety / IT, ETZ2 Metz comme référence unique, double validation, stratégie d’équipe, revue hebdomadaire avec CR sous 24 h.": "Named badges, Ops / Safety / IT contacts, ETZ2 Metz as the single reference, dual validation, team strategy, weekly review with minutes within 24 h.",
   "Arbitrer cinq points de stratégie d’équipe": "Arbitrate five team strategy points",
   "Déclencheur d’appel des intérimaires, nombre, répartition avant leur arrivée, critère de bascule, coût cible.": "When to call in temporary staff, how many, split before their arrival, switch criterion, target cost.",
-  "Figer les points ouverts avant signature": "Freeze open points before signature",
+  "Figer les points ouverts avant signature": "Settle the open values before day one",
   "Distance rampe-table (2 ou 5 cm), terminologie, noms officiels, dates de déploiement et coût cible.": "Ramp-to-table distance (2 or 5 cm), terminology, official names, deployment dates and target cost.",
   "Quatre chiffres clés": "Four key figures",
   "tables par semaine, terminées et validées": "tables per week, completed and validated",

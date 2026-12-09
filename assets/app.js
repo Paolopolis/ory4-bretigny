@@ -213,7 +213,7 @@
     ['Outillage et équipements', 'Qui fournit quoi (périmètre Marchmont / Amazon)', 'Outils disponibles et conformes', 'Les deux', 'Les deux'],
     ['Cab management', 'Photo de référence ORY4 confirmée par Ops', 'Table conforme', 'Ops / Marchmont', 'Amazon Ops'],
     ['Cable management', 'Référence ETZ2 Metz + photos', 'Câblage conforme ETZ2', 'IT / Marchmont', 'IT + Ops'],
-    ['Distance rampe-table', 'Valeur exacte à figer (2 cm ou 5 cm)', 'Mesure conforme', 'Ops / Marchmont', 'Amazon'],
+    ['Distance rampe-table', 'Valeur à relever sur site (2 cm ou 5 cm)', 'Mesure conforme', 'Ops / Marchmont', 'Amazon'],
     ['Emplacements des tables', 'Plan d’implantation', 'Tables aux emplacements approuvés', 'Ops / Marchmont', 'Amazon'],
     ['Hauteurs d’étagères', 'Valeur attendue', 'Étagères conformes', 'Ops / Marchmont', 'Amazon'],
     ['Alimentation / IT', 'Points et raccordements définis', 'Alimentation et connectivité vérifiées', 'IT / Marchmont', 'IT'],
@@ -911,6 +911,21 @@
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
       $$('.reveal').forEach(n => io.observe(n));
     } else { $$('.reveal').forEach(n => n.classList.add('in')); }
+  }
+
+
+  /* Impression : sans défilement préalable, `loading="lazy"` laissait des
+     cadres vides à la place des photos (mesuré : 3 images sur 9). On force
+     le chargement et on attend la décode avant de rendre la main. */
+  function preparerImpression() {
+    const images = Array.prototype.slice.call(document.images);
+    images.forEach(i => { i.loading = 'eager'; });
+    return Promise.all(images.map(i => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())));
+  }
+  window.addEventListener('beforeprint', preparerImpression);
+  if (window.matchMedia) {
+    const mq = window.matchMedia('print');
+    if (mq.addEventListener) mq.addEventListener('change', e => { if (e.matches) preparerImpression(); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

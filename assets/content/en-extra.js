@@ -116,6 +116,21 @@
     'Propreté': 'Cleanliness',
     'Cab management ORY4': 'ORY4 cab management',
 
+    'La distance rampe-table n’est pas encore décidée (2 cm ou 5 cm). Tant qu’elle ne l’est pas, aucun binôme ne doit appliquer une valeur « au jugé » : le tableau est signé item par item.':
+      'The ramp-to-table distance is not decided yet (2 cm or 5 cm). Until it is, no pair may apply a guessed value: the table is signed item by item.',
+    'Sur le poste.': 'On the workstation.'
+,
+
+    'Tant qu’elle ne l’est pas, aucun binôme ne doit appliquer une valeur « au jugé » : le tableau est signé item par item.':
+      'Until it is decided, no pair may apply a guessed value: the table is signed item by item.'
+,
+
+    'Arrêter les valeurs encore ouvertes': 'Settle the values still open',
+    'À arbitrer.': 'To be decided.',
+    'La distance rampe-table n’est pas encore décidée (2 cm ou 5 cm).':
+      'The ramp-to-table distance is not decided yet (2 cm or 5 cm).'
+,
+
     /* restes signalés par la revue desktop */
     'Oui': 'Yes',
     '/ j': '/ day',
