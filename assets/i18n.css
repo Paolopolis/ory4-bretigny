@@ -1,0 +1,89 @@
+/* ORY4 — localisation et variantes. Ne modifie rien d'autre que la langue et
+   la présence des photographies. La palette, les effets et les composants
+   restent ceux de styles.css / presentation.css. */
+
+/* Variante sans photo : les photographies disparaissent, les logos,
+   icônes, schémas SVG et la 3D restent. */
+body.no-photos img:not([src$=".svg"]) {
+  display: none !important;
+}
+
+/* Le bandeau de présentation garde son texte : on retire seulement son fond
+   photographique, jamais sa mise en page. */
+body.no-photos .pres-hero-bg {
+  display: none !important;
+}
+body.no-photos .pres-hero {
+  background: #232F3E !important;
+}
+
+/* Les figures ne doivent pas laisser un bloc vide haut quand leur image
+   disparaît : on retire la boîte, pas sa légende. */
+body.no-photos figure:has(> img[src$=".jpg"]),
+body.no-photos figure:has(> img[src$=".png"]) {
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+
+/* Section sans texte client : retirée du flux, l'ancre reste valide. */
+.hidden-by-content {
+  display: none !important;
+}
+
+/* Étiquette de variante dans le bandeau supérieur : discrète, sans icone. */
+.langbar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-left: auto;
+  font-size: 14px;
+}
+.langbar a {
+  color: inherit;
+  text-decoration: none;
+  padding: 8px 10px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 4px;
+}
+.langbar a[aria-current="true"] {
+  background: #FF9900;
+  border-color: #FF9900;
+  color: #232F3E;
+  font-weight: 700;
+}
+@media print { .langbar { display: none; } }
+
+/* Petits écrans : la barre de rôle et la matrice défilent dans leur propre
+   boîte, elles ne poussent plus la page. Règle déjà présente pour d'autres
+   composants dans styles.css ; ici c'est le filet des contrôles ajoutés. */
+#rolebar, .langbar { max-width: 100%; }
+@media (max-width: 767px) {
+  #rolebar { overflow-x: auto; -webkit-overflow-scrolling: touch; flex-wrap: nowrap; }
+  #hdr .hdr-in { flex-wrap: wrap; }
+}
+
+/* La matrice RACI garde ses colonnes lisibles : elle défile dans sa boîte,
+   jamais dans la page. */
+.tbl-wrap:has(> table.raci), #raci { overflow-x: auto; max-width: 100%; }
+
+/* Seule la barre de rôles défile ; au-delà de 1024 px elle se replie à la
+   ligne pour que le dernier rôle reste atteignable sans défilement. */
+#rolebar { flex-wrap: wrap; row-gap: 6px; }
+
+/* Le chiffre qui ne vient pas du texte client ne peut pas passer pour une
+   donnée : mention imposée en grand, pas une note de bas de figure. */
+.hypothese {
+  display: inline-block;
+  font-size: .95rem;
+  font-weight: 700;
+  color: #8A5A00;
+  background: #FFF6E5;
+  border: 1px solid #E8C88C;
+  border-radius: 4px;
+  padding: 4px 10px;
+  margin-bottom: 14px;
+}
+@media print { .hypothese { font-size: 10pt; } }

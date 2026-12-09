@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>W 400 · 1600 × 600 × 24 — vue éclatée</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#161d26; --ink2:#4c5765; --line:#d8dee5; --bg:#eaeef2;
+    --accent:#c8452a; --panel:rgba(255,255,255,.93);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px}
+  #scene{position:fixed;inset:0;display:block;transition:filter .45s ease}
+  body.focused #scene{filter:blur(7px) saturate(.85) brightness(1.04)}
+  #fg{position:fixed;inset:0;display:block;pointer-events:none;opacity:0;
+    transition:opacity .45s ease;z-index:1}
+  body.focused #fg{opacity:1}
+  .mono{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace}
+  .panel{position:absolute;background:var(--panel);backdrop-filter:blur(10px);
+    border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(22,29,38,.09)}
+
+  #hdr{top:16px;left:16px;max-width:420px;padding:12px 15px}
+  #hdr h1{margin:0 0 3px;font-size:16px;font-weight:800;letter-spacing:-.02em}
+  #hdr .sub{font-size:11.5px;color:var(--ink2);line-height:1.4}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .chip{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+    padding:3px 8px;border-radius:20px;background:#edf0f3;color:var(--ink2)}
+  .chip.hot{background:#fbeae5;color:var(--accent)}
+
+  #controls{left:16px;bottom:16px;width:430px;padding:11px 13px}
+  .row{display:flex;align-items:center;gap:8px}
+  .row + .row{margin-top:8px}
+  button{font-family:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);
+    border-radius:8px;padding:7px 11px;font-size:12.5px;font-weight:600;cursor:pointer;
+    transition:background .15s,transform .06s}
+  button:hover{background:#f4f6f8}
+  button:active{transform:translateY(1px)}
+  button.primary{background:var(--ink);color:#fff;border-color:var(--ink);min-width:96px}
+  #steps{flex:1;display:flex;gap:3px}
+  #steps button{flex:1;padding:7px 0;font-size:11px;color:var(--ink2)}
+  #steps button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:4px;border-radius:2px;
+    background:linear-gradient(90deg,var(--accent) var(--pct,0%),#dde3e9 var(--pct,0%));outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;
+    border-radius:50%;background:#fff;border:2px solid var(--ink);cursor:grab;
+    box-shadow:0 1px 4px rgba(0,0,0,.18)}
+  input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;
+    background:#fff;border:2px solid var(--ink);cursor:grab}
+  .val{min-width:112px;text-align:right;font-size:11.5px;font-weight:600}
+  label.tgl{font-size:11px;color:var(--ink2);display:flex;align-items:center;gap:4px;cursor:pointer}
+  input[type=checkbox]{accent-color:var(--accent);width:13px;height:13px}
+
+  #instr{right:16px;bottom:16px;width:330px;padding:12px 14px;max-height:44vh;overflow:auto}
+  #stepno{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+  #stitle{font-size:15.5px;font-weight:800;margin:5px 0 4px;line-height:1.25}
+  #sdesc{font-size:12px;line-height:1.5;color:var(--ink2);margin:0 0 9px}
+  #torques{list-style:none;margin:0 0 9px;padding:0;display:flex;flex-direction:column;gap:4px}
+  #torques li{display:flex;justify-content:space-between;gap:8px;align-items:baseline;
+    background:#f5f7f9;border:1px solid var(--line);border-radius:7px;padding:5px 9px;font-size:11px}
+  #torques li b{white-space:nowrap;color:var(--accent);font-size:12px}
+  #warn{border-left:3px solid var(--accent);background:#fbeeeb;border-radius:5px;
+    padding:7px 9px;font-size:11px;line-height:1.45;margin-bottom:8px}
+  #warn.hidden{display:none}
+  #specs{font-size:10.5px;color:var(--ink2);border-top:1px solid var(--line);padding-top:7px}
+  #specs div{display:flex;justify-content:space-between;gap:8px;padding:1.5px 0}
+  #specs span:last-child{text-align:right}
+
+  .labels{position:absolute;inset:0;pointer-events:none;z-index:3}
+  .label{font-size:11px;line-height:1.25;color:var(--ink)}
+  .label b{display:block;font-size:11.5px;font-weight:700}
+  .label span{display:block;font-size:9.5px;color:var(--ink2);font-weight:500}
+  .label.focus b{color:var(--accent)}
+  .leader{fill:none;stroke:#8d99a6;stroke-width:1;stroke-dasharray:3 3;opacity:.7}
+  .leader.focus{stroke:var(--accent);opacity:1;stroke-dasharray:none}
+
+  #hint{position:absolute;bottom:16px;right:370px;font-size:10px;color:#78838f;
+    background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+
+  #load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);
+    font-size:13px;color:var(--ink2);z-index:50;transition:opacity .4s}
+  #load.gone{opacity:0;pointer-events:none}
+
+  /* ---- vue dédiée à une pièce ---- */
+  #veil{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;
+    background:radial-gradient(circle at 50% 46%, rgba(234,238,242,0) 38%, rgba(226,231,236,.72) 78%);
+    transition:opacity .45s ease}
+  body.focused #veil{opacity:1}
+  body.focused #hdr{opacity:.35;transition:opacity .4s}
+  body.focused #controls{opacity:.35;transition:opacity .4s}
+  body.focused #instr{display:none}
+  body.focused .labels{opacity:0;transition:opacity .3s}
+
+  #detail{position:fixed;right:16px;top:16px;width:340px;padding:14px 16px;z-index:6;
+    background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--line);
+    border-radius:12px;box-shadow:0 10px 34px rgba(22,29,38,.14);
+    transform:translateY(-12px) scale(.97);opacity:0;pointer-events:none;
+    transition:opacity .34s ease, transform .34s cubic-bezier(.2,.9,.25,1)}
+  body.focused #detail{transform:none;opacity:1;pointer-events:auto}
+  #detail .kicker{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+  #detail h2{margin:5px 0 2px;font-size:17px;font-weight:800;letter-spacing:-.01em}
+  #detail .grp{font-size:11px;color:var(--ink2);margin-bottom:11px}
+  #detail dl{margin:0 0 11px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:11.5px}
+  #detail dt{color:var(--ink2)}
+  #detail dd{margin:0;text-align:right;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:600}
+  #detail .sub{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--ink2);margin:11px 0 6px;border-top:1px solid var(--line);padding-top:10px}
+  #detail .hw{font-size:11px;line-height:1.45;padding:6px 9px;background:#f5f7f9;
+    border:1px solid var(--line);border-radius:7px;margin-bottom:5px}
+  #detail .hw b{color:var(--accent)}
+  #detail .hintline{font-size:10.5px;color:var(--ink2);margin:10px 0 0;font-style:italic}
+  #detail .close{margin-top:12px;width:100%;background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  @media (max-width:620px){
+    #hdr{max-width:none;right:16px}
+    #controls{width:auto;right:16px}
+    #instr{bottom:104px;left:16px;right:16px;width:auto;max-height:34vh}
+    #hint,.labels{display:none}
+  }
+  @media (min-width:621px) and (max-width:980px){
+    #instr{width:290px}
+    #hint{display:none}
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<canvas id="fg"></canvas>
+<div class="labels" id="labels"></div>
+<div id="veil"></div>
+<div id="load">Chargement du modèle W400…</div>
+
+<aside id="detail" aria-live="polite">
+  <div class="kicker">Pièce isolée</div>
+  <h2 id="dname">—</h2>
+  <div class="grp" id="dgroup"></div>
+  <dl id="dprops"></dl>
+  <div class="sub">Visserie de cette liaison</div>
+  <div id="dhw"></div>
+  <p class="hintline">Glisser pour tourner · molette pour zoomer · <span class="mono">Échap</span> pour revenir</p>
+  <button class="close" id="dclose">← Revenir à l'ensemble</button>
+</aside>
+
+<div class="panel" id="hdr">
+  <h1>W 400 — Workbench réglable en hauteur</h1>
+  <div class="sub">WFI 400-16060-01 · plateau stratifié 1 600 × 600 × 24 mm · notice Rev 02</div>
+  <div class="chips">
+    <span class="chip hot mono">400-16060-01</span>
+    <span class="chip mono">400 kg</span>
+    <span class="chip mono">700 – 1 150 mm</span>
+    <span class="chip">&lt; 70 dB(A)</span>
+  </div>
+</div>
+
+<div class="panel" id="controls">
+  <div class="row">
+    <button id="play" class="primary">⏸ Pause</button>
+    <div id="steps" role="group" aria-label="Étapes de montage"></div>
+    <label class="tgl"><input type="checkbox" id="loop" checked> Boucle</label>
+  </div>
+  <div class="row">
+    <input type="range" id="t" min="0" max="1000" value="0" aria-label="Niveau d'éclatement">
+    <span class="val mono" id="tval">0 % · assemblé</span>
+  </div>
+</div>
+
+<aside class="panel" id="instr" aria-live="polite">
+  <div id="stepno">Étape 1 / 8</div>
+  <div id="stitle"></div>
+  <p id="sdesc"></p>
+  <ul id="torques"></ul>
+  <div id="warn" class="hidden"></div>
+  <div id="specs">
+    <div><span>Référence</span><span class="mono">400-16060-01</span></div>
+    <div><span>Plateau</span><span class="mono">1600 × 600 × 24 mm</span></div>
+    <div><span>Chant ABS</span><span class="mono">2 mm</span></div>
+    <div><span>Hauteur</span><span class="mono">700 – 1 150 mm</span></div>
+    <div><span>Course</span><span class="mono">450 mm</span></div>
+    <div><span>Charge maximale</span><span class="mono">400 kg</span></div>
+    <div><span>Alimentation</span><span class="mono">230 V ±10 % · 50 Hz</span></div>
+    <div><span>Service</span><span class="mono">10 % · 2 min continu max</span></div>
+  </div>
+</aside>
+
+<div id="hint">Glisser : orbite · Molette : zoom · Clic droit : déplacer</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { Exploder, Labels, Picker } from './explode.js';
+
+/* Chemins ajustés pour l'intégration : le GLB et son JSON vivent
+   désormais dans assets/, un dossier AU-DESSUS de ce fichier. */
+const MODEL_DIR = '../';
+const GLB  = MODEL_DIR + 'W400-assemblage.glb';
+const JSOND = MODEL_DIR + 'W400-cotes-et-pivots.json';
+
+/* ═══════════════════════════════════════════════════════════════
+   NOTICE — 8 étapes, couples de la page 5 à 8
+   ═══════════════════════════════════════════════════════════════ */
+/* Les 8 étapes suivent l'ordre des pages 5 à 8. Chaque libellé et chaque couple
+   sont ceux imprimés ; aucune étape n'est ajoutée ni fusionnée. */
+const STEPS = [
+  { no:1, title:"Cadre supérieur — M8×16 ×8 et M6×12 ×4",
+    desc:"M8×16 : 4 par côté, petits trous vers le haut, 24 Nm. M6×12 : 2 par côté, petits trous vers le haut, 6,1 Nm.",
+    torques:[["M8×16 ×8","24 Nm"],["M6×12 ×4","6,1 Nm"]],
+    warn:"Petits trous vers le haut sur les vis M8×16 et M6×12." },
+  { no:2, title:"Glisser le cadre arrière dans les rainures",
+    desc:"Glisser le cadre arrière, vis en place, dans les rainures du cadre supérieur. M8×20 : 1 par côté, 15 Nm. Mettre le bouchon plastique.",
+    torques:[["M8×20 ×2","15 Nm"]], warn:null },
+  { no:3, title:"Consoles latérales — M8×12 ×4",
+    desc:"M8×12 : 2 par côté, 15 Nm.",
+    torques:[["M8×12 ×4","15 Nm"]], warn:null },
+  { no:4, title:"Consoles et cadres — M8×20 et TRX",
+    desc:"M8×20 : 1 par côté, 15 Nm. TRX 6×20 sur le cadre arrière, TRX 5×20 sur le cadre supérieur.",
+    torques:[["M8×20 ×2","15 Nm"],["TRX 6×20 — cadre arrière","4 – 15 Nm"],["TRX 5×20 — cadre supérieur","4 – 15 Nm"]],
+    warn:null },
+  { no:5, title:"Aligner et centrer le plateau",
+    desc:"Aligner le plateau sur le cadre supérieur. La bride des consoles doit être à l'extérieur du plateau. Centrer le plateau entre les colonnes.",
+    torques:[], warn:"Ne jamais soulever la table par le plateau : le poids du bâti." },
+  { no:6, title:"Boutons et câbles — TRX 5×20 et TRX 5×50",
+    desc:"Boutons-poussoirs, câble bouton-poussoir A1, câble moteur 1, câble moteur 2. TRX 5×20 : 2 pièces. TRX 5×50 : 2 pièces.",
+    torques:[["TRX 5×20 ×2","4 – 15 Nm"],["TRX 5×50 ×2","4 – 15 Nm"]],
+    warn:"Brancher les câbles entre l'unité de commande des actionneurs et le boîtier avant la prise secteur." },
+  { no:7, title:"Brancher le câble d'alimentation",
+    desc:"Insérer le câble d'alimentation dans l'unité de contrôle. Vérifier que la table est de niveau.",
+    torques:[], warn:"Table sur 230 V~ ±10 %, 50 Hz. Câbles électriques intacts avant mise sous tension." },
+  { no:8, title:"Régler les pieds et remettre à zéro",
+    desc:"Ajuster les pieds si nécessaire. Remise à zéro : maintenir le bouton bas jusqu'en bas, relâcher, rappuyer environ 5 s jusqu'au clic du boîtier.",
+    torques:[],
+    warn:"Service intermittent 10 % : 6 min par heure, 2 min continu maximum. Usage intérieur. Dégagement ≥ 120 mm." }
+];
+
+/* nom lisible par groupe GLB */
+const GROUP_LABELS = {
+  P01:['Plateau stratifié','1600 × 600 × 24 mm'],
+  P02:['Cadre supérieur','rails rainurés'],
+  P03:['Cadre arrière ouvert','emboîté dans les lumières'],
+  P04:['Traverse basse perforée','2 grilles de 7 × 3'],
+  P05L:['Console gauche','M8×12 · M8×20'],
+  P05R:['Console droite','M8×12 · M8×20'],
+  P06L:['Colonne extérieure gauche','plaques de glissement'],
+  P06R:['Colonne extérieure droite','plaques de glissement'],
+  P07L:['Profil intérieur gauche','télescopique'],
+  P07R:['Profil intérieur droit','télescopique'],
+  P08L:['Semelle et patins gauche','mise à niveau'],
+  P08R:['Semelle et patins droite','mise à niveau'],
+  P09L:['Actionneur gauche','actionneur électrique'],
+  P09R:['Actionneur droit','actionneur électrique'],
+  P10:['Boîtier de commande','TRX 5×50'],
+  P11:['Commande manuelle','câble A1'],
+  P12A:['Fixations proches des consoles','lots de vis'],
+  P12B:['Fixations cadre supérieur','lots de vis'],
+  P12C:['Fixations traverse basse','lots de vis']
+};
+const LABELLED = ['P01','P02','P03','P04','P05L','P06L','P07L','P08L','P09L','P10','P11',
+                  'P12A','P12B','P12C'];
+
+/* Les trois groupes P12 rassemblent plusieurs positions de visserie : on les
+   détaille par référence, avec les quantités et couples de la notice. */
+const FASTENER_SPECS = {
+  P12A:{ title:'Fixations proches des consoles', refs:['M8 × 12','M8 × 20'] },
+  P12B:{ title:'Fixations cadre supérieur',      refs:['M8 × 16','TRX 5 × 20'] },
+  P12C:{ title:'Fixations traverse basse',       refs:['M6 × 12','TRX 6 × 20'] }
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   RENDU
+   ═══════════════════════════════════════════════════════════════ */
+const canvas = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#eaeef2');
+scene.fog = new THREE.Fog('#eaeef2', 7, 16);
+
+/* second plan : la pièce isolée, nette, par-dessus le fond flouté */
+const fgCanvas = document.getElementById('fg');
+const fgRenderer = new THREE.WebGLRenderer({canvas: fgCanvas, antialias:true, alpha:true});
+fgRenderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+fgRenderer.setSize(innerWidth, innerHeight);
+fgRenderer.setClearColor(0x000000, 0);
+fgRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+fgRenderer.toneMappingExposure = 1.0;
+fgRenderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const camera = new THREE.PerspectiveCamera(38, innerWidth/innerHeight, .05, 40);
+camera.position.set(3.4, 2.15, 3.9);
+camera.layers.enableAll();   // hors mode isolé, la caméra principale voit tout
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, .68, 0);
+controls.enableDamping = true;
+controls.dampingFactor = .075;
+controls.minDistance = .5;
+controls.maxDistance = 10;
+controls.maxPolarAngle = Math.PI * .56;
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+
+/* le plan net est un second contexte WebGL : il lui faut son propre environnement,
+   une texture de rendu PMREM n'est pas partageable entre deux renderers */
+const pmremFg = new THREE.PMREMGenerator(fgRenderer);
+const envFg = pmremFg.fromScene(new RoomEnvironment(), .04).texture;
+
+const key = new THREE.DirectionalLight('#ffffff', 2.6);
+key.position.set(2.4, 4.2, 2.0);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.left = -1.6; key.shadow.camera.right = 1.6;
+key.shadow.camera.top = 1.6;   key.shadow.camera.bottom = -1.6;
+key.shadow.camera.near = .4;   key.shadow.camera.far = 9;
+key.shadow.bias = -.0005;
+key.shadow.normalBias = .012;
+scene.add(key);
+
+const fill = new THREE.DirectionalLight('#e2ebf4', 1.0);
+fill.position.set(-2.8, 1.8, 1.4);
+scene.add(fill);
+const rim = new THREE.DirectionalLight('#fff3e6', .8);
+rim.position.set(-.4, 1.2, -2.8);
+scene.add(rim);
+scene.add(new THREE.HemisphereLight('#ffffff', '#b6bfc8', .9));
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(16,16),
+  new THREE.ShadowMaterial({color:'#63717f', opacity:.24}));
+floor.rotation.x = -Math.PI/2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const grid = new THREE.GridHelper(10, 40, '#c4cbd3', '#d8dde3');
+grid.material.transparent = true; grid.material.opacity = .45;
+grid.position.y = .001;
+scene.add(grid);
+
+/* ═══════════════════════════════════════════════════════════════
+   CHARGEMENT DU MODÈLE EXACT
+   ═══════════════════════════════════════════════════════════════ */
+const assembly = new THREE.Group();
+scene.add(assembly);
+let ex = null, labels = null, ready = false, DATA = null;
+const parts = [];
+
+/* Découpe un maillage de visserie en îlots connexes : chaque vis devient un
+   objet sélectionnable, avec sa propre boîte englobante donc son propre zoom. */
+function splitIslands(node, groupId){
+  const out = [];
+  const meshes = [];
+  node.traverse(o=>{ if (o.isMesh) meshes.push(o); });
+
+  const parent = node.parent;
+  const world = new THREE.Matrix4();
+  node.updateWorldMatrix(true, true);
+
+  meshes.forEach((m, mi)=>{
+    const geo = m.geometry;
+    const pos = geo.getAttribute('position');
+    if (!pos) return;
+    const idx = geo.getIndex();
+    const triCount = idx ? idx.count/3 : pos.count/3;
+
+    /* union-find sur les sommets partageant une position (tolérance 1e-4 m) */
+    const key = new Map(), rep = [];
+    const vId = new Int32Array(pos.count);
+    for (let i=0;i<pos.count;i++){
+      const k = `${pos.getX(i).toFixed(4)}|${pos.getY(i).toFixed(4)}|${pos.getZ(i).toFixed(4)}`;
+      if (!key.has(k)) key.set(k, i);
+      vId[i] = key.get(k);
+    }
+    const parentUF = new Map();
+    const find = (a)=>{ while (parentUF.get(a) !== a){ parentUF.set(a, parentUF.get(parentUF.get(a))); a = parentUF.get(a); } return a; };
+    const union = (a,b)=>{ a = find(a); b = find(b); if (a!==b) parentUF.set(a,b); };
+    const seen = new Set();
+    for (let t=0;t<triCount;t++){
+      const a = vId[idx ? idx.getX(t*3) : t*3];
+      const b = vId[idx ? idx.getX(t*3+1) : t*3+1];
+      const c = vId[idx ? idx.getX(t*3+2) : t*3+2];
+      [a,b,c].forEach(v=>{ if (!seen.has(v)){ seen.add(v); parentUF.set(v,v); } });
+      union(a,b); union(b,c);
+    }
+
+    /* regroupe les triangles par racine */
+    const buckets = new Map();
+    for (let t=0;t<triCount;t++){
+      const a = vId[idx ? idx.getX(t*3) : t*3];
+      const r = find(a);
+      if (!buckets.has(r)) buckets.set(r, []);
+      buckets.get(r).push(t);
+    }
+    if (buckets.size < 2) return;            // déjà une seule pièce
+
+    let n = 0;
+    buckets.forEach(tris=>{
+      const sub = new THREE.BufferGeometry();
+      const P = [], N = [], UV = [];
+      const nrm = geo.getAttribute('normal'), uv = geo.getAttribute('uv');
+      tris.forEach(t=>{
+        for (let k=0;k<3;k++){
+          const vi = idx ? idx.getX(t*3+k) : t*3+k;
+          P.push(pos.getX(vi), pos.getY(vi), pos.getZ(vi));
+          if (nrm) N.push(nrm.getX(vi), nrm.getY(vi), nrm.getZ(vi));
+          if (uv) UV.push(uv.getX(vi), uv.getY(vi));
+        }
+      });
+      sub.setAttribute('position', new THREE.Float32BufferAttribute(P,3));
+      if (N.length) sub.setAttribute('normal', new THREE.Float32BufferAttribute(N,3));
+      if (UV.length) sub.setAttribute('uv', new THREE.Float32BufferAttribute(UV,2));
+      sub.computeBoundingBox();
+
+      /* matériau PROPRE à l'îlot : sinon le survol d'une vis allume tout le lot */
+      const mesh = new THREE.Mesh(sub, m.material.clone());
+      mesh.castShadow = true; mesh.receiveShadow = true;
+
+      const holder = new THREE.Group();
+      holder.name = `${groupId}#${++n}`;
+      holder.userData = { ...node.userData };
+      holder.add(mesh);
+
+      /* replace l'îlot à sa position d'origine, quel que soit le transform du parent */
+      m.updateWorldMatrix(true, false);
+      const inv = new THREE.Matrix4();
+      if (parent) { parent.updateWorldMatrix(true, false); inv.copy(parent.matrixWorld).invert(); }
+      else inv.identity();
+      world.copy(inv).multiply(m.matrixWorld);
+      holder.applyMatrix4(world);
+      parent.add(holder);
+      out.push(holder);
+    });
+  });
+
+  /* le nœud d'origine ne doit disparaître que s'il a réellement été découpé */
+  if (out.length) node.visible = false;
+  return out;
+}
+
+new GLTFLoader().load(GLB, (gltf)=>{
+  const root = gltf.scene;
+
+  // chaque groupe du GLB est une pièce ; on lui pose sa config d'éclatement
+  root.traverse(o=>{
+    if (o.isMesh){
+      o.castShadow = true;
+      o.receiveShadow = true;
+      if (o.material){
+        o.material = o.material.clone();          // matériau propre à la pièce
+        o.material.envMapIntensity = 1.0;
+      }
+    }
+  });
+
+  assembly.add(root);
+
+  fetch(JSOND).then(r=>r.json()).then(data=>{
+    const groups = data.groupes || {};
+    for (const [id, g] of Object.entries(groups)){
+      let node = root.getObjectByName(id);
+      if (!node) continue;
+      node.userData = {
+        ...node.userData,
+        explode: g.deltaEclatementMm.map(v=>v/1000),
+        stage: g.etapeEclatement ?? 1,
+        shell: false
+      };
+
+      /* Les groupes P12 rassemblent plusieurs vis dans UN seul maillage : on les
+         sépare en îlots pour que chaque vis soit cliquable et ait sa vue dédiée. */
+      if (id.startsWith('P12')){
+        const split = splitIslands(node, id);
+        if (split.length){
+          parts.push(...split);
+          continue;
+        }
+      }
+      parts.push(node);
+    }
+
+    ex = new Exploder(assembly, { parts });
+    labels = new Labels(document.getElementById('labels'), camera, canvas,
+      { margin: innerWidth < 900 ? 20 : 205, gap: 6 });
+
+    for (const id of LABELLED){
+      const node = root.getObjectByName(id);
+      if (!node) continue;
+      const [name, note] = GROUP_LABELS[id];
+      labels.add(node, name, { anchor:[0,0,0], note });
+    }
+
+    /* Un JSON en échec ne doit pas tuer la scène : le modèle reste utilisable,
+       seul le panneau de détail dégrade. */
+    DATA = data || { groupes:{}, visserieNotice:[] };
+    new Picker(canvas, camera, parts, {
+      onHover:(p)=>{ canvas.style.cursor = p ? 'pointer' : ''; }
+      /* pas de onPick ici : la sélection passe par le pointerup avec seuil,
+         sinon un glisser d'orbite déclenche un clic (constat de revue) */
+    });
+
+    ready = true;
+    document.getElementById('load').classList.add('gone');
+    measureSafeZones();                 // les panneaux sont mesurables une fois la scène prête
+    apply(); updateReadout();
+
+    /* point d'entrée de contrôle (vérification / intégration) */
+    window.__W400 = { parts, camera, scene, labels, focusPart, unfocus, measureSafeZones,
+      get focused(){ return focused; } };
+  }).catch(err=>{
+    console.error('JSON non chargé', err);
+    DATA = { groupes:{}, visserieNotice:[] };
+    ready = true;
+    document.getElementById('load').classList.add('gone');
+    apply(); updateReadout();
+  });
+}, undefined, err=>{
+  console.error('GLB non chargé', err);
+  document.getElementById('load').textContent = 'Modèle indisponible : ' + err.message;
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   ZONES DE SÉCURITÉ DES ÉTIQUETTES
+   Labels place les étiquettes en deux colonnes à partir des marges : elle
+   ignore les panneaux flottants. En tournant, une étiquette se retrouve donc
+   posée sur #hdr, #controls ou #instr et devient illisible. On ne réécrit pas
+   Labels : on mesure les rectangles occupés, et après chaque placement on
+   décale verticalement l'étiquette qui tombe dedans, en redessinant son trait
+   de rappel sur la nouvelle position. Faute de déplacement propre, on masque.
+   ═══════════════════════════════════════════════════════════════ */
+const SAFE_PANELS = ['hdr', 'controls', 'instr'];
+const SAFE_PAD = 8;
+let safeRects = [];
+let safeStamp = '';
+
+const rectOf = (node) => {
+  const q = node.getBoundingClientRect();
+  return { l:q.left, t:q.top, r:q.right, b:q.bottom, w:q.width, h:q.height };
+};
+const hits = (a, b) => a.r > b.l && a.l < b.r && a.b > b.t && a.t < b.b;
+function overlapArea(a, b){
+  const w = Math.min(a.r, b.r) - Math.max(a.l, b.l);
+  const h = Math.min(a.b, b.b) - Math.max(a.t, b.t);
+  return w > 0 && h > 0 ? w * h : 0;
+}
+
+function measureSafeZones(){
+  safeRects = [];
+  for (const id of SAFE_PANELS){
+    const el = document.getElementById(id);
+    if (!el) continue;
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < .05) continue;
+    const r = rectOf(el);
+    if (r.w < 1 || r.h < 1) continue;
+    safeRects.push({ l:r.l - SAFE_PAD, t:r.t - SAFE_PAD, r:r.r + SAFE_PAD, b:r.b + SAFE_PAD });
+  }
+  safeStamp = '';
+}
+
+/* #instr change de hauteur à chaque étape (contenu variable) : ses rectangles
+   doivent être relus dès qu'ils changent, pas seulement au redimensionnement. */
+function zonesChanged(){
+  let i = 0;
+  for (const id of SAFE_PANELS){
+    const el = document.getElementById(id);
+    if (!el) continue;
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < .05) continue;
+    const r = rectOf(el);
+    if (r.w < 1 || r.h < 1) continue;
+    const z = safeRects[i++];
+    if (!z) return true;
+    if (Math.abs(z.l - (r.l - SAFE_PAD)) > .5 || Math.abs(z.t - (r.t - SAFE_PAD)) > .5 ||
+        Math.abs(z.r - (r.r + SAFE_PAD)) > .5 || Math.abs(z.b - (r.b + SAFE_PAD)) > .5) return true;
+  }
+  return i !== safeRects.length;
+}
+
+/* le trait de rappel est celui de Labels (même géométrie), mais recalculé sur
+   la position RÉELLE du bloc déplacé, sinon il pointe dans le vide */
+function drawLeader(it){
+  const r = rectOf(it.el);
+  /* le départ se prend sur le bord du bloc le plus proche de l'ancre ; à
+     défaut (ancre au-dessus du bloc), on garde la règle de Labels : côté
+     gauche de l'écran = bloc à gauche, trait vers la droite */
+  const left = it.sx >= r.l && it.sx <= r.r ? (r.l + r.w / 2) < innerWidth / 2 : it.sx > r.r;
+  const ex = left ? r.r + 6 : r.l - 6;
+  const ey = r.t + r.h / 2;
+  const bend = left ? ex + 18 : ex - 18;
+  it.line.setAttribute('d', `M${ex},${ey} L${bend},${ey} L${it.sx},${it.sy}`);
+}
+
+let lastSettle = 0;
+function settleLabels(force){
+  if (!labels || !safeRects.length) return;
+  if (document.body.classList.contains('focused')) return;   // étiquettes déjà masquées
+
+  /* #instr change de hauteur d'une étape à l'autre : on relit les zones AVANT
+     de décider qu'il n'y a rien à faire, sinon un panneau qui vient de grandir
+     est ignoré jusqu'au prochain redimensionnement. */
+
+  const moved = zonesChanged();
+  if (moved) measureSafeZones();
+
+  /* Un tour de fenêtre déplace les étiquettes à chaque image : on borne la
+     passe à ~12 Hz, largement au-dessus du seuil où l'œil voit un retard.
+     `force` court-circuite le plafond (changement d'étape, redimensionnement). */
+  const now = performance.now();
+  if (!force && !moved && now - lastSettle < 80) return;
+
+  /* La clé de cache porte les ancres projetées, la taille de fenêtre ET les
+     rectangles des panneaux : sans les panneaux, une étape plus longue ne
+     change aucune étiquette et la passe se croirait inutile. */
+  const sig = innerWidth + '|' + innerHeight + '|' +
+    safeRects.map(p => Math.round(p.l) + ',' + Math.round(p.t) + ',' + Math.round(p.r) + ',' + Math.round(p.b)).join(';') + '|' +
+    labels.items.map(i => Math.round(i.ly || 0) + ':' + Math.round(i.sy || 0) + ':' + Math.round(i.sx || 0)).join(',');
+  if (sig === safeStamp && !moved && !force) return;
+  safeStamp = sig;
+  lastSettle = now;
+
+  const vh = innerHeight;
+  /* Labels réécrit `display` à chaque image : on ne s'en sert pas pour masquer,
+     sinon la passe suivante annulerait le masquage. `visibility` nous appartient.
+     Les étiquettes masquées restent dans la passe : sans cela, elles ne
+     pourraient jamais réapparaître quand la fenêtre change de taille. Les
+     étiquettes hors champ (display:none posé par Labels) sont ignorées. */
+  const items = labels.items.filter(it => it.el.style.display !== 'none');
+  items.sort((a, b) => ((a.ly || 0) - (b.ly || 0)) || (a.sy - b.sy));
+  const placed = [];
+
+  for (const it of items){
+    const el = it.el;
+    /* la passe précédente ne s'accumule pas : on repart de la position native */
+    el.style.marginTop = '0px';
+    el.style.marginLeft = '0px';
+    let r = rectOf(el);
+    let drawn = false;
+
+    /* Labels gère déjà l'écartement entre étiquettes ; son seul angle mort,
+       c'est le panneau flottant. On ne déplace donc QUE sur conflit de panneau,
+       et le logement choisi doit rester hors panneau ET hors des étiquettes
+       déjà placées — sinon le déplacement crée la collision qu'il évite. */
+    const onPanel = (box) => safeRects.some(p => hits(box, p));
+    const onLabel = (box) => placed.some(p => hits(box, p));
+
+    if (onPanel(r)){
+      /* deux courses par panneau touché : au-dessus, en dessous ; au plus court */
+      const cands = [];
+      for (const p of safeRects){ cands.push(p.t - 1 - r.b); cands.push(p.b + 1 - r.t); }
+      cands.sort((a, b) => Math.abs(a) - Math.abs(b));
+
+      let dy = null;
+      for (const d of cands){
+        const test = { l:r.l, r:r.r, t:r.t + d, b:r.b + d, w:r.w, h:r.h };
+        if (test.t < 6 || test.b > vh - 6) continue;
+        if (onPanel(test) || onLabel(test)) continue;
+        dy = d; break;
+      }
+
+      /* aucun logement vertical : on tente un glissement horizontal, à gauche
+         ou à droite du panneau — la colonne d'étiquettes est un point de
+         départ, pas une contrainte absolue */
+      if (dy === null){
+        const hcands = [];
+        for (const p of safeRects){ hcands.push(p.l - 1 - r.r); hcands.push(p.r + 1 - r.l); }
+        hcands.sort((a, b) => Math.abs(a) - Math.abs(b));
+        let dx = null;
+        for (const d of hcands){
+          const test = { l:r.l + d, r:r.r + d, t:r.t, b:r.b, w:r.w, h:r.h };
+          if (test.l < 6 || test.r > innerWidth - 6) continue;
+          if (onPanel(test) || onLabel(test)) continue;
+          dx = d; break;
+        }
+        if (dx !== null){
+          el.style.marginLeft = dx.toFixed(1) + 'px';
+          r = rectOf(el);
+          drawLeader(it);
+          it.__dy = 1;                       // force le retracé du trait à chaque image
+          drawn = true;
+        }
+      }
+
+      if (dy === null && !drawn){
+        /* aucun logement propre : on prend la moindre gêne, puis on masque si
+           l'étiquette reste à moitié recouverte — une étiquette illisible ne
+           vaut pas mieux qu'une étiquette absente */
+        let best = null, bestA = Infinity;
+        for (const d of cands){
+          const test = { l:r.l, r:r.r, t:r.t + d, b:r.b + d, w:r.w, h:r.h };
+          if (test.t < 4 || test.b > vh - 4) continue;
+          const a = safeRects.concat(placed).reduce((s, p) => s + overlapArea(test, p), 0);
+          if (a < bestA){ bestA = a; best = d; }
+        }
+        if (best === null || bestA > .5 * r.w * r.h){
+          el.style.visibility = 'hidden';
+          it.line.style.visibility = 'hidden';
+          it.__hid = true; it.__dy = 0;
+          continue;
+        }
+        dy = best;
+      }
+      if (dy){
+        el.style.marginTop = dy.toFixed(1) + 'px';
+        r = rectOf(el);
+        drawLeader(it);
+        it.__dy = dy;                        // le trait sera retracé à chaque image
+        drawn = true;
+      }
+    }
+    if (el.style.visibility === 'hidden'){
+      el.style.visibility = '';
+      it.line.style.visibility = '';
+      drawLeader(it);                        // Labels l'a déjà tracé : on le refait au même endroit
+    }
+    it.__hid = el.style.visibility === 'hidden';
+    if (!drawn) it.__dy = 0;
+    placed.push(r);
+  }
+}
+
+/* Labels.update() retrace son trait à chaque image à partir de la position
+   d'origine : sans cette passe, un trait déplacé reviendrait sur l'ancien point
+   à l'image suivante. On ne retrace que les étiquettes effectivement décalées. */
+function fixLeaders(){
+  if (!labels) return;
+  for (const it of labels.items){
+    if (it.__hid){ it.line.style.visibility = 'hidden'; continue; }
+    if (it.__dy) drawLeader(it);
+  }
+}
+
+/* la fenêtre change de taille : les panneaux aussi, donc les zones aussi */
+addEventListener('resize', measureSafeZones);
+addEventListener('load', measureSafeZones);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureSafeZones);
+
+/* La source de vérité, c'est la taille réelle des panneaux : un ResizeObserver
+   couvre les trois cas d'un coup — redimensionnement de fenêtre, panneau qui
+   grandit avec une étape plus longue, police qui arrive après coup. Il se
+   déclenche APRÈS la mise en page, donc les rectangles lus sont les bons. */
+if ('ResizeObserver' in window){
+  const ro = new ResizeObserver(()=>{ measureSafeZones(); settleLabels(true); });
+  for (const id of SAFE_PANELS){ const el = document.getElementById(id); if (el) ro.observe(el); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CADRAGE — la zone libre, pas le canvas entier
+   ═══════════════════════════════════════════════════════════════ */
+const box = new THREE.Box3(), size = new THREE.Vector3(), mid = new THREE.Vector3();
+function fitCamera(t){
+  box.setFromObject(assembly);
+  if (box.isEmpty()) return 3;
+  box.getSize(size); box.getCenter(mid);
+
+  const vw = canvas.clientWidth, vh = canvas.clientHeight;
+  const narrow = vw < 900;
+  const top = 110;
+  const bottom = narrow ? vh * .44 : 70;
+  const side = narrow ? 0 : 190;
+  const freeW = Math.max(200, vw - side*2);
+  const freeH = Math.max(200, vh - top - bottom);
+
+  const vFov = THREE.MathUtils.degToRad(camera.fov);
+  const hFov = 2 * Math.atan(Math.tan(vFov/2) * camera.aspect);
+  const dV = (size.y*.5) / Math.tan(vFov/2) * (vh/freeH);
+  const dH = (size.x*.5) / Math.tan(hFov/2) * (vw/freeW);
+  const dist = Math.max(dV, dH) * 1.50;
+
+  const worldPerPx = (2*dist*Math.tan(vFov/2)) / vh;
+  controls.target.copy(mid);
+  controls.target.y -= (vh/2 - (top + freeH/2)) * worldPerPx;
+  return THREE.MathUtils.clamp(dist, 1.0, 10);
+}
+let userMoved = false;
+controls.addEventListener('start', ()=> { userMoved = true; });
+
+/* ═══════════════════════════════════════════════════════════════
+   INTERFACE
+   ═══════════════════════════════════════════════════════════════ */
+const $ = s => document.querySelector(s);
+const slider = $('#t'), tval = $('#tval'), playBtn = $('#play'),
+      stepsBox = $('#steps'), loopChk = $('#loop');
+
+STEPS.forEach((s,i)=>{
+  const b = document.createElement('button');
+  b.textContent = s.no;
+  b.title = `${s.no}. ${s.title}`;
+  b.addEventListener('click', ()=>{ setStep(i); pause(); });
+  stepsBox.appendChild(b);
+});
+
+let t = 0, playing = true, loop = true, lastIdx = -1;
+
+function setStep(i){ t = i/(STEPS.length-1); apply(); updateReadout(); }
+function pause(){ playing = false; cine.on = false; playBtn.textContent = '▶ Lecture'; }
+function resume(){ playing = true; cine.on = true; cine.from = null; playBtn.textContent = '⏸ Pause'; }
+
+playBtn.addEventListener('click', ()=> playing ? pause() : resume());
+loopChk.addEventListener('change', ()=> loop = loopChk.checked);
+slider.addEventListener('input', ()=>{ t = slider.value/1000; apply(); updateReadout(); pause(); });
+
+/* un geste de l'utilisateur reprend la main sur la caméra */
+controls.addEventListener('start', ()=> { cine.on = false; });
+
+function apply(){
+  if (!ready || !ex) return;                 // JSON en échec : la scène reste utilisable
+  ex.set(t);
+  if (!userMoved && !cine.on){
+    const d = fitCamera(t);
+    const dir = camera.position.clone().sub(controls.target).normalize();
+    camera.position.copy(controls.target).addScaledVector(dir, d);
+  }
+}
+
+function updateReadout(){
+  const pc = Math.round(t*100);
+  tval.textContent = `${pc} % · ${t<.02?'assemblé':t>.98?'éclaté':'en cours'}`;
+  slider.style.setProperty('--pct', pc+'%');
+  if (document.activeElement !== slider) slider.value = Math.round(t*1000);  // le pouce suit t
+
+  const idx = Math.round(t*(STEPS.length-1));
+  if (idx === lastIdx) return;                 // rien à reconstruire cette frame
+  lastIdx = idx;
+  [...stepsBox.children].forEach((b,i)=> b.classList.toggle('on', i===idx));
+  const s = STEPS[idx];
+  $('#stepno').textContent = `Étape ${s.no} / 8`;
+  $('#stitle').textContent = s.title;
+  $('#sdesc').textContent = s.desc;
+  $('#torques').innerHTML = s.torques
+    .map(([a,b])=>`<li><span>${a}</span><b class="mono">${b}</b></li>`).join('');
+  const w = $('#warn');
+  if (s.warn){ w.textContent = '⚠ ' + s.warn; w.classList.remove('hidden'); }
+  else w.classList.add('hidden');
+
+  /* #instr vient de changer de hauteur : on relit ses zones et on replace les
+     étiquettes dans le même temps, sans attendre la prochaine image — sinon une
+     étiquette reste brièvement sous le panneau qui vient de grandir. */
+  measureSafeZones();
+  settleLabels(true);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   VUE DÉDIÉE — zoom tunnel, fond flouté, orbite libre sur la pièce
+   ═══════════════════════════════════════════════════════════════ */
+const camAnim = { on:false, t:0, dur:.72,
+  fromPos:new THREE.Vector3(), toPos:new THREE.Vector3(),
+  fromTgt:new THREE.Vector3(), toTgt:new THREE.Vector3(),
+  fromFov:34, toFov:30, back:false };
+
+let focused = null;              // nœud isolé
+const stash = new Map();         // matériaux d'origine pour restaurer
+
+function partBox(node){
+  const b = new THREE.Box3().setFromObject(node);
+  const s = b.getSize(new THREE.Vector3());
+  const c = b.getCenter(new THREE.Vector3());
+  return { b, s, c, r: Math.max(s.x, s.y, s.z) * .5 };
+}
+
+function focusPart(node){
+  if (!ready || focused === node) return;
+  pause();                                 // on fige l'éclatement
+  focused = node;
+
+  /* Couches, sans toucher aux matériaux : aucune pièce ne change de couleur.
+     - couche 0 : la table entière, rendue puis floutée par le CSS sur #scene
+     - couche 1 : la pièce seule, redessinée nette par-dessus (fgRenderer)
+     La pièce est dans les DEUX couches : elle apparaît donc floue dans le fond
+     et nette au premier plan, exactement au même endroit. */
+  assembly.traverse(o=>{ if (o.isMesh){ o.layers.set(0); } });
+  node.traverse(o=>{ if (o.isMesh){ o.layers.set(0); o.layers.enable(1); } });
+  document.body.classList.add('focused');
+
+  /* Effet « hors du lot » AVANT de mesurer : sinon la boîte est périmée et la
+     vis est cadrée trop loin. +dir = vers la caméra. */
+  if (node.name.includes('#')){
+    node.userData.__base = node.position.clone();
+    const b0 = partBox(node);
+    const dir0 = camera.position.clone().sub(controls.target).normalize();
+    node.position.addScaledVector(dir0, Math.max(.035, b0.r * 5));
+  }
+  node.updateMatrixWorld(true);
+
+  /* cadrage tunnel : la pièce occupe la zone libre à gauche du panneau */
+  const { c, r } = partBox(node);
+  const vw = canvas.clientWidth, vh = canvas.clientHeight;
+  const narrow = vw < 900;
+  const availW = narrow ? vw : vw - 380;
+  const availH = vh - 120;
+  const vFov = THREE.MathUtils.degToRad(30);
+  let dist = Math.max(
+    (r/Math.tan(vFov/2)) * (vh/availH),
+    (r/Math.tan(vFov/2)) * (vw/availW)
+  ) * 1.02;
+  if (!(dist > 1e-3)) dist = .6;              // boîte vide : jamais une caméra à l'origine
+
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  if (dir.lengthSq() < 1e-6) dir.set(.6,.5,.6).normalize();
+
+  /* sans cela OrbitControls rogne la distance des petites pièces (P11 : 0,24 m)
+     et le cadrage reste bloqué à mi-course (constat de revue) */
+  controls.minDistance = Math.max(.01, Math.min(.5, dist * .85));
+
+  /* une vis fait quelques millimètres : le plan rapproché à 5 cm la couperait */
+  camera.near = Math.max(.0008, dist * .06);
+  camera.updateProjectionMatrix();
+
+  camAnim.fromPos.copy(camera.position);
+  camAnim.fromTgt.copy(controls.target);
+  camAnim.toTgt.copy(c);
+  if (!narrow) camAnim.toTgt.x += (380/2) * (2*dist*Math.tan(vFov/2)/vh); // décale vers la gauche visuelle
+  camAnim.toPos.copy(camAnim.toTgt).addScaledVector(dir, dist);
+  camAnim.fromFov = camera.fov;
+  camAnim.toFov = 30;
+  camAnim.t = 0; camAnim.on = true; camAnim.back = false;
+
+  /* panneau de spécificités */
+  const id = node.name;
+  /* une vis isolée porte un nom « P12B#3 » : les spécifications se lisent sur
+     son lot d'origine, pas sur l'îlot */
+  const isScrew = id.includes('#');
+  const lotId = isScrew ? id.split('#')[0] : id;
+  const screwNo = isScrew ? id.split('#')[1] : null;
+
+  const g = DATA?.groupes?.[lotId] || {};
+  const fast = FASTENER_SPECS[lotId];
+  const [niceName, note] = GROUP_LABELS[lotId] || [g.nom || lotId, ''];
+  $('#dname').textContent = isScrew
+    ? `Vis n° ${screwNo} — ${fast ? fast.title : niceName}`
+    : (fast ? fast.title : (g.nom || niceName));
+  $('#dgroup').textContent = isScrew
+    ? `Isolée du lot ${lotId}`
+    : (fast
+        ? `Groupe ${lotId} · ${fast.refs.length} référence${fast.refs.length>1?'s':''} de visserie`
+        : `Groupe ${lotId}${note ? ' · ' + note : ''}`);
+
+  const props = [];
+  if (isScrew){
+    /* une vis : ses propres cotes, pas celles du lot */
+    const sb = partBox(node).s;
+    props.push(['Encombrement', [sb.x,sb.y,sb.z].map(v=>Math.round(v*1000)).join(' × ') + ' mm']);
+    if (g.etapeEclatement != null) props.push(['Étape d\'éclatement', String(g.etapeEclatement)]);
+    if (g.tailleAabbMm) props.push(['Lot complet', g.tailleAabbMm.map(v=>Math.round(v)).join(' × ') + ' mm']);
+  } else {
+    if (g.tailleAabbMm) props.push(['Encombrement', g.tailleAabbMm.map(v=>Math.round(v)).join(' × ') + ' mm']);
+    if (g.etapeEclatement != null) props.push(['Étape d\'éclatement', String(g.etapeEclatement)]);
+    if (g.pivotMm) props.push(['Pivot', g.pivotMm.map(v=>Math.round(v)||0).join(' · ') + ' mm']);
+    if (g.deltaEclatementMm) props.push(['Décalage', g.deltaEclatementMm.map(v=>Math.round(v)||0).join(' · ') + ' mm']);
+    if (g.monteAvecPlateau != null) props.push(['Monté avec le plateau', g.monteAvecPlateau ? 'oui' : 'non']);
+  }
+  $('#dprops').innerHTML = props.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+
+  /* visserie liée : table explicite, jamais un rapprochement par mots-clés
+     (une heuristique attribuait M8×16 au cadre arrière et aux colonnes) */
+  /* La notice liste M8×20 deux fois (p. 5 « dans les lumières », p. 6 « consoles »)
+     et TRX 5×20 deux fois (p. 6 « au plateau », p. 7 « commande manuelle »).
+     Une référence seule ne suffit donc pas : on cible [référence, page]. */
+  const HW_BY_GROUP = {
+    P01:[['TRX 6 × 20',6],['TRX 5 × 20',6]],           // plateau
+    P02:[['M8 × 16',5],['M8 × 20',5],['TRX 5 × 20',6]],// cadre supérieur
+    P03:[['M8 × 20',5],['TRX 6 × 20',6]],              // cadre arrière
+    P04:[['M6 × 12',5]],                               // traverse basse
+    P05L:[['M8 × 12',6],['M8 × 20',6]],                // consoles
+    P05R:[['M8 × 12',6],['M8 × 20',6]],
+    P06L:[['M8 × 16',5],['M6 × 12',5]],                // colonnes
+    P06R:[['M8 × 16',5],['M6 × 12',5]],
+    P07L:[['M6 × 12',5]],
+    P07R:[['M6 × 12',5]],
+    P08L:[], P08R:[],                                  // semelles : rien de nominatif
+    P09L:[], P09R:[],                                  // actionneurs : rien
+    P10:[['TRX 5 × 50',7]],                            // boîtier
+    P11:[['TRX 5 × 20',7]],                            // commande manuelle
+    P12A:[['M8 × 12',6],['M8 × 20',6]],
+    P12B:[['M8 × 16',5],['TRX 5 × 20',6]],
+    P12C:[['M6 × 12',5],['TRX 6 × 20',6]]
+  };
+  const wanted = HW_BY_GROUP[lotId] || [];
+  const all = DATA?.visserieNotice || [];
+
+  const rows = wanted.map(([ref,page])=>{
+    const v = all.find(x=> x.ref === ref && x.pagePDF === page);
+    return v || null;
+  }).filter(Boolean);
+
+  $('#dhw').innerHTML = rows.length
+    ? rows.map(v=>
+        `<div class="hw"><b>${v.ref}</b>${v.quantite ? ' × '+v.quantite : ''} — ${v.coupleNm} Nm<br>`+
+        `${v.liaison} · p. ${v.pagePDF}</div>`).join('')
+    : '<div class="hw">Aucune visserie nominative dans la notice pour cette pièce.</div>';
+}
+
+function unfocus(){
+  if (!focused) return;
+  /* une vis avait été avancée hors de son lot : on la remet à sa place */
+  if (focused.userData.__base){
+    focused.position.copy(focused.userData.__base);
+    delete focused.userData.__base;
+  }
+  focused = null;
+  stash.clear();
+  assembly.traverse(o=>{ if (o.isMesh) o.layers.set(0); });
+  document.body.classList.remove('focused');
+  controls.minDistance = .5;
+  camera.near = .05;
+  camera.updateProjectionMatrix();
+
+  /* l'ordre compte : la direction se lit AVANT que fitCamera ne déplace la cible,
+     sinon le tunnel de retour part d'un pivot faux (constat de revue) */
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  const fromTgt = controls.target.clone();      // AVANT fitCamera, sinon la cible saute
+  const dist = fitCamera(t);
+  const target = controls.target.clone();
+
+  camAnim.fromPos.copy(camera.position);
+  camAnim.fromTgt.copy(fromTgt);
+  camAnim.toTgt.copy(target);
+  camAnim.toPos.copy(target).addScaledVector(dir, dist);
+  camAnim.fromFov = camera.fov;
+  camAnim.toFov = 34;
+  camAnim.t = 0; camAnim.on = true; camAnim.back = true;
+}
+
+$('#dclose')?.addEventListener('click', unfocus);
+addEventListener('keydown', e=>{ if (e.key === 'Escape') unfocus(); });
+/* Sélection unifiée : un SEUL chemin, et un seuil qui distingue clic et glisser.
+   OrbitControls capture le pointeur, donc le navigateur émet un `click` même
+   après une rotation de plusieurs centaines de pixels — sans ce seuil, tourner
+   la pièce refermait la vue isolée (constat de revue, critique). */
+const ray = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+let downAt = null;
+
+canvas.addEventListener('pointerdown', (e)=>{
+  if (e.button !== 0) { downAt = null; return; }      // clic droit / molette : jamais une sélection
+  if (downAt) { downAt = null; return; }              // 2ᵉ doigt = pincement, on abandonne
+  downAt = { x:e.clientX, y:e.clientY, id:e.pointerId, touch:e.pointerType === 'touch' };
+});
+canvas.addEventListener('pointerup', (e)=>{
+  if (!downAt || e.pointerId !== downAt.id) return;
+  const moved = Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y);
+  const slop = downAt.touch ? 12 : 6;
+  downAt = null;
+  if (moved > slop) return;                   // c'était une orbite, pas un clic
+
+  const r = canvas.getBoundingClientRect();
+  ndc.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
+  ray.setFromCamera(ndc, camera);
+
+  const pool = focused ? [focused] : parts;
+  const hit = ray.intersectObjects(pool, true)
+    .find(h=> h.object.visible && !(h.object.material?.opacity < .3));
+
+  if (hit){
+    let o = hit.object;
+    while (o && !parts.includes(o)) o = o.parent;
+    if (o && o !== focused) focusPart(o);
+    else if (!o && focused) unfocus();
+  } else if (focused) {
+    unfocus();
+  }
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   RÉALISATION — visite filmée aléatoire pendant la lecture
+   Plans variés (large, travelling avant, orbite, contre-plongée,
+   plongée, détail, macro sur vis), durées lentes, coupes sèches
+   de temps en temps.
+   ═══════════════════════════════════════════════════════════════ */
+const cine = { on:true, az:0, t:0, from:null, to:null };
+const _sz = new THREE.Vector3(), _ct = new THREE.Vector3();
+
+function modelFrame(){
+  const b = new THREE.Box3().setFromObject(assembly);
+  if (b.isEmpty()) return { c:new THREE.Vector3(0,.55,0), R:.85 };
+  b.getSize(_sz); b.getCenter(_ct);
+  return { c:_ct.clone(), R: Math.max(_sz.x,_sz.y,_sz.z)*.5 };
+}
+
+function pickTargetPart(mode){
+  const pool = [];
+  parts.forEach(p=>{
+    const b = new THREE.Box3().setFromObject(p);
+    if (b.isEmpty()) return;
+    const s = b.getSize(new THREE.Vector3());
+    const r = Math.max(s.x,s.y,s.z)*.5;
+    if (mode === 'macro' ? (p.name.includes('#') && r > .0015) : (r > .03 && r < .45))
+      pool.push({ c:b.getCenter(new THREE.Vector3()), r });
+  });
+  if (!pool.length) return null;
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+
+/* Paramètres du plan SUIVANT. L'azimut n'est pas ici : il avance en continu,
+   c'est lui qui fait tourner la caméra autour de la table sans jamais s'arrêter. */
+function nextShotParams(){
+  const { c, R } = modelFrame();
+  /* majorité de plans à l'échelle de la table, quelques gros plans */
+  const kinds = ['wide','wide','push','pull','low','high','detail','detail'];
+  const kind = kinds[Math.floor(Math.random()*kinds.length)];
+
+  let p = { d:R*2.7, el:.26, tgt:c.clone(), fov:34, dur:8, kind };
+
+  switch(kind){
+    case 'wide':  p = { d:R*2.9, el:.22 + Math.random()*.12, tgt:c.clone(), fov:34, dur:9, kind }; break;
+    case 'push':  p = { d:R*1.55, el:.16 + Math.random()*.22, tgt:c.clone(), fov:32, dur:8, kind }; break;
+    case 'pull':  p = { d:R*3.1, el:.30 + Math.random()*.18, tgt:c.clone(), fov:34, dur:9, kind }; break;
+    case 'low':   p = { d:R*2.05, el:.045 + Math.random()*.05, tgt:c.clone().setY(c.y*.85), fov:32, dur:7.5, kind }; break;
+    case 'high':  p = { d:R*2.35, el:.72 + Math.random()*.15, tgt:c.clone(), fov:34, dur:8, kind }; break;
+    case 'detail': {
+      const q = pickTargetPart('detail');
+      p = q ? { d:Math.max(.26, q.r*4.0), el:.16 + Math.random()*.30, tgt:q.c, fov:30, dur:7, kind }
+            : { d:R*2.5, el:.24, tgt:c.clone(), fov:34, dur:8, kind:'wide' };
+      break;
+    }
+    case 'macro': {
+      const q = pickTargetPart('macro');
+      p = q ? { d:Math.max(.05, q.r*6.0), el:.14 + Math.random()*.34, tgt:q.c, fov:26, dur:6.5, kind }
+            : { d:R*2.2, el:.22, tgt:c.clone(), fov:32, dur:7.5, kind:'push' };
+      break;
+    }
+  }
+  return p;
+}
+
+function cineStart(){
+  const { c } = modelFrame();
+  const d = camera.position.distanceTo(c);
+  const el = Math.asin(THREE.MathUtils.clamp((camera.position.y - c.y) / Math.max(d,1e-4), -1, 1));
+  cine.az = Math.atan2(camera.position.z - c.z, camera.position.x - c.x);
+  cine.from = { d, el, tgt:c.clone(), fov:camera.fov };
+  cine.to   = nextShotParams();
+  cine.t = 0;
+}
+
+function stepCinema(dt){
+  if (!cine.on || focused || camAnim.on || !ready) return;
+  if (!cine.from) cineStart();
+
+  /* rotation continue : un tour complet en ~40 s, jamais interrompue */
+  cine.az += dt * .16 / Math.max(.6, cine.to.d);
+
+  if (cine.t === undefined || cine.t >= cine.to.dur){
+    cine.from = { d:cine.to.d, el:cine.to.el, tgt:cine.to.tgt.clone(), fov:cine.to.fov };
+    cine.to = nextShotParams();
+    cine.t = 0;
+    if (Math.random() < .22){          // coupe sèche : on repart d'un autre axe
+      cine.az += Math.PI * (.4 + Math.random()*.6);
+      cine.t = cine.to.dur * .25;      // et on entre au milieu du plan
+    }
+  }
+
+  cine.t += dt;
+  const k = Math.min(1, cine.t / cine.to.dur);
+  const u = k < .5 ? 2*k*k : 1 - Math.pow(-2*k+2, 2)/2;   // lente aux deux bouts
+
+  const el = cine.from.el + (cine.to.el - cine.from.el) * u;
+  const d  = cine.from.d  + (cine.to.d  - cine.from.d ) * u;
+  const fov= cine.from.fov+ (cine.to.fov- cine.from.fov) * u;
+  const tgt= new THREE.Vector3().lerpVectors(cine.from.tgt, cine.to.tgt, u);
+
+  camera.position.set(
+    tgt.x + Math.cos(el) * Math.cos(cine.az) * d,
+    tgt.y + Math.sin(el) * d,
+    tgt.z + Math.cos(el) * Math.sin(cine.az) * d
+  );
+  controls.target.copy(tgt);
+  camera.fov = fov;
+  camera.updateProjectionMatrix();
+}
+
+function stepCamAnim(dt){
+  if (!camAnim.on) return;
+  camAnim.t = Math.min(1, camAnim.t + dt/camAnim.dur);
+  const u = camAnim.t<.5 ? 4*camAnim.t**3 : 1 - Math.pow(-2*camAnim.t+2,3)/2;  // easeInOutCubic
+  camera.position.lerpVectors(camAnim.fromPos, camAnim.toPos, u);
+  controls.target.lerpVectors(camAnim.fromTgt, camAnim.toTgt, u);
+  camera.fov = THREE.MathUtils.lerp(camAnim.fromFov, camAnim.toFov, u);
+  camera.updateProjectionMatrix();
+  if (camAnim.t >= 1){
+    camAnim.on = false;
+    if (camAnim.back) userMoved = false;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BOUCLE
+   ═══════════════════════════════════════════════════════════════ */
+let last = performance.now();
+function tick(now){
+  requestAnimationFrame(tick);
+  const dt = Math.min(.05, (now-last)/1000); last = now;
+
+  if (playing && ready && !focused){
+    t += dt/11;
+    if (t >= 1){ if (loop) t = 0; else { t = 1; pause(); } }
+    apply(); updateReadout();
+  }
+  stepCinema(dt);
+  stepCamAnim(dt);
+  controls.update();
+
+  if (focused){
+    /* fond : tout sauf la pièce, flouté par CSS sur #scene */
+    camera.layers.set(0);
+    renderer.render(scene, camera);
+    /* premier plan : la pièce seule, nette, sur fond transparent */
+    const bg = scene.background, env = scene.environment;
+    scene.background = null;
+    scene.environment = envFg;
+    camera.layers.set(1);
+    fgRenderer.render(scene, camera);
+    scene.environment = env;
+    scene.background = bg;
+    camera.layers.enableAll();
+  } else {
+    camera.layers.enableAll();
+    renderer.render(scene, camera);
+    fgRenderer.clear();
+  }
+  if (labels){ labels.update(); fixLeaders(); settleLabels(); }
+}
+
+addEventListener('resize', ()=>{
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  fgRenderer.setSize(innerWidth, innerHeight);
+  /* Au moment de `resize`, la mise en page des panneaux n'est pas encore
+     définitive : on force un calcul de style AVANT de mesurer, sinon les
+     rectangles lus sont ceux d'AVANT le redimensionnement. */
+  if (labels){
+    void document.body.offsetHeight;      // force le reflow des panneaux
+    labels.update();
+    measureSafeZones();
+    settleLabels(true);
+  }
+  apply();
+});
+
+addEventListener('beforeunload', ()=>{
+  scene.traverse(o=>{
+    if (o.geometry) o.geometry.dispose();
+    const m = o.material;
+    if (m) [].concat(m).forEach(x=>{
+      for (const k in x) if (x[k] && x[k].isTexture) x[k].dispose();
+      x.dispose();
+    });
+  });
+  pmrem.dispose(); renderer.dispose();
+});
+
+updateReadout();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script>
+/* Garde de la page : ouverte sans le code, elle renvoie à la porte. */
+(function () {
+  try {
+    if (sessionStorage.getItem('ory4_auth') !== '1') {
+      location.replace('index.html' + location.search);
+    }
+  } catch (e) { location.replace('index.html' + location.search); }
+})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORY4 Brétigny — Décision & coopération | Marchmont × Amazon</title>
+<meta name="description" content="Parcours de décision et de coopération opérationnelle pour le remplacement des tables de préparation Amazon ORY4 Brétigny par Marchmont.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=Archivo+Expanded:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/presentation.css">
+<link rel="stylesheet" href="assets/i18n.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header id="hdr">
+  <div class="hdr-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><span>O4</span></span>
+      <b>ORY4 · Brétigny</b>
+      <em data-i18n="ui.brandSub">Marchmont × Amazon — décision &amp; coopération</em>
+    </div>
+    <div class="modes" data-i="1" role="group" aria-label="Mode d'affichage">
+      <button id="m-exec" aria-pressed="false" data-i18n="ui.presentation">Présentation</button>
+      <button id="m-work" aria-pressed="true" data-i18n="ui.work">Outil de travail</button>
+    </div>
+    <nav class="langbar" id="langbar" aria-label="Langue et variante">
+      <a href="?lang=fr&amp;photos=1" data-lang="fr">FR</a>
+      <a href="?lang=en&amp;photos=1" data-lang="en">EN</a>
+      <a href="?lang=fr&amp;photos=0" data-lang="fr" data-nophoto="1">FR sans photo</a>
+      <a href="?lang=en&amp;photos=0" data-lang="en" data-nophoto="1">EN no photo</a>
+    </nav>
+  </div>
+  <div id="rolebar" role="group" aria-label="Filtrer selon mon rôle"></div>
+</header>
+<div id="stepbar" aria-hidden="true">
+  <span class="sb-num" id="sb-num">01</span>
+  <span class="sb-title" id="sb-title">La mission</span>
+  <span class="sb-track"><i id="sb-fill"></i></span>
+  <span class="sb-count" id="sb-count">1 / 12</span>
+</div>
+
+
+<main>
+
+<!-- PRÉSENTATION — accroche de décision (mode présentation) ----------------->
+<section id="pres" class="pres" data-od-id="presentation" data-screen-label="Présentation" hidden>
+
+  <!-- 1 — bandeau d'ouverture, pleine largeur -->
+  <div class="pres-hero">
+    <figure class="pres-hero-bg" aria-hidden="true">
+      <img src="assets/img/banner-real.jpg" width="2400" height="800" alt="">
+    </figure>
+    <div class="pres-hero-txt">
+      <div class="pres-logos">
+        <img class="pres-logo-amz--dark" src="assets/img/logo-amazon.svg" alt="Amazon" height="26">
+        <span class="pres-logos-x" aria-hidden="true">×</span>
+        <img class="pres-logo-mar" src="assets/img/logo-marchmont.png" alt="Marchmont" height="20">
+      </div>
+      <p class="pres-banner-kicker" data-i18n="pres.eyebrow">Amazon ORY4 · Brétigny</p>
+      <h1 class="pres-banner-line" data-i18n="pres.title">Remplacer les tables de préparation par des tables élévatrices</h1>
+      <p class="pres-banner-sub" data-i18n="pres.sub">Note de cadrage v1.0 · en attente d’approbation</p>
+    </div>
+  </div>
+
+
+  <div class="pres-wrap">
+
+    <!-- 2 — le message en cinq lignes -->
+    <section class="pres-message" aria-labelledby="msg-h">
+      <h2 id="msg-h" class="pres-kicker" style="color:var(--squid-3)">L’essentiel en cinq lignes</h2>
+      <ol class="pres-lines" data-i18n-list="pres.msg">
+        <li>
+          <span class="pres-lines-n" aria-hidden="true">01</span>
+          <div class="pres-lines-b">
+            <p class="pres-lines-k" data-i18n-item="k">De quoi s’agit-il</p>
+            <p class="pres-lines-t" data-i18n-item="t">Remplacer les tables de préparation de colis du site Amazon ORY4 de Brétigny par des tables élévatrices W400 réglables en hauteur, plus sûres et plus confortables.</p>
+          </div>
+        </li>
+        <li>
+          <span class="pres-lines-n" aria-hidden="true">02</span>
+          <div class="pres-lines-b">
+            <p class="pres-lines-k" data-i18n-item="k">Pourquoi maintenant</p>
+            <p class="pres-lines-t" data-i18n-item="t">La première mission a échoué sur l’organisation, pas sur la technique : 14 frictions, jusqu’à une demi-journée perdue par blocage d’accès.</p>
+          </div>
+        </li>
+        <li>
+          <span class="pres-lines-n" aria-hidden="true">03</span>
+          <div class="pres-lines-b">
+            <p class="pres-lines-k" data-i18n-item="k">Ce qui change</p>
+            <p class="pres-lines-t" data-i18n-item="t">Une cadence de 40 à 50 tables par semaine, 8 personnes en binômes, 2 intérimaires dédiés au démontage, et un cadre écrit avec les trois départements Amazon.</p>
+          </div>
+        </li>
+        <li>
+          <span class="pres-lines-n" aria-hidden="true">04</span>
+          <div class="pres-lines-b">
+            <p class="pres-lines-k" data-i18n-item="k">Ce qu’on demande</p>
+            <p class="pres-lines-t" data-i18n-item="t">Approuver six décisions, arbitrer cinq points de stratégie d’équipe, figer les points ouverts avant signature.</p>
+          </div>
+        </li>
+        <li>
+          <span class="pres-lines-n" aria-hidden="true">05</span>
+          <div class="pres-lines-b">
+            <p class="pres-lines-k" data-i18n-item="k">Ce que ça vaut</p>
+            <p class="pres-lines-t" data-i18n-item="t">Zéro table en service sans validation, 100 % de conformité au standard ETZ2, et un planning tenu au lieu d’être repris.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 3 — les quatre enjeux -->
+    <section class="pres-block" aria-labelledby="enj-h" style="margin-top:48px">
+      <h2 id="enj-h" class="pres-h"><span class="pres-n" aria-hidden="true">01</span><span data-i18n="pres.stakesTitle">Quatre enjeux, quatre risques si on ne fait rien</span></h2>
+      <div class="pres-stakes" data-i18n-list="pres.stakes" data-template="1">
+        <article class="pres-stake">
+          <h3 data-i18n-item="t">Sécurité</h3>
+          <div class="pres-stake-row"><p class="pres-k">Risque</p><p class="pres-v" data-i18n-item="risk">Table utilisée sans validation, risque pour l’opérateur.</p></div>
+          <div class="pres-stake-row"><p class="pres-k">Gain</p><p class="pres-v" data-i18n-item="gain">Mise en service maîtrisée.</p></div>
+          <div class="pres-stake-row"><p class="pres-k">Mesure</p><p class="pres-v" data-i18n-item="m">0 table en service sans PV.</p></div>
+        </article>
+        <article class="pres-stake">
+          <h3 data-i18n-item="t">Planning</h3>
+          <div class="pres-stake-row"><p class="pres-k">Risque</p><p class="pres-v" data-i18n-item="risk">Jusqu’à ½ journée perdue par blocage d’accès.</p></div>
+          <div class="pres-stake-row"><p class="pres-k">Gain</p><p class="pres-v" data-i18n-item="gain">Cible 40–50 tables / semaine tenue.</p></div>
+          <div class="pres-stake-row"><p class="pres-k">Mesure</p><p class="pres-v" data-i18n-item="m">Cadence hebdomadaire.</p></div>
+        </article>
+        <article class="pres-stake">
+          <h3 data-i18n-item="t">Coût</h3>
+          <div class="pres-stake-row"><p class="pres-k">Risque</p><p class="pres-v" data-i18n-item="risk">Rework, heures perdues, effectifs non maîtrisés.</p></div>
+          <div class="pres-stake-row"><p class="pres-k">Gain</p><p class="pres-v" data-i18n-item="gain">Démontage intérim moins coûteux que le montage.</p></div>
+          <div class="pres-stake-row"><p class="pres-k">Mesure</p><p class="pres-v" data-i18n-item="m">0 rework.</p></div>
+        </article>
+        <article class="pres-stake">
+          <h3 data-i18n-item="t">Qualité</h3>
+          <div class="pres-stake-row"><p class="pres-k">Risque</p><p class="pres-v" data-i18n-item="risk">Câblage non conforme, tables endommagées, litiges.</p></div>
+          <div class="pres-stake-row"><p class="pres-k">Gain</p><p class="pres-v" data-i18n-item="gain">Standard unique ETZ2 Metz, PV signé.</p></div>
+          <div class="pres-stake-row"><p class="pres-k">Mesure</p><p class="pres-v" data-i18n-item="m">100 % conformité ETZ2.</p></div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- 4 — ce qui est demandé aujourd'hui (bande encre pleine largeur) -->
+  <section class="pres-askb" aria-labelledby="ask-h">
+    <div class="pres-askb-in">
+      <p class="pres-kick" data-i18n="pres.askKicker">Décision attendue</p>
+      <h2 id="ask-h" class="pres-h"><span class="pres-n" aria-hidden="true">02</span><span data-i18n="pres.askTitle">Ce qui est demandé aujourd’hui</span></h2>
+      <div class="pres-demands">
+        <div class="pres-demand">
+          <span class="pres-demand-n" aria-hidden="true">6</span>
+          <div class="pres-demand-b">
+            <p class="pres-demand-k">Approuver six décisions</p>
+            <p class="pres-demand-t">Badges nominatifs, contacts Ops / Safety / IT, ETZ2 Metz comme référence unique, double validation, stratégie d’équipe, revue hebdomadaire avec CR sous 24 h.</p>
+          </div>
+        </div>
+        <div class="pres-demand">
+          <span class="pres-demand-n" aria-hidden="true">5</span>
+          <div class="pres-demand-b">
+            <p class="pres-demand-k">Arbitrer cinq points de stratégie d’équipe</p>
+            <p class="pres-demand-t">Déclencheur d’appel des intérimaires, nombre, répartition avant leur arrivée, critère de bascule, coût cible.</p>
+          </div>
+        </div>
+        <div class="pres-demand">
+          <span class="pres-demand-n" aria-hidden="true">4</span>
+          <div class="pres-demand-b">
+            <p class="pres-demand-k">Figer les points ouverts avant signature</p>
+            <p class="pres-demand-t">Distance rampe-table (2 ou 5 cm), terminologie, noms officiels, dates de déploiement et coût cible.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="pres-wrap">
+
+    <!-- 5 — les quatre chiffres clés -->
+    <section class="pres-block" aria-labelledby="fig-h">
+      <h2 id="fig-h" class="pres-h"><span class="pres-n" aria-hidden="true">03</span>Quatre chiffres clés</h2>
+      <div class="pres-figs" data-i18n-list="pres.fig" data-template="1">
+        <div class="pres-fig"><span class="pres-fig-n" data-i18n-item="n">40–50</span><span class="pres-fig-l" data-i18n-item="l">tables par semaine, terminées et validées</span></div>
+        <div class="pres-fig"><span class="pres-fig-n" data-i18n-item="n">8</span><span class="pres-fig-l" data-i18n-item="l">personnes Marchmont, Team Leader inclus, en binômes</span></div>
+        <div class="pres-fig"><span class="pres-fig-n" data-i18n-item="n">2</span><span class="pres-fig-l" data-i18n-item="l">intérimaires dédiés au démontage, appelés au jalon</span></div>
+        <div class="pres-fig"><span class="pres-fig-n" data-i18n-item="n">3</span><span class="pres-fig-l" data-i18n-item="l">départements Amazon : Ops · Safety · IT</span></div>
+      </div>
+    </section>
+
+    <!-- 6 — les neuf indicateurs -->
+    <section class="pres-block" aria-labelledby="kpi-h">
+      <h2 id="kpi-h" class="pres-h"><span class="pres-n" aria-hidden="true">04</span><span data-i18n="pres.kpiTitle">Neuf indicateurs de pilotage</span></h2>
+      <table class="pres-kpi">
+        <caption>Neuf indicateurs de pilotage : cible et suivi attendus</caption>
+        <thead>
+          <tr><th scope="col">Indicateur</th><th scope="col">Cible</th><th scope="col">Suivi</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Cadence hebdomadaire</th><td class="cible" data-label="Cible">40–50 / sem.</td><td class="suivi" data-label="Suivi"><span class="pres-pill pres-pill-c">Cible</span></td></tr>
+          <tr><th scope="row">Tables utilisées sans validation</th><td class="cible" data-label="Cible">0 %</td><td class="suivi" data-label="Suivi"><span class="pres-pill pres-pill-c">Critique</span></td></tr>
+          <tr><th scope="row">Conformité câblage ETZ2</th><td class="cible" data-label="Cible">100 %</td><td class="suivi" data-label="Suivi"><span class="pres-pill pres-pill-c">Critique</span></td></tr>
+          <tr><th scope="row">Jalon 10–20 tables avant intérim</th><td class="cible" data-label="Cible">Avant appel</td><td class="suivi" data-label="Suivi"><span class="pres-pill pres-pill-c">Critique</span></td></tr>
+          <tr><th scope="row">Blocages d’accès</th><td class="cible" data-label="Cible">0 / jour</td><td class="suivi" data-label="Suivi"><span class="pres-pill pres-pill-n">Quotidien</span></td></tr>
+          <tr><th scope="row">Heures perdues</th><td class="cible" data-label="Cible">0 h</td><td class="suivi" data-label="Suivi"><span class="pres-pill pres-pill-n">Quotidien</span></td></tr>
+          <tr><th scope="row">Présence revue hebdo</th><td class="cible" data-label="Cible">4 / 4</td><td class="suivi" data-label="Suivi"><span class="pres-pill pres-pill-n">Hebdo</span></td></tr>
+          <tr><th scope="row">CR diffusé sous 24 h</th><td class="cible" data-label="Cible">24 h</td><td class="suivi" data-label="Suivi"><span class="pres-pill pres-pill-n">Hebdo</span></td></tr>
+          <tr><th scope="row">Actions closes à temps</th><td class="cible" data-label="Cible">100 %</td><td class="suivi" data-label="Suivi"><span class="pres-pill pres-pill-n">Continu</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 7 — sortie -->
+    <div class="pres-switch">
+      <button type="button" class="pres-switch-b" id="pres-to-work">Passer à l’outil de travail</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- 1 ------------------------------------------------------------------->
+<section class="seq" id="s1" data-od-id="mission" data-screen-label="1 mission">
+  <div class="eyebrow"><span class="num">01</span><span class="rule"></span></div>
+  <h2 class="seq-t" data-i18n="s1.title">Refondre le processus multi-acteurs ORY4 en <em>6 séquences décisionnelles</em> et 6 séquences de contexte</h2>
+  <p class="lede" data-i18n="s1.lead">Remplacer les tables de préparation par des tables élévatrices W400 réglables en hauteur. Elles sont plus confortables et plus sûres pour les opérateurs. Tout se joue avant le premier jour, pas après.</p>
+
+  <div class="grid g4" style="margin-top:38px" data-i18n-list="s1.stats" data-template="1">
+    <div class="card stat"><span class="tag">Cadence cible</span><div class="big">40–50</div><p>tables par semaine, terminées et validées</p></div>
+    <div class="card stat"><span class="tag">Équipe Marchmont</span><div class="big">8</div><p>personnes, Team Leader inclus, en binômes</p></div>
+    <div class="card stat"><span class="tag">Renfort démontage</span><div class="big">2</div><p>intérimaires dédiés, appelés au jalon</p></div>
+    <a class="card act-card" href="#s12">
+      <span class="tag">Votre décision</span>
+      <div class="big">6<span> + 5</span></div>
+      <p>Six décisions à approuver, cinq points à arbitrer avant le jour J.</p>
+      <span class="act-go">Voir ce qui est demandé <i aria-hidden="true">→</i></span>
+    </a>
+  </div>
+
+  <figure class="hero-fig">
+    <span class="ill">Photo du site — WFI W400</span>
+    <img src="assets/img/table-08-w.jpg" alt="Table élévatrice WFI W400 montée sur le site ORY4, plateau stratifié, deux colonnes, châssis en U" width="4000" height="3000" loading="eager">
+    <figcaption class="cap">
+      <span>La table réelle</span>
+      <b>WFI W400 — plateau stratifié 1 600 × 600 × 24 mm, montée en hauteur, 400 kg de charge.</b>
+    </figcaption>
+  </figure>
+
+  <div class="exec-only" style="margin-top:34px">
+    <h3 class="exec-h">Le message en cinq lignes</h3>
+    <ol class="exec5">
+      <li>Remplacer les tables de préparation par des tables élévatrices W400 réglables en hauteur, plus sûres et plus confortables pour les opérateurs.</li>
+      <li>La première mission a échoué sur l’organisation, pas sur la technique : 14 frictions, jusqu’à une demi-journée perdue par blocage d’accès.</li>
+      <li>Ce dispositif pose le cadre manquant : gouvernance nommée, accès préparé, standards visuels opposables, double validation.</li>
+      <li>Il reste six décisions à approuver et cinq arbitrages de stratégie d’équipe avant le premier jour.</li>
+      <li>La cible est tenable : 40 à 50 tables par semaine, zéro table en service sans PV signé.</li>
+    </ol>
+  </div>
+
+  <div class="note" style="margin-top:30px">
+    <b>Principe directeur.</b> Rien n’est exécuté sans prérequis définis en entrée ; rien n’est mis en service sans livrable formellement validé en sortie.
+  </div>
+
+  <div style="margin-top:28px;display:flex;gap:8px;flex-wrap:wrap">
+    <a href="#s2" class="pill blue" style="text-decoration:none">02 · Contexte</a>
+    <a href="#s4" class="pill crit" style="text-decoration:none">04 · Tension</a>
+    <a href="#s5" class="pill" style="text-decoration:none">05 · Choix</a>
+    <a href="#s10" class="pill" style="text-decoration:none">10 · Exécution</a>
+    <a href="#s11" class="pill ok" style="text-decoration:none">11 · Transfert</a>
+  </div>
+</section>
+
+<!-- 2 ------------------------------------------------------------------->
+<section class="seq has-open" id="s2" data-od-id="contexte" data-screen-label="2 contexte">
+  <figure class="fig-wide step-fig" style="margin:0 0 32px"><img src="assets/img/table-06-w.jpg" alt="Table W400 réelle installée devant les quais du site ORY4" loading="lazy"><figcaption class="fc">La table installée dans l’atelier en fonctionnement.</figcaption></figure>
+
+  <div class="eyebrow"><span class="num">02</span><span class="rule"></span></div>
+  <h2 class="seq-t" data-i18n="s2.title">Sécuriser les <em>quatre enjeux</em> et cadrer le périmètre</h2>
+  <p class="lede" data-i18n="s2.lead">La première mission a montré que le risque principal n’est pas technique : il est organisationnel.</p>
+  <p class="lede" data-i18n="s2.lead2">Quatre enjeux structurent tout le dispositif.</p>
+
+  <div class="grid g4" style="margin-top:34px">
+    <div class="card stake" data-roles="top ops safety it mgr">
+      <span class="big">S</span><h3>Sécurité</h3>
+      <dl><dt>Risque</dt><dd>Équipement utilisé sans validation, risque opérateur</dd>
+          <dt>Gain</dt><dd>Conformité et mise en service maîtrisée</dd>
+          <dt>Mesure</dt><dd>0 table en service sans PV</dd></dl>
+    </div>
+    <div class="card stake" data-roles="top mgr team">
+      <span class="big">P</span><h3>Planning</h3>
+      <dl><dt>Risque</dt><dd>Jusqu’à une demi-journée perdue par blocage d’accès ; reprise des tables</dd>
+          <dt>Gain</dt><dd>Cible 40–50 tables / semaine atteignable</dd>
+          <dt>Mesure</dt><dd>Cadence hebdomadaire</dd></dl>
+    </div>
+    <div class="card stake" data-roles="top mgr temp">
+      <span class="big">C</span><h3>Coût</h3>
+      <dl><dt>Risque</dt><dd>Rework, heures perdues, effectifs ajoutés non maîtrisés</dd>
+          <dt>Gain</dt><dd>Intérim démontage moins coûteux que montage</dd>
+          <dt>Mesure</dt><dd>0 rework</dd></dl>
+    </div>
+    <div class="card stake" data-roles="top it ops team mgr">
+      <span class="big">Q</span><h3>Qualité</h3>
+      <dl><dt>Risque</dt><dd>Câblage non conforme, tables endommagées, litiges</dd>
+          <dt>Gain</dt><dd>Standard ETZ2 Metz + PV signé</dd>
+          <dt>Mesure</dt><dd>100 % conformité ETZ2</dd></dl>
+    </div>
+  </div>
+
+  <h3 class="blk-h2">Périmètre du dispositif</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Partie</th><th>Rôle</th><th>Engagement</th></tr></thead>
+      <tbody>
+        <tr><td>Amazon</td><td>Client, propriétaire du site et des exigences</td><td>Site Manager décideur final, PM interface, Ops / Safety / IT</td></tr>
+        <tr><td>Marchmont</td><td>Prestataire, démontage et montage</td><td>8 personnes, Team Leader inclus, 7 opérateurs</td></tr>
+        <tr><td>Team Leader</td><td>Pilote l’équipe, point de contact unique</td><td>Slack + talkie-walkie, autorité terrain</td></tr>
+        <tr><td>Intérimaires</td><td>2 dédiés au démontage</td><td>Appelés au jalon de 10 à 20 tables</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 3 ------------------------------------------------------------------->
+<section class="seq" id="s3" data-od-id="acteurs" data-screen-label="3 acteurs">
+  <div class="eyebrow"><span class="num">03</span><span class="rule"></span></div>
+  <h2 class="seq-t" data-i18n="s3.title">Cartographier les rôles, <em>déclencheurs et relais</em> en 3x8</h2>
+  <p class="lede" data-i18n="s3.lead">Chaque acteur a un déclencheur, une action clé, un livrable et un destinataire. Cliquez une fiche pour voir le détail.</p>
+
+  <div class="grid g3" style="margin-top:30px" id="actors"></div>
+</section>
+
+<!-- 4 ------------------------------------------------------------------->
+<section class="seq" id="s4" data-od-id="frictions" data-screen-label="4 frictions">
+  <div class="eyebrow"><span class="num">04</span><span class="rule"></span></div>
+  <h2 class="seq-t" data-i18n="s4.title">Quatorze frictions, <em>une seule cause</em></h2>
+  <p class="lede" data-i18n="s4.lead">Le travail technique n’était pas en cause. Le cadre manquait : personne n’avait défini qui décide, qui fournit, qui valide.</p>
+
+  <!-- Bandeau de chiffres : le coût de l'absence de cadre -->
+  <div class="fric-kpi">
+    <div class="fk"><span class="fk-n">14</span><span class="fk-l">frictions recensées<br>sur la première mission</span></div>
+    <div class="fk"><span class="fk-n">½</span><span class="fk-l">journée perdue<br>par blocage d’accès</span></div>
+    <div class="fk"><span class="fk-n">3×8</span><span class="fk-l">roulement matin, soir,<br>week-end et fériés</span></div>
+    <div class="fk"><span class="fk-n">0</span><span class="fk-l">standard visuel<br>opposable au départ</span></div>
+  </div>
+
+  <!-- Un seul tableau, mais lisible : la friction, sa cause, sa réponse -->
+  <h3 class="blk-h2">La friction, sa cause, la réponse apportée</h3>
+  <div class="fric-table" id="frictions"></div>
+
+  <div class="note" style="margin-top:26px">
+    <b>Ce que ça change.</b> Les quatre enjeux ne sont pas traités séparément : une seule parade supprime plusieurs frictions. Le badge nominatif règle l’accès, les badges et une partie du planning. Le RACI signé règle les contacts, les responsabilités et les validations.
+  </div>
+</section>
+
+<!-- 5 ------------------------------------------------------------------->
+<section class="seq has-open" id="s5" data-od-id="processus" data-screen-label="5 processus">
+  <figure class="fig-wide step-fig" style="margin:0 0 32px"><img src="assets/img/table-02-w.jpg" alt="Caisses et panneaux réels de la table W400 avant montage" loading="lazy"><figcaption class="fc">Les caisses et les panneaux réels, sortis du kit avant montage.</figcaption></figure>
+
+  <div class="eyebrow"><span class="num">05</span><span class="rule"></span></div>
+  <h2 class="seq-t" data-i18n="s5.title">Orchestrer les flux inter-départements en <em>swimlanes séquentielles</em></h2>
+  <p class="lede" data-i18n="s5.lead">Sept phases, quatre couloirs, des relais explicites, des portes Go/No-Go et des boucles de retour.</p>
+  <p class="lede" data-i18n="s5.lead2">Le gris est une porte, le rouge pointillé une boucle de correction.</p>
+
+  <div class="lanes" style="margin-top:30px" id="lanes"></div>
+</section>
+
+<!-- 6 ------------------------------------------------------------------->
+<section class="seq" id="s6" data-od-id="cadrage" data-screen-label="6 cadrage">
+  <div class="eyebrow"><span class="num">06</span><span class="rule"></span></div>
+  <h2 class="seq-t" data-i18n="s6.title">Verrouiller la gouvernance et signer le <em>contrat Entrée/Sortie</em></h2>
+  <p class="lede" data-i18n="s6.lead">Le kick-off ne se termine pas sur un tour de table : il se termine sur un RACI signé et des contacts joignables.</p>
+
+  <div class="detail-only" style="margin-top:28px">
+    <h3 class="blk-h">Ce que le kick-off doit produire</h3>
+    <div class="ck two" id="kick"></div>
+  </div>
+
+  <div class="detail-only" style="margin-top:34px">
+    <h3 class="blk-h">Tableau Entrée / Sortie — qui fournit quoi, qui approuve</h3>
+    <div class="tbl-wrap" id="io"></div>
+  </div>
+
+  <div class="note warn" style="margin-top:22px"><b>Point à figer.</b> La distance rampe-table n’est pas encore arbitrée (2 cm ou 5 cm). Tant qu’elle ne l’est pas, aucun binôme ne doit appliquer une valeur « au jugé » : le tableau est signé item par item.</div>
+</section>
+
+<!-- 7 ------------------------------------------------------------------->
+<section class="seq" id="s7" data-od-id="preparation" data-screen-label="7 preparation">
+  <div class="eyebrow"><span class="num">07</span><span class="rule"></span></div>
+  <h2 class="seq-t" data-i18n="s7.title">Coordonner les contributions des départements <em>avant J0</em></h2>
+  <p class="lede" data-i18n="s7.lead">De J-7 à J0, chaque élément a un propriétaire et une échéance. Un seul manquant bloque le démarrage.</p>
+
+  <div class="tl detail-only" id="timeline" style="margin-top:30px"></div>
+
+  <figure class="fig-wide" style="margin-top:36px">
+    <img src="assets/img/table-02-w.jpg" alt="Caisses en bois ouvertes avec les éléments de tables W400 démontés, plateaux et joues métalliques, visserie dans un bac" width="4000" height="3000" loading="lazy">
+    <figcaption class="fc">Kits ouverts : plateaux, joues, visserie — l’inventaire de complétude avant montage</figcaption>
+  </figure>
+
+  <div class="note" style="margin-top:24px">
+    <b>Ce que la photo montre.</b> Une caisse numérotée par binôme, aucun prêt entre binômes, contrôle quotidien signé. Ce n’est pas un décor : c’est la règle 2 appliquée telle qu’elle doit l’être sur site.
+  </div>
+</section>
+
+<!-- 8 ------------------------------------------------------------------->
+<section class="seq has-open" id="s8" data-od-id="standards" data-screen-label="8 standards">
+  <figure class="fig-wide step-fig" style="margin:0 0 32px"><img src="assets/img/table-01-w.jpg" alt="Table W400 réelle vue de trois quarts, plateau et semelle en U" loading="lazy"><figcaption class="fc">Le routage sous la table, tel qu’il doit être reproduit par chaque binôme.</figcaption></figure>
+
+  <div class="eyebrow"><span class="num">08</span><span class="rule"></span></div>
+  <h2 class="seq-t" data-i18n="s8.title">Figer les standards visuels <em>sur site</em> et gérer les boucles d’écart</h2>
+  <p class="lede" data-i18n="s8.lead">Un standard verbal n’est pas un standard.</p>
+  <p class="lede" data-i18n="s8.lead2">La photo validée par écrit fait foi ; toute modification est re-photographiée et re-validée avant application.</p>
+
+  <figure class="fig-duo" style="margin-top:30px">
+    <figure class="fig-wide" style="margin:0">
+      <img src="assets/img/table-06-w.jpg" alt="Table W400 installée en ligne sur une ligne de l’atelier ORY4, plateau noir, étagères internes" width="4000" height="3000" loading="lazy">
+      <figcaption class="fc">Implantation réelle dans l’atelier ORY4</figcaption>
+    </figure>
+    <figure class="fig-wide" style="margin:0">
+      <img src="assets/img/table-05-w.jpg" alt="Vue de la zone de montage ORY4 avec un élément de table pré-assemblé posé sur une caisse, convoyeurs en hauteur" width="4000" height="3000" loading="lazy">
+      <figcaption class="fc">Zone de montage et environnement réel : convoyeurs, racking, circulation</figcaption>
+    </figure>
+  </figure>
+
+  <div class="grid g2" style="margin-top:22px;align-items:start">
+    <div class="card">
+      <span class="tag is-long">Cab management — ORY4 Brétigny</span>
+      <h3>Référence photo du site, avec Ops présent</h3>
+      <ul style="font-size:.86rem;color:var(--ink-2);padding-left:16px;line-height:1.65">
+        <li>Vue d’ensemble, position du coffret</li>
+        <li>Dégagements et fixations</li>
+        <li>Interface table / cabinet</li>
+        <li>Confirmation écrite Ops annexée Phase 1</li>
+        <li>Prévaut sur toute description non imagée</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag is-long">Cable management — ETZ2 Metz</span>
+      <h3>Standard unique, critères vérifiables</h3>
+      <ul style="font-size:.86rem;color:var(--ink-2);padding-left:16px;line-height:1.65">
+        <li>Routage, fixation, protection</li>
+        <li>Rayon de courbure</li>
+        <li>Séparation puissance / signal</li>
+        <li>Étiquetage, zéro câble au sol</li>
+        <li>Propreté, approbation écrite IT + Ops</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid g3" style="margin-top:14px">
+    <div class="gate-card"><div class="q">Boucle d’écart</div><div class="crit">Signalé <b>avant</b> validation</div><div class="nogo"><b>NO-GO</b> si écart non signalé</div></div>
+    <div class="gate-card"><div class="q">Changement de configuration</div><div class="crit">Re-photo + <b>re-validation écrite</b></div><div class="nogo"><b>NO-GO</b> si changement verbal</div></div>
+    <div class="gate-card"><div class="q">Distribution</div><div class="crit">Annexes remises <b>à chaque binôme</b> avant démarrage</div><div class="nogo"><b>NO-GO</b> si binôme non formé</div></div>
+  </div>
+
+  <div class="viewer-wrap" style="margin-top:26px">
+    <div class="viewer-cap">
+      <span>Référence 3D</span>
+      <b>WFI W400 — table élévatrice réelle</b>
+      <span class="viewer-tag">W400 · 400-16060-01</span>
+    </div>
+    <div class="viewer-frame">
+      <iframe id="w400-frame" src="assets/w400/viewer.html"
+              title="Vue 3D interactive de la table élévatrice WFI W400 : éclatement, pièces, visserie"
+              loading="lazy" referrerpolicy="no-referrer"></iframe>
+    </div>
+    <p class="viewer-help">
+      Glisser pour tourner, molette pour zoomer, curseur pour éclater.
+      Cliquer une pièce ouvre sa fiche. <a href="assets/w400/viewer.html" target="_blank" rel="noopener">Ouvrir en plein écran</a>.
+    </p>
+  </div>
+  <p class="fig-note">
+    <b>Modèle WFI W400 (400-16060-01)</b>, assemblé depuis le fichier de modélisation du dossier et les photos du site.
+    Ce n’est pas un H400 — ne pas confondre.
+  </p>
+  <p class="fig-note">
+    Cotes contractuelles uniquement : plateau 1 600 × 600 × 24 mm, charge 400 kg, hauteur réglable, plage exacte à relever sur site.
+  </p>
+  <div class="grid g2" style="margin-top:18px;align-items:start">
+    <figure class="fig-wide" style="margin:0">
+      <img src="assets/img/table-01-w.jpg" alt="Table W400 de trois quarts, plateau stratifié gris, colonne centrale, châssis et semelle" width="4000" height="3000" loading="lazy">
+      <figcaption class="fc">W400 — vue de trois quarts, colonne et semelle</figcaption>
+    </figure>
+    <figure class="fig-wide" style="margin:0">
+      <img src="assets/img/table-04-w.jpg" alt="Table W400 de face derrière la ligne 3E du site ORY4" width="4000" height="3000" loading="lazy">
+      <figcaption class="fc">W400 — vue de face, au niveau des lignes</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 9 ------------------------------------------------------------------->
+<section class="seq" id="s9" data-od-id="arbitrage" data-screen-label="9 arbitrage">
+  <div class="eyebrow"><span class="num">09</span><span class="rule"></span></div>
+  <h2 class="seq-t" data-i18n="s9.title">Arbitrer les <em>6 décisions structurelles</em> et la bascule intérim</h2>
+  <p class="lede" data-i18n="s9.lead">Six décisions à approuver, et cinq points d’arbitrage sur la stratégie d’équipe. Rien ne démarre sans ces cases cochées.</p>
+
+  <div class="grid g2" style="margin-top:28px;align-items:start">
+    <div id="decisions"></div>
+    <div>
+      <h3 class="blk-h">Points à arbitrer — stratégie d’équipe</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Point</th><th>Options</th><th>Attendu</th></tr></thead>
+          <tbody>
+            <tr><td>Déclencheur d’appel des intérimaires</td><td>Dès 10 tables / dès 20 tables</td><td>À approuver</td></tr>
+            <tr><td>Nombre d’intérimaires</td><td>2 dédiés au démontage</td><td>À approuver</td></tr>
+            <tr><td>Répartition avant leur arrivée</td><td>4 montage / 4 démontage, puis 5/3</td><td>À approuver</td></tr>
+            <tr><td>Critère de bascule</td><td>Tables montées + espace de stockage</td><td>À approuver</td></tr>
+            <tr><td>Coût cible</td><td>Intérim démontage &lt; intérim montage</td><td>À confirmer</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="chartbox" style="margin-top:16px">
+        <figcaption>Le jalon de bascule et la composition du personnel</figcaption>
+        <div id="chart-switch"></div>
+      </figure>
+      <div class="note" style="margin-top:14px"><p><b>La stratégie est une proposition du manager</b>, pas une règle imposée.</p><p>Elle est ajustable selon la configuration du site, la disponibilité des zones et la performance de l’équipe — mais elle doit être approuvée avant démarrage.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 ------------------------------------------------------------------>
+<section class="seq" id="s10" data-od-id="execution" data-screen-label="10 execution">
+
+  <div class="eyebrow"><span class="num">10</span><span class="rule"></span></div>
+  <h2 class="seq-t" data-i18n="s10.title">Cadencer la production, imposer la <em>double validation</em> et piloter les KPI</h2>
+  <p class="lede" data-i18n="s10.lead">Aucune table n’est validée sur parole.</p>
+  <p class="lede" data-i18n="s10.lead2">Deux étages obligatoires : la checklist interne signée, puis le PV Amazon signé sur ses trois volets.</p>
+
+  <div class="grid g2" style="margin-top:26px;align-items:start">
+    <div>
+      <span class="tag">Workflow bloquant</span>
+      <div style="display:grid;gap:8px;margin-top:10px">
+        <div class="gate-card"><div class="q">Étape 1 — Contrôle interne Marchmont</div><div class="crit">Binôme remplit la checklist · Manager contrôle et signe</div><div class="nogo"><b>NO-GO</b> si non conforme → correction immédiate, aucune demande</div></div>
+        <div class="gate-card"><div class="q">Étape 2 — Validation Amazon</div><div class="crit">PV Ops + Safety + IT, chacun son volet</div><div class="nogo"><b>NO-GO</b> si un bloc manque → table « Non validé — Ne pas utiliser »</div></div>
+      </div>
+      <figure class="chartbox" style="margin-top:22px">
+        <figcaption>Ce que chaque table traverse avant d’être mise en service</figcaption>
+        <div id="chart-funnel"></div>
+      </figure>
+    </div>
+    <div>
+      <span class="tag">Checklist de tests interne — Annexe 6</span>
+      <div class="ck" id="checklist" style="margin-top:10px"></div>
+      <div class="ck-total" id="ckTotal"></div>
+    </div>
+  </div>
+
+  <h3 class="blk-h2 detail-only">Simulateur de scénarios</h3>
+  <div class="tabs" role="tablist" id="scTabs"></div>
+  <div id="scPanels"></div>
+
+  <h3 class="blk-h2">Pilotage — KPI de suivi</h3>
+  <div class="kpi" id="kpi"></div>
+
+  <div class="grid g2" style="margin-top:18px;align-items:start">
+    <figure class="chartbox">
+      <figcaption>Heures perdues par cause — situation initiale et cible</figcaption>
+      <div id="chart-hours"></div>
+    </figure>
+    <figure class="chartbox">
+      <figcaption>Cadence cible et points de mesure</figcaption>
+      <div id="chart-cadence"></div>
+    </figure>
+  </div>
+
+  <div class="grid g2" style="margin-top:24px">
+    <div class="note"><b>Revue hebdomadaire.</b> Ops + Safety + IT + Manager, six points, compte rendu écrit sous 24 heures, plan d’actions daté et attribué.</div>
+    <div class="note warn"><b>Règle d’or.</b> Tout blocage est remonté immédiatement, jamais en fin de journée. Slack et talkie-walkie sont outillés, pas décoratifs.</div>
+  </div>
+
+  <h3 class="blk-h2 detail-only">Matrice RACI — 18 activités, un seul Accountable par ligne</h3>
+  <div class="raci-filters" id="raciFilters"></div>
+  <div class="tbl-wrap" id="raci"></div>
+
+  <h3 class="blk-h2 detail-only">Matrice d’interactions</h3>
+  <div class="tbl-wrap" id="interactions"></div>
+</section>
+
+<!-- 11 ------------------------------------------------------------------>
+<section class="seq" id="s11" data-od-id="transfert" data-screen-label="11 transfert">
+  <div class="eyebrow"><span class="num">11</span><span class="rule"></span></div>
+  <h2 class="seq-t" data-i18n="s11.title">Réceptionner les lignes, clôturer les registres et <em>capitaliser le REX</em></h2>
+  <p class="lede" data-i18n="s11.lead">La clôture n’est pas un constat : c’est un transfert signé, avec des registres clos et un retour d’expérience réutilisable.</p>
+
+  <div class="grid g2" style="margin-top:28px;align-items:start">
+    <div>
+      <h3 class="blk-h">Checklist de passation finale</h3>
+      <div class="ck" id="passation"></div>
+      <div class="ck-total" id="passationTotal"></div>
+    </div>
+    <div>
+      <h3 class="blk-h">Ce qui est capitalisé</h3>
+      <div style="display:grid;gap:8px">
+        <div class="card"><b style="font-size:.88rem">Stratégie manager</b><p>Le séquencement « monter d’abord, démonter ensuite » et son critère de bascule.</p></div>
+        <div class="card"><b style="font-size:.88rem">Standard câblage</b><p>ETZ2 Metz comme référence unique, avec son annexe photo et ses critères.</p></div>
+        <div class="card"><b style="font-size:.88rem">Rituels de gouvernance</b><p>Revue hebdo à six points et compte rendu sous 24 h.</p></div>
+        <div class="card"><b style="font-size:.88rem">Registres</b><p>Badges rendus et clos, incidents journalisés, caisses inventoriées.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 ------------------------------------------------------------------>
+<section class="seq" id="s12" data-od-id="decisions" data-screen-label="12 decisions">
+  <div class="eyebrow"><span class="num">12</span><span class="rule"></span></div>
+  <h2 class="seq-t" data-i18n="s12.title">Engager le <em>plan d’actions daté</em> et lever les réserves</h2>
+  <p class="lede" data-i18n="s12.lead">Ce qui reste à décider, ce qui reste à figer, et où trouver les annexes utiles au terrain.</p>
+
+  <div class="grid g2" style="margin-top:28px;align-items:start">
+    <div>
+      <h3 class="blk-h">Points à figer avant signature</h3>
+      <div id="openPoints"></div>
+    </div>
+    <div>
+      <h3 class="blk-h">Règles de site non négociables</h3>
+      <div id="rules"></div>
+    </div>
+  </div>
+
+  <h3 class="blk-h2 detail-only">Annexes dynamiques</h3>
+  <div class="grid g2" style="align-items:start" id="annexes"></div>
+
+  <div class="grid g2" style="margin-top:26px;align-items:start">
+    <div>
+      <h3 style="font-size:.88rem;margin-bottom:8px">Glossaire</h3>
+      <dl class="glossary" id="glossary"></dl>
+    </div>
+    <div>
+      <h3 style="font-size:.88rem;margin-bottom:8px">FAQ opérationnelle</h3>
+      <div id="faq"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="fin">
+    <div>Amazon ORY4 — Brétigny × Marchmont · Décision &amp; coopération · v1.0 (document de travail, en attente d’approbation)</div>
+    <div style="display:flex;gap:14px">
+      <button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="text-decoration:underline">Revenir en haut</button>
+      <button onclick="window.print()" style="text-decoration:underline">Imprimer / PDF</button>
+    </div>
+  </div>
+</footer>
+
+<div id="modal" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <button class="x" data-close aria-label="Fermer">✕</button>
+    <h3 id="mt"></h3>
+    <div class="role" id="mr"></div>
+    <dl id="md"></dl>
+  </div>
+</div>
+
+<script>window.ORY4_LANG = (new URLSearchParams(location.search).get('lang') === 'en') ? 'en' : 'fr';</script>
+<script src="assets/content/fr.js"></script>
+<script src="assets/content/en.js"></script>
+<script src="assets/content/en-extra.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/i18n-left.js"></script>
+<script>
+/* Mode présentation — écouteur supplémentaire, sans écraser setMode().
+   app.js et ce script posent chacun son écouteur sur #m-exec / #m-work.
+   On ne relit PAS aria-pressed : les deux écouteurs s'exécutent dans un ordre
+   non garanti, une relecture donnerait l'état d'avant setMode(). Chaque bouton
+   fixe donc explicitement l'état voulu — indépendant de l'ordre. */
+(function () {
+  var body = document.body;
+  var pres = document.getElementById('pres');
+
+  function apply(on) {
+    body.classList.toggle('pres-mode', on);
+    if (pres) pres.hidden = !on;
+    if (on) window.scrollTo(0, 0);
+  }
+
+  var exec = document.getElementById('m-exec');
+  var work = document.getElementById('m-work');
+  if (exec) exec.addEventListener('click', function () { apply(true); });
+  if (work) work.addEventListener('click', function () { apply(false); });
+
+  var toWork = document.getElementById('pres-to-work');
+  if (toWork) toWork.addEventListener('click', function () {
+    var w = document.getElementById('m-work');
+    if (w) { w.click(); } else { apply(false); }
+  });
+
+  /* l'application restaure le mode mémorisé dans init() (DOMContentLoaded) :
+     on relit l'état APRÈS elle pour rester aligné au premier affichage. */
+  function init() {
+    var on = exec ? exec.getAttribute('aria-pressed') === 'true'
+                  : body.classList.contains('presentation');
+    apply(on);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 0); });
+  } else { init(); }
+})();
+</script>
+</body>
+</html>

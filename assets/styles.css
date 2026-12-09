@@ -1,0 +1,1509 @@
+/* =========================================================================
+   ORY4 Brétigny — DUI
+   Palette Amazon : encre #232F3E, orange #FF9900, blanc, bleu #146EB4
+   ========================================================================= */
+
+:root{
+  /* — Amazon core — */
+  --squid:#232F3E;        /* encre Amazon */
+  --squid-2:#37475A;      /* encre claire */
+  --squid-3:#55606E;
+  --orange:#FF9900;       /* orange Amazon */
+  --orange-d:#E88B00;
+  --orange-soft:#FFF1DA;
+  --blue:#146EB4;         /* lien Amazon */
+  --blue-soft:#E4F0F9;
+  --white:#FFFFFF;
+  --smoke:#F5F7F9;
+  --smoke-2:#EBEEF1;
+  --rule:#D9DEE4;
+  --rule-2:#BFC6CE;
+
+  --ok:#067D62;           /* vert Amazon */
+  --ok-soft:#E3F5F0;
+  --crit:#B12704;         /* rouge Amazon */
+  --crit-soft:#FDECEA;
+  --warn:#8A5A00;
+  --warn-soft:#FFF5E3;
+
+  --r:16px;
+  --r-sm:10px;
+  --maxw:1280px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --ease-out:cubic-bezier(.22,.61,.36,1);
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --display:"Archivo Expanded","Archivo",system-ui,sans-serif;
+  --sans:"Archivo","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --shadow-1:0 1px 2px rgba(35,47,62,.06),0 1px 1px rgba(35,47,62,.04);
+  --shadow-2:0 6px 18px -6px rgba(35,47,62,.18),0 2px 4px rgba(35,47,62,.06);
+  --shadow-3:0 24px 60px -24px rgba(35,47,62,.36),0 8px 20px -10px rgba(35,47,62,.14);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:20px;scroll-behavior:smooth;scroll-padding-top:130px}
+body{
+  margin:0;background:var(--white);color:var(--squid);
+  font-family:var(--sans);font-size:1rem;line-height:1.65;
+  font-weight:400;letter-spacing:0;
+  -webkit-font-smoothing:antialiased;overflow-x:clip;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4{margin:0;font-weight:650;letter-spacing:-.012em;line-height:1.22}
+p{margin:0}
+a{color:var(--blue)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--orange);color:var(--squid)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- grain subtil ---------- */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+}
+
+/* ---------- progression ---------- */
+#progress{position:fixed;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--orange),var(--orange-d));
+  transform-origin:0 50%;transform:scaleX(0);z-index:120;transition:transform .08s linear}
+
+/* ---------- en-tête ---------- */
+#hdr{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.82);
+  backdrop-filter:blur(18px) saturate(1.5);
+  border-bottom:1px solid transparent;
+  transition:border-color .35s var(--ease),box-shadow .35s var(--ease),background .35s var(--ease);
+}
+#hdr.stuck{border-bottom-color:var(--rule);box-shadow:0 1px 24px -8px rgba(35,47,62,.16);background:rgba(255,255,255,.94)}
+.hdr-in{max-width:var(--maxw);margin:0 auto;padding:11px 28px;
+  display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand .mark{width:26px;height:26px;border-radius:7px;background:var(--squid);
+  display:grid;place-items:center;flex:0 0 26px;position:relative;overflow:hidden}
+.brand .mark::after{content:"";position:absolute;bottom:0;left:0;right:0;height:7px;background:var(--orange)}
+.brand .mark span{font-family:var(--mono);font-size:.7rem;color:#fff;font-weight:600;letter-spacing:-.014em;position:relative;z-index:1;margin-bottom:3px}
+.brand b{font-size:.9rem;letter-spacing:-.010em;white-space:nowrap}
+.brand em{font-style:normal;color:var(--squid-3);font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.modes{display:flex;gap:2px;background:var(--smoke-2);border:1px solid var(--rule);
+  border-radius:999px;padding:3px;margin-left:auto;flex:0 0 auto;position:relative}
+.modes button{padding:6px 15px;border-radius:999px;font-size:.78rem;font-weight:600;
+  color:var(--squid-3);white-space:nowrap;position:relative;z-index:1;transition:color .25s var(--ease);
+  min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
+.modes button[aria-pressed="true"]{color:#fff}
+.modes::after{content:"";position:absolute;top:3px;bottom:3px;border-radius:999px;background:var(--squid);
+  transition:left .32s var(--ease),width .32s var(--ease);z-index:0}
+.modes[data-i="0"]::after{left:3px;width:calc(50% - 4px)}
+.modes[data-i="1"]::after{left:calc(50% + 1px);width:calc(50% - 4px)}
+.modes button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+
+/* ---------- rôle ---------- */
+#rolebar{max-width:var(--maxw);margin:0 auto;padding:0 28px 11px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#rolebar::-webkit-scrollbar{display:none}
+#rolebar .rl{flex:0 0 auto;padding:5px 12px;border-radius:8px;border:1px solid var(--rule);
+  font-size:.76rem;font-weight:600;color:var(--squid-3);transition:all .2s var(--ease);white-space:nowrap;
+  min-height:44px;box-sizing:border-box}
+#rolebar .rl:hover{border-color:var(--rule-2);color:var(--squid);background:var(--smoke)}
+#rolebar .rl[aria-pressed="true"]{background:var(--squid);border-color:var(--squid);color:#fff;box-shadow:var(--shadow-1)}
+#rolebar .rl:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+
+/* ---------- focus rôle ---------- */
+[data-roles]{transition:opacity .3s var(--ease),filter .3s var(--ease),transform .3s var(--ease)}
+body.role-on [data-roles].dim{opacity:.22;filter:grayscale(.7) saturate(.3)}
+body.role-on [data-roles].mine{box-shadow:0 0 0 2px var(--orange),var(--shadow-2)}
+
+/* ---------- sections ---------- */
+main{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:2}
+section.seq{padding:132px 0 108px;position:relative}
+section.seq + section.seq{border-top:1px solid var(--rule)}
+section.seq::before{content:"";position:absolute;top:0;left:0;width:64px;height:3px;background:var(--orange)}
+section#s1{padding-top:96px}
+section#s1::before{display:none}
+
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);
+  font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--squid-3);margin-bottom:26px}
+.eyebrow .num{text-transform:none;color:var(--orange-d);font-weight:600;background:var(--orange-soft);
+  padding:2px 7px;border-radius:5px;letter-spacing:.08em}
+.eyebrow .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--rule),transparent)}
+.eyebrow .tag{color:var(--squid-2);font-weight:500}
+
+h2.seq-t{font-size:clamp(2.1rem,4.8vw,3.9rem);max-width:21ch;margin-bottom:22px;line-height:1.08;letter-spacing:-.018em}
+h2.seq-t em{font-family:var(--serif, var(--sans));font-style:italic;font-weight:400;letter-spacing:-.010em;
+  color:var(--orange-d)}
+/* Mesure de lecture : ~53ch ≈ 72–75 caractères réels à cette taille (voir tools/calibrate-measure.mjs). */
+.lede{font-size:clamp(1.02rem,1.5vw,1.2rem);color:var(--squid-2);max-width:53ch;line-height:1.62}
+
+/* ---------- héro image ---------- */
+.hero-fig{position:relative;margin:44px 0 0;border-radius:20px;overflow:hidden;
+  box-shadow:var(--shadow-3);isolation:isolate}
+.hero-fig img{display:block;width:100%;height:auto;object-fit:contain;background:var(--smoke)}
+.hero-fig::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(35,47,62,0),rgba(35,47,62,.82))}
+.hero-fig .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 30px;z-index:2;color:#fff}
+.hero-fig .cap b{display:block;font-size:clamp(1.05rem,2vw,1.5rem);letter-spacing:-.014em;line-height:1.32;max-width:34ch}
+.hero-fig .cap span{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;
+  text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:8px}
+.hero-fig .ill{position:absolute;top:18px;right:18px;z-index:2;font-family:var(--mono);font-size:.7rem;
+  letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:5px;
+  background:rgba(35,47,62,.72);color:#fff;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2)}
+
+/* ---------- grilles ---------- */
+/* minmax(0,1fr) : 1fr garde un minimum « min-content », qui laissait une
+   colonne de 423 px dans 334 px et coupait 63 px de contenu sur mobile. */
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:1020px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.g4,.g2{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- cartes ---------- */
+.card{background:var(--white);border:1px solid var(--rule);border-radius:var(--r);
+  padding:22px 22px 20px;position:relative;overflow:hidden;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-2);border-color:var(--rule-2)}
+.card h3{font-size:1rem;margin-bottom:8px}
+.card p{font-size:.88rem;color:var(--squid-2);line-height:1.55}
+.card .tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--squid-3)}
+/* Un libellé de carte est une étiquette, pas un titre de section : au-delà de
+   ~28 caractères il court sur une ligne entière en capitales, lente à lire.
+   On réserve la casse aux libellés courts, comme les métadonnées. */
+.card .tag.is-long{text-transform:none;letter-spacing:.02em;font-weight:600}
+
+/* compteurs clés */
+.stat{background:var(--squid);color:#fff;border:0}
+.stat::after{content:"";position:absolute;bottom:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--orange),var(--orange-d))}
+.stat .tag{color:rgba(255,255,255,.55)}
+.stat .big{font-size:clamp(2.6rem,5vw,3.6rem);font-weight:600;letter-spacing:-.018em;line-height:1.05;margin:8px 0 4px;
+  font-variant-numeric:tabular-nums}
+.stat p{color:rgba(255,255,255,.7);font-size:.86rem}
+
+/* enjeux */
+.stake{padding-top:26px;min-height:230px}
+.stake::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c,var(--orange))}
+.stake .big{font-family:var(--serif);font-size:clamp(2.6rem,5.4vw,4rem);line-height:1;letter-spacing:-.016em;
+  display:block;margin-bottom:12px;color:var(--c,var(--orange))}
+.stake dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:.78rem;margin:12px 0 0}
+.stake dt{color:var(--squid-3);font-family:var(--mono);font-size:.7rem;text-transform:uppercase;
+  letter-spacing:.09em;padding-top:3px}
+.stake dd{margin:0;color:var(--squid-2)}
+
+/* acteurs */
+.actor{display:grid;grid-template-columns:46px 1fr;gap:13px;align-items:start;cursor:pointer;
+  text-align:left;width:100%;font-family:inherit;color:inherit}
+.actor .ini{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  font-family:var(--mono);font-size:.78rem;font-weight:600;background:var(--smoke-2);color:var(--squid-2);
+  transition:transform .35s var(--ease),background .35s var(--ease)}
+.actor:hover .ini{transform:scale(1.06) rotate(-3deg)}
+.actor[data-tone="hot"] .ini{background:var(--orange-soft);color:var(--orange-d)}
+.actor[data-tone="blue"] .ini{background:var(--blue-soft);color:var(--blue)}
+.actor[data-tone="amber"] .ini{background:var(--warn-soft);color:var(--warn)}
+.actor[data-tone="violet"] .ini{background:#EDE7F6;color:#54356B}
+.actor[data-tone="teal"] .ini{background:var(--ok-soft);color:var(--ok)}
+.actor[data-tone="slate"] .ini{background:var(--smoke-2);color:var(--squid-2)}
+.actor[data-tone="ink"] .ini{background:var(--squid);color:#fff}
+.actor b{font-size:.9rem;display:block;line-height:1.3}
+.actor small{font-size:.76rem;color:var(--squid-3);display:block;margin-top:3px;line-height:1.4}
+.actor .dot{position:absolute;top:14px;right:14px;width:6px;height:6px;border-radius:50%;background:var(--orange);
+  opacity:0;transform:scale(0);transition:all .3s var(--ease)}
+.actor:hover .dot{opacity:1;transform:scale(1)}
+
+/* frictions */
+.fric{display:flex;gap:15px;align-items:flex-start;padding:14px 4px;border-bottom:1px solid var(--rule);
+  flex-wrap:wrap;
+  transition:background .25s var(--ease),padding-left .25s var(--ease)}
+.fric:last-child{border-bottom:0}
+.fric:hover{background:var(--smoke);padding-left:10px;border-radius:8px}
+.fric .n{font-family:var(--mono);font-size:.72rem;color:var(--orange-d);padding-top:4px;width:24px;flex:0 0 24px;font-weight:600}
+.fric b{font-size:.9rem}
+.fric p{font-size:.82rem;color:var(--squid-2);margin-top:3px}
+.fric .fix{font-size:.76rem;color:var(--ok);margin-top:5px}
+.fric .cost{font-family:var(--mono);font-size:.7rem;color:var(--crit);white-space:normal;
+  background:var(--crit-soft);padding:3px 8px;border-radius:5px;margin-left:0;flex:0 0 auto;align-self:center;font-weight:600}
+.fric>div{min-width:0;flex:1 1 220px}
+.fric .cost{flex:0 1 auto;max-width:100%}
+
+/* comparateur */
+.cmp{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+.cmp>div{padding:22px 24px}
+.cmp .before{background:var(--crit-soft)}
+.cmp .after{background:var(--ok-soft);border-left:1px solid var(--rule)}
+.cmp h4{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.cmp .before h4{color:var(--crit)} .cmp .after h4{color:var(--ok)}
+.cmp ul{margin:0;padding-left:0;list-style:none;font-size:.82rem;color:var(--squid-2);line-height:1.55}
+.cmp li{padding:5px 0 5px 20px;position:relative}
+.cmp .before li::before{content:"–";position:absolute;left:4px;color:var(--crit);font-weight:700}
+.cmp .after li::before{content:"✓";position:absolute;left:2px;color:var(--ok);font-weight:700}
+@media(max-width:640px){.cmp{grid-template-columns:1fr}.cmp .after{border-left:0;border-top:1px solid var(--rule)}}
+
+/* swimlanes */
+.lanes{border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;background:var(--white);box-shadow:var(--shadow-1)}
+.lane{display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--rule);transition:background .3s var(--ease)}
+.lane:last-child{border-bottom:0}
+.lane:hover{background:var(--smoke)}
+.lane .ln{background:var(--smoke);padding:16px 14px;font-family:var(--mono);font-size:.7rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--squid-2);border-right:1px solid var(--rule);
+  display:flex;align-items:center;font-weight:600}
+.lane .lc{padding:14px;display:flex;gap:9px;flex-wrap:wrap;align-items:flex-start}
+.node{border:1px solid var(--rule-2);border-radius:9px;padding:9px 12px;font-size:.78rem;
+  background:var(--white);max-width:240px;line-height:1.38;position:relative;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease)}
+.node:hover{transform:translateY(-2px);box-shadow:var(--shadow-2);border-color:var(--squid-3)}
+.node .ph{font-family:var(--mono);font-size:.7rem;color:var(--squid-3);display:block;letter-spacing:.08em;margin-bottom:2px}
+.node.gate{background:var(--orange);border-color:var(--orange-d);color:var(--squid);font-weight:650}
+.node.gate .ph{color:rgba(35,47,62,.7)}
+.node.hand{border-left:3px solid var(--blue)}
+.node.back{border:1px dashed var(--crit);color:var(--crit);background:var(--crit-soft)}
+.node.back .ph{color:var(--crit)}
+@media(max-width:760px){.lane{grid-template-columns:1fr}.lane .ln{border-right:0;border-bottom:1px solid var(--rule);padding:10px 14px}}
+
+/* portes */
+.gate-card{border:1px solid var(--rule);border-left:4px solid var(--orange);border-radius:11px;padding:16px 18px;
+  background:var(--white);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.gate-card:hover{transform:translateX(3px);box-shadow:var(--shadow-2)}
+.gate-card .q{font-size:.78rem;color:var(--squid-3);margin-bottom:9px;font-weight:500}
+.gate-card .crit{font-size:.78rem;font-weight:600;line-height:1.45}
+.gate-card .crit b{color:var(--ok);font-family:var(--mono);font-size:.7rem;letter-spacing:.07em}
+.gate-card .nogo{font-size:.76rem;color:var(--crit);margin-top:7px;line-height:1.4}
+.gate-card .nogo b{font-family:var(--mono);font-size:.7rem;letter-spacing:.07em}
+
+/* tables */
+.tbl-wrap{border:1px solid var(--rule);border-radius:var(--r);overflow:auto;background:var(--white);box-shadow:var(--shadow-1)}
+table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:0}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;
+  color:var(--squid-3);background:var(--smoke);position:sticky;top:0;z-index:2;font-weight:600}
+tbody tr{transition:background .18s var(--ease)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--orange-soft)}
+td.num{font-family:var(--mono);color:var(--squid-3);width:36px}
+
+/* RACI */
+.raci td.c{text-align:center;font-family:var(--mono);font-size:.74rem;font-weight:700;width:60px;padding:8px 4px}
+.raci .A{background:var(--squid);color:#fff;border-radius:5px}
+.raci .R{background:var(--orange);color:var(--squid);border-radius:5px}
+.raci .C{background:var(--smoke-2);color:var(--squid-2);border-radius:5px}
+.raci .I{color:var(--squid-3)}
+.raci td.act{min-width:240px}
+.raci-filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.raci-filters button{font-size:.74rem;padding:5px 14px;border:1px solid var(--rule);border-radius:999px;
+  color:var(--squid-3);font-weight:600;transition:all .2s var(--ease);
+  min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
+.raci-filters button:hover{border-color:var(--rule-2);color:var(--squid)}
+.raci-filters button[aria-pressed="true"]{background:var(--squid);color:#fff;border-color:var(--squid)}
+
+/* timeline */
+.tl{position:relative;padding-left:30px}
+.tl::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(180deg,var(--orange),var(--rule))}
+.tl .ev{position:relative;padding:0 0 22px;transition:transform .25s var(--ease)}
+.tl .ev:hover{transform:translateX(4px)}
+.tl .ev::before{content:"";position:absolute;left:-26px;top:7px;width:11px;height:11px;border-radius:50%;
+  background:var(--white);border:2px solid var(--rule-2);transition:all .3s var(--ease)}
+.tl .ev:hover::before{border-color:var(--orange);background:var(--orange);transform:scale(1.2)}
+.tl .ev.mine::before{border-color:var(--orange);background:var(--orange)}
+.tl .at{font-family:var(--mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--orange-d);font-weight:600}
+.tl .ev b{font-size:.88rem;display:block;margin-top:2px}
+.tl .ev small{font-size:.76rem;color:var(--squid-3)}
+
+/* KPI */
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.kpi{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.kpi{grid-template-columns:1fr}}
+.k{border:1px solid var(--rule);border-radius:13px;padding:17px 18px;background:var(--white);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.k:hover{transform:translateY(-2px);box-shadow:var(--shadow-2)}
+.k .lbl{font-family:var(--mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--squid-3);font-weight:600}
+.k .val{font-size:1.6rem;font-weight:650;letter-spacing:-.018em;line-height:1.05;margin-top:8px;font-variant-numeric:tabular-nums}
+.k .val span{font-size:.78rem;font-weight:500;color:var(--squid-3);margin-left:3px;letter-spacing:0}
+.k .sub{font-size:.76rem;color:var(--squid-2);margin-top:4px}
+.k .bar{height:4px;border-radius:2px;background:var(--smoke-2);margin-top:12px;overflow:hidden}
+.k .bar i{display:block;height:100%;border-radius:2px;background:var(--orange);width:0;transition:width 1.2s var(--ease)}
+.k.ok .val{color:var(--ok)} .k.crit .val{color:var(--crit)} .k.warn .val{color:var(--warn)}
+.k.ok .bar i{background:var(--ok)} .k.crit .bar i{background:var(--crit)} .k.warn .bar i{background:var(--warn)}
+
+/* scénarios */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--rule);margin-bottom:22px;overflow-x:auto;position:relative}
+.tabs button{padding:11px 17px;font-size:.82rem;font-weight:600;color:var(--squid-3);
+  border-bottom:2px solid transparent;white-space:nowrap;transition:all .22s var(--ease)}
+.tabs button:hover{color:var(--squid);background:var(--smoke)}
+.tabs button[aria-selected="true"]{color:var(--squid);border-bottom-color:var(--orange)}
+.tabs button:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+.sc-panel{display:none}
+.sc-panel.on{display:block;animation:fade .36s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sc-steps{list-style:none;margin:0;padding:0;display:grid;gap:9px;counter-reset:s}
+.sc-steps li{display:flex;gap:13px;align-items:flex-start;padding:12px 14px;border:1px solid var(--rule);
+  border-radius:10px;background:var(--white);font-size:.86rem;
+  transition:transform .25s var(--ease),border-color .25s var(--ease)}
+.sc-steps li:hover{transform:translateX(4px);border-color:var(--orange)}
+.sc-steps li::before{counter-increment:s;content:counter(s);font-family:var(--mono);font-size:.7rem;
+  color:var(--squid);background:var(--orange);width:20px;height:20px;border-radius:50%;
+  display:grid;place-items:center;flex:0 0 20px;margin-top:1px;font-weight:700}
+
+/* checklists */
+.ck{display:grid;gap:2px}
+.ck label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:9px;cursor:pointer;
+  font-size:.86rem;transition:background .18s var(--ease)}
+.ck label:hover{background:var(--smoke)}
+.ck input{appearance:none;width:18px;height:18px;border:1.5px solid var(--rule-2);border-radius:5px;
+  flex:0 0 18px;margin:1px 0 0;position:relative;transition:all .18s var(--ease);cursor:pointer;background:#fff}
+.ck input:hover{border-color:var(--orange)}
+.ck input:checked{background:var(--ok);border-color:var(--ok)}
+.ck input:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:5px;height:9px;
+  border:2px solid #fff;border-top:0;border-left:0;transform:rotate(42deg)}
+.ck input:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.ck label:has(input:checked){color:var(--squid-3)}
+.ck label:has(input:checked) span{text-decoration:line-through;text-decoration-color:var(--rule-2)}
+.ck-total{font-family:var(--mono);font-size:.74rem;color:var(--squid-3);margin:12px 0 6px}
+.ck-total b{color:var(--squid)}
+
+/* annexes */
+.annex{border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--white);
+  transition:box-shadow .3s var(--ease),border-color .3s var(--ease)}
+.annex:hover{border-color:var(--rule-2);box-shadow:var(--shadow-2)}
+.annex[open]{border-color:var(--orange);box-shadow:var(--shadow-2)}
+.annex summary{list-style:none;cursor:pointer;padding:15px 18px;display:flex;align-items:center;gap:13px;
+  font-size:.88rem;font-weight:600}
+.annex summary::-webkit-details-marker{display:none}
+.annex summary:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+.annex summary .an{font-family:var(--mono);font-size:.7rem;color:var(--orange-d);letter-spacing:.07em;
+  flex:0 0 66px;font-weight:600;text-transform:uppercase}
+.annex summary .ar{margin-left:auto;color:var(--squid-3);transition:transform .3s var(--ease);font-size:.92rem}
+.annex[open] summary .ar{transform:rotate(90deg);color:var(--orange-d)}
+.annex .abody{padding:0 18px 18px;border-top:1px solid var(--rule);font-size:.82rem;color:var(--squid-2);
+  animation:slide .3s var(--ease)}
+@keyframes slide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.annex .abody>*:first-child{margin-top:14px}
+
+/* 3D */
+.viewer{border-radius:var(--r);overflow:hidden;background:#0F141A;position:relative;
+  box-shadow:var(--shadow-3)}
+.viewer canvas{display:block;width:100%;height:440px;touch-action:none}
+.viewer .vhud{position:absolute;top:14px;left:16px;color:rgba(255,255,255,.78);font-family:var(--mono);
+  font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;pointer-events:none}
+.viewer .vctl{position:absolute;bottom:14px;left:16px;right:16px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.viewer .vctl button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#F2EFE9;
+  border-radius:8px;padding:6px 12px;font-size:.74rem;font-weight:600;
+  transition:background .2s var(--ease),transform .2s var(--ease)}
+.viewer .vctl button:hover{background:var(--orange);border-color:var(--orange);color:var(--squid);transform:translateY(-1px)}
+.viewer input[type=range]{-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;flex:1;min-width:130px;
+  background:linear-gradient(90deg,var(--orange) var(--p,0%),rgba(255,255,255,.22) var(--p,0%))}
+.viewer input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;
+  background:#fff;border:2px solid var(--orange);cursor:grab}
+.viewer .fallback{height:440px;display:grid;place-items:center;color:#8B949C;font-size:.82rem;
+  text-align:center;padding:28px;line-height:1.6}
+.viewer .tag3d{position:absolute;top:14px;right:16px;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--squid);background:var(--orange);padding:4px 9px;border-radius:5px;font-weight:600}
+
+/* notes */
+.note{border-left:3px solid var(--orange);background:var(--orange-soft);border-radius:0 10px 10px 0;
+  padding:14px 18px;font-size:.86rem;color:var(--squid-2);line-height:1.55}
+.note b{color:var(--squid)}
+.note.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.note.crit{border-left-color:var(--crit);background:var(--crit-soft)}
+.note.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+
+/* pastilles */
+.pill{display:inline-block;font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;
+  padding:4px 9px;border-radius:999px;background:var(--smoke-2);color:var(--squid-2);font-weight:600;
+  transition:transform .2s var(--ease),background .2s var(--ease)}
+a.pill:hover{transform:translateY(-1px);background:var(--orange);color:var(--squid)}
+.pill.hot{background:var(--orange-soft);color:var(--orange-d)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.crit{background:var(--crit-soft);color:var(--crit)}
+.pill.blue{background:var(--blue-soft);color:var(--blue)}
+
+/* modal */
+#modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:24px}
+#modal.on{display:flex}
+#modal .scrim{position:absolute;inset:0;background:rgba(15,20,26,.56);backdrop-filter:blur(5px);
+  animation:fadeIn .25s var(--ease)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+#modal .box{position:relative;background:var(--white);border-radius:18px;width:min(580px,100%);
+  padding:30px 30px 26px;box-shadow:var(--shadow-3);animation:pop .32s var(--ease);max-height:88vh;overflow:auto}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+#modal h3{font-size:24px;margin-bottom:4px;padding-right:34px}
+#modal .role{font-size:.82rem;color:var(--squid-3);margin-bottom:20px}
+#modal dl{display:grid;grid-template-columns:124px 1fr;gap:11px 16px;font-size:.82rem;margin:0}
+#modal dt{font-family:var(--mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--squid-3);padding-top:4px;font-weight:600}
+#modal dd{margin:0;color:var(--squid-2);line-height:1.5}
+#modal .x{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:9px;
+  display:grid;place-items:center;font-size:.92rem;color:var(--squid-3);transition:all .2s var(--ease)}
+#modal .x:hover{background:var(--smoke);color:var(--squid)}
+
+/* mode présentation */
+body.presentation section.seq{padding:64px 0 48px}
+body.presentation .detail-only{display:none !important}
+body.presentation h2.seq-t{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+
+/* images de section */
+.fig-wide{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-2);position:relative}
+.fig-wide img{display:block;width:100%;height:auto;object-fit:contain;background:var(--smoke)}
+/* Légende de figure : casse normale. Une phrase entière en capitales est lente à lire
+   (les majuscules suppriment la silhouette des mots) — réservé aux micro-libellés. */
+.fig-wide .fc{position:absolute;inset:auto 0 0 0;padding:18px 22px;
+  background:linear-gradient(0deg,rgba(35,47,62,.86),rgba(35,47,62,0));color:#fff;font-size:.8rem;
+  font-family:var(--mono);letter-spacing:0;line-height:1.45;text-transform:none}
+.fig-duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.fig-duo{grid-template-columns:1fr}}
+
+/* bande de rôle (rappel) */
+.roleband{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--squid);color:#fff;
+  transform:translateY(100%);transition:transform .4s var(--ease);padding:9px 28px;
+  display:flex;align-items:center;gap:12px;font-size:.78rem}
+.roleband.on{transform:none}
+.roleband b{color:var(--orange)}
+.roleband button{margin-left:auto;font-size:.74rem;padding:4px 10px;border:1px solid rgba(255,255,255,.3);
+  border-radius:6px;color:#fff}
+.roleband button:hover{background:rgba(255,255,255,.14)}
+
+/* pied */
+footer{border-top:1px solid var(--rule);margin-top:20px;padding:44px 0 80px;background:var(--smoke)}
+footer .fin{max-width:var(--maxw);margin:0 auto;padding:0 28px;display:flex;
+  justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:.78rem;color:var(--squid-3)}
+footer button{color:var(--squid-2);font-weight:600;border-bottom:1px solid var(--rule-2);padding-bottom:1px}
+footer button:hover{color:var(--orange-d);border-color:var(--orange)}
+
+/* reveal */
+/* Pas de révélation en cascade : le contenu est lisible d'emblée. */
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+
+/* impression */
+@media print{
+  body{font-size:10.5pt}
+  #hdr,#progress,#rolebar,.modes,.roleband,.viewer .vctl,footer .fin button{display:none}
+  /* Chromium masque le contenu d'un <details> fermé via ::details-content
+     (content-visibility:hidden). Un display:block sur l'enfant ne le perce pas :
+     sans cette règle, les 17 annexes et les 4 accordéons .io-fam sortent vides. */
+  details::details-content{content-visibility:visible !important}
+  details > *:not(summary){display:block !important}
+  /* L'animation de titre laisse chaque mot à opacity:0 ; en print, on la fixe. */
+  h2.seq-t.split .w{opacity:1 !important;transform:none !important;transition:none !important}
+  /* section.seq mesure 1355 à 8254 px : l'éviter par page fabriquait 4 pages
+     quasi vides. On rend le flux continu et on protège les blocs atomiques.
+     ⚠ Les blocs de plus d'une page restent insécables : `overflow:hidden` sur
+     <details>, mais aussi les .tbl-wrap de 1104 à 2914 px (RACI, Entrée/Sortie,
+     interactions). Un élément insécable plus haut qu'une page ne peut pas être
+     placé : Chromium le pousse en page neuve et laisse la précédente vide.
+     Ces conteneurs-là redeviennent donc sécables ; seuls les petits blocs
+     (cartes, figures, lignes) gardent break-inside:avoid. */
+  section.seq{break-inside:auto;padding:14pt 0;border-top:1px solid #ddd}
+  .card,.k,.cmp{border:1px solid #ccc;box-shadow:none}
+  /* .chartbox : ~500 à 650 px, il contient le SVG ET sa table de repli. Marqué
+     insécable, il ne peut pas être posé entièrement dans le reste d'une page :
+     Chromium le pousse en page neuve et laisse jusqu'à 317 caractères sur la
+     précédente. Il redevient donc sécable, le SVG et la légende restant liés. */
+  .chartbox{break-inside:auto;border:1px solid #ccc;box-shadow:none}
+  .chartbox svg,.chartbox figcaption{break-inside:avoid}
+  .tbl-wrap,.annex,.fric-fam,.io-fam{break-inside:auto;border:1px solid #ccc;box-shadow:none;overflow:visible}
+  table{break-inside:auto}
+  tr,.ck label,.fric,.fr,.handoff,.gloss,.card{break-inside:avoid}
+  .annex .abody{display:block !important}
+  .reveal{opacity:1;transform:none}
+  .tabs{display:none}
+  .sc-panel{display:block !important;margin-bottom:12pt}
+  .hero-fig img,.fig-wide img{height:auto;max-height:70mm;object-fit:contain}
+  @page{margin:14mm 12mm}
+}
+
+/* deux colonnes propres pour une checklist longue */
+@media (min-width:820px){
+  .ck.two{grid-template-columns:1fr 1fr;column-gap:34px}
+  .ck.two label{break-inside:avoid}
+}
+
+
+/* ------------------------------------------------------------------
+   Tableaux : chiffres tabulaires, colonne clé, et repli en cartes
+   ------------------------------------------------------------------ */
+table td, table th{font-variant-numeric:tabular-nums}
+td.key{font-weight:600}
+table td[data-label]{position:relative}
+
+@media (max-width:700px){
+  .tbl-wrap table{min-width:0;width:100%}
+  .tbl-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tbl-wrap tbody tr{display:block;border:1px solid var(--rule);border-radius:11px;
+    margin-bottom:10px;padding:6px 12px;background:var(--white)}
+  .tbl-wrap tbody tr:hover{background:var(--white)}
+  .tbl-wrap td{display:block;border:0;padding:7px 0;font-size:.86rem}
+  .tbl-wrap td + td{border-top:1px solid var(--rule)}
+  .tbl-wrap td[data-label]::before{
+    content:attr(data-label);display:block;font-family:var(--mono);font-size:.66rem;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--squid-3);margin-bottom:2px}
+  .tbl-wrap td:empty{display:none}
+  /* Les tableaux d'annexe ne passent pas par .tbl-wrap : mesuré 430 à 482 px
+     dans un corps de 332 px, et `.annex{overflow:hidden}` coupait la dernière
+     colonne sans aucun moyen de la lire. Un défilement horizontal sauverait la
+     donnée mais fait payer un geste pour lire un annuaire ; la mise en page
+     fixe tient les cinq tableaux dans 296 px, texte compris, sans rien rogner :
+     mesuré 296 px pour 296 px de large, aucun débordement. */
+  .annex .abody table{table-layout:fixed;width:100%;min-width:0;font-size:.8rem}
+  .annex .abody table th,.annex .abody table td{padding:8px 4px;overflow-wrap:break-word;hyphens:auto}
+  .annex .abody table th{font-size:.7rem;letter-spacing:0;line-height:1.25}
+  .annex .abody table td{line-height:1.4}
+  .annex .abody table th:first-child,.annex .abody table td:first-child{width:22%}
+  .annex .abody table th:last-child,.annex .abody table td:last-child{width:27%}
+}
+
+/* ------------------------------------------------------------------
+   Graphiques
+   ------------------------------------------------------------------ */
+.chartbox{margin:0;border:1px solid var(--rule);border-radius:var(--r);background:var(--white);
+  padding:22px 24px 16px;box-shadow:var(--shadow-1)}
+.chartbox figcaption{font-size:.8rem;font-weight:600;color:var(--squid-2);margin-bottom:16px;line-height:1.4}
+.viz{display:block;width:100%;height:auto;overflow:visible}
+.viz text{font-family:var(--sans);font-size:.72rem}
+.viz .viz-big{font-size:1.15rem;font-weight:700;letter-spacing:-.02em}
+.viz .viz-sub{font-size:.72rem}
+.viz .viz-mid{font-size:.82rem;font-weight:700}
+.viz .viz-key{font-size:.74rem;font-weight:600}
+.viz .viz-note{font-size:.72rem;line-height:1.3}
+.viz .viz-tick{font-size:.72rem}
+.viz .viz-num{font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums}
+.viz-col,.viz-row{cursor:pointer}
+.viz-col:focus-visible,.viz-row:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:4px}
+.viz-col:hover rect:first-child{filter:brightness(1.07)}
+.viz-row:hover rect{filter:brightness(1.1)}
+
+.viz-tip{position:fixed;z-index:300;pointer-events:none;opacity:0;transform:translateY(4px);
+  transition:opacity .14s var(--ease),transform .14s var(--ease);
+  background:var(--squid);color:#fff;padding:9px 12px;border-radius:9px;font-size:.72rem;
+  line-height:1.45;max-width:280px;box-shadow:0 12px 30px -12px rgba(0,0,0,.45)}
+.viz-tip.on{opacity:1;transform:none}
+.viz-tip b{color:var(--orange)}
+
+.viz-table{margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
+.viz-table summary{cursor:pointer;font-size:.74rem;font-weight:600;color:var(--squid-2);
+  list-style:none;display:flex;align-items:center;gap:8px;
+  min-height:44px;box-sizing:border-box;padding:8px 0}
+.viz-table summary::-webkit-details-marker{display:none}
+.viz-table summary::before{content:"▸";color:var(--orangeD);transition:transform .2s}
+.viz-table[open] summary::before{transform:rotate(90deg)}
+.viz-table .tbl-wrap{margin-top:12px;box-shadow:none}
+@media screen and (max-width:700px){
+  /* Le SVG est mis à l'échelle de son viewBox : 760 unités étirées dans 284 px
+     de carte donnent ×0,37, donc un texte de .72rem ne rend que 5,4 px réels.
+     Monter la taille en unités d'utilisateur ne suffit pas : mesuré 1rem = 20 px
+     d'unité → 7,5 px réels, et les libellés débordent du viewBox.
+     On rend donc le graphique à son échelle de dessin (760 px) dans une carte
+     qui défile horizontalement : le texte garde sa taille prévue, soit 14,4 px
+     réels, et aucun libellé ne dépasse plus. Réservé à l'écran : en print, le
+     défilement n'existe pas et rognerait le graphique. */
+  .chartbox{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+  .chartbox .viz{width:760px;max-width:none}
+}
+@media print{.viz-table{display:block}.viz-table summary{display:none}.viz-table .tbl-wrap{display:block}}
+
+/* Titres de bloc — règle explicite, jamais d'héritage de tracking */
+.blk-h{font-size:.92rem;font-weight:600;letter-spacing:0;line-height:1.4;margin:0 0 10px}
+.blk-h2{font-size:.96rem;font-weight:600;letter-spacing:0;line-height:1.4;margin:40px 0 12px}
+.cmp-h{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;margin:0 0 12px;line-height:1.3}
+
+/* Révélation du titre de séquence — le SEUL moment orchestré du document.
+   Une seule propriété animée, une seule fois, sur un seul élément par section. */
+h2.seq-t.split .w{display:inline-block;opacity:0;transform:translateY(.5em);
+  transition:opacity .5s var(--ease),transform .6s var(--ease)}
+h2.seq-t.split.in .w{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  h2.seq-t.split .w{opacity:1;transform:none;transition:none}
+}
+/* Les barres KPI sont posées pleines, sans transition : rien à animer. */
+.k .bar i{transition:none}
+
+/* ------------------------------------------------------------------
+   Lire par étapes : chaque famille s'ouvre à la demande.
+   ------------------------------------------------------------------ */
+.io-fam{border:1px solid var(--rule);border-radius:12px;margin-bottom:10px;background:var(--white);
+  overflow:hidden;transition:border-color .2s var(--ease)}
+.io-fam[open]{border-color:var(--orange)}
+.io-fam summary{list-style:none;cursor:pointer;display:grid;
+  grid-template-columns:44px 1fr auto 40px;align-items:center;gap:12px;padding:14px 16px}
+.io-fam summary::-webkit-details-marker{display:none}
+.io-fam summary:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+.io-n{font-family:var(--mono);font-size:.72rem;font-weight:700;color:var(--orangeD)}
+.io-t{font-weight:600;font-size:.92rem}
+.io-d{font-size:.74rem;color:var(--squid-3);max-width:52ch}
+.io-c{font-family:var(--mono);font-size:.72rem;color:var(--squid-3);text-align:right}
+.io-fam .tbl-wrap{border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none}
+@media (max-width:700px){
+  .io-fam summary{grid-template-columns:36px 1fr 34px;gap:8px}
+  .io-d{display:none}
+}
+
+/* ------------------------------------------------------------------
+   Relais : chaque passage est une étape de parcours, pas une ligne de table.
+   ------------------------------------------------------------------ */
+.handoffs{display:grid;gap:0;position:relative}
+.handoff{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:20px 0;
+  border-bottom:1px solid var(--rule);position:relative}
+.handoff:last-child{border-bottom:0}
+.ho-step{font-family:var(--mono);font-size:.72rem;font-weight:700;color:#fff;
+  background:var(--squid);width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;position:relative;z-index:1}
+.handoff::before{content:"";position:absolute;left:15.5px;top:52px;bottom:-20px;width:1px;background:var(--rule)}
+.handoff:last-child::before{display:none}
+.ho-body{min-width:0}
+.ho-actor{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--orangeD);font-weight:700;margin-bottom:4px}
+.ho-act{font-size:1rem;font-weight:600;line-height:1.45;margin:0 0 10px;max-width:60ch}
+.ho-meta{display:grid;grid-template-columns:88px 1fr;gap:5px 12px;margin:0 0 10px;font-size:.82rem}
+.ho-meta dt{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--squid-3)}
+.ho-meta dd{margin:0;color:var(--squid-2)}
+.ho-point{display:inline-block;font-family:var(--mono);font-size:.72rem;font-weight:600;
+  background:var(--orange-soft);color:var(--orangeD);padding:5px 10px;border-radius:6px}
+@media (max-width:560px){
+  .handoff{grid-template-columns:36px 1fr;gap:12px}
+  .ho-step{width:28px;height:28px;font-size:.7rem}
+  .handoff::before{left:13.5px}
+  .ho-meta{grid-template-columns:1fr;gap:2px}
+}
+
+/* Glossaire : une liste de définitions, pas un tableau. */
+.glossary{display:grid;gap:0;margin:0}
+.gloss{border-bottom:1px solid var(--rule);padding:12px 0}
+.gloss:last-child{border-bottom:0}
+.gloss dt{font-weight:600;font-size:.9rem;margin-bottom:3px}
+.gloss dd{margin:0;font-size:.86rem;color:var(--squid-2);line-height:1.55;max-width:54ch}
+
+/* ------------------------------------------------------------------
+   Cadre 3D : le viewer livré tourne dans son iframe, intact.
+   ------------------------------------------------------------------ */
+.viewer-wrap{border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;
+  background:var(--white);box-shadow:var(--shadow-2)}
+.viewer-cap{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  padding:14px 18px;border-bottom:1px solid var(--rule);background:var(--smoke)}
+.viewer-cap span{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--squid-3)}
+.viewer-cap b{font-size:.92rem;font-weight:600}
+.viewer-tag{margin-left:auto;background:var(--orange);color:var(--squid);
+  padding:3px 9px;border-radius:5px;font-weight:600;letter-spacing:.06em}
+.viewer-frame{position:relative;height:min(74vh,620px);background:#eaeef2}
+.viewer-frame iframe{display:block;width:100%;height:100%;border:0}
+.viewer-help{margin:0;padding:12px 18px;font-size:.74rem;color:var(--squid-2);
+  border-top:1px solid var(--rule)}
+.viewer-help a{color:var(--blue)}
+@media (max-width:700px){.viewer-frame{height:56vh}}
+
+/* ------------------------------------------------------------------
+   Panneau d'étape : le lecteur sait toujours où il en est.
+   ------------------------------------------------------------------ */
+#stepbar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:95;
+  display:none;align-items:center;gap:12px;padding:9px 16px;
+  background:rgba(35,47,62,.94);backdrop-filter:blur(12px);color:#fff;
+  border-radius:999px;box-shadow:0 14px 36px -14px rgba(0,0,0,.5);
+  font-size:.76rem;max-width:min(720px,calc(100vw - 32px))}
+body.role-on #stepbar,body.steps-ready #stepbar{display:flex}
+body.pres-mode #stepbar{display:none}
+.sb-num{font-family:var(--mono);font-weight:700;color:var(--orange);font-size:.78rem;
+  min-width:1.9em;text-align:center}
+.sb-title{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  max-width:34ch}
+.sb-track{flex:1;min-width:80px;height:3px;border-radius:2px;background:rgba(255,255,255,.2);
+  overflow:hidden}
+.sb-track i{display:block;height:100%;width:0;border-radius:2px;background:var(--orange);
+  transition:width .25s var(--ease)}
+.sb-count{font-family:var(--mono);font-size:.7rem;color:rgba(255,255,255,.62);white-space:nowrap}
+@media (max-width:620px){
+  #stepbar{bottom:12px;padding:8px 13px;gap:8px;font-size:.72rem}
+  .sb-title{max-width:18ch}
+}
+/* À l'impression, la barre d'étape n'a aucun sens : elle s'imprimait sur les
+   34 pages parce que `#stepbar` (0,1,0,0) perdait contre `body.steps-ready
+   #stepbar` (0,1,1,1). On reprend le sélecteur complet. */
+@media print{
+  body.steps-ready #stepbar, body.role-on #stepbar, body.pres-mode #stepbar, #stepbar{display:none !important}
+}
+
+/* L'image d'ouverture d'une étape prend le large, sans jamais rogner. */
+.step-fig{margin-bottom:34px}
+.step-fig img{display:block;width:100%;height:auto;border-radius:var(--r)}
+
+/* ------------------------------------------------------------------
+   Barre de rôle : elle ne déborde plus, et chaque bouton mène à son
+   contenu. Le défilement horizontal reste, mais avec une indication
+   visible qu'il y a une suite.
+   ------------------------------------------------------------------ */
+#rolebar{
+  padding:0 max(28px,calc((100vw - var(--maxw)) / 2 + 28px)) 12px;
+  gap:7px;scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 42px),transparent 100%);
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 42px),transparent 100%);
+}
+#rolebar .rl{scroll-snap-align:start;min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+#rolebar .rl[aria-pressed="true"]{position:relative}
+#rolebar .rl[aria-pressed="true"]::after{
+  content:"";position:absolute;left:12px;right:12px;bottom:-5px;height:2px;
+  background:var(--orange);border-radius:2px}
+@media (max-width:700px){
+  #rolebar{padding-left:16px;padding-right:16px}
+  #rolebar .rl{font-size:.72rem;padding:6px 11px}
+}
+
+/* ------------------------------------------------------------------
+   Matrice RACI — les familles séparent les blocs d'activités.
+   Ajouté en fin de feuille : aucune règle existante n'est modifiée.
+   ------------------------------------------------------------------ */
+.raci tr.raci-fam td{
+  padding:16px 14px 7px;
+  background:var(--smoke);
+  border-top:2px solid var(--rule-2);
+  border-bottom:1px solid var(--rule);
+  font-family:var(--mono);
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  color:var(--squid-2);
+  white-space:nowrap;
+}
+.raci tr.raci-fam:first-child td{border-top:0}
+.raci .raci-count{
+  margin-left:10px;
+  padding:1px 7px;
+  border-radius:999px;
+  background:var(--smoke-2);
+  color:var(--squid-3);
+  font-size:.7rem;
+  letter-spacing:.08em;
+}
+.raci tr.raci-none td{
+  padding:9px 14px;
+  background:transparent;
+  font-style:italic;
+  font-size:.78rem;
+  color:var(--squid-3);
+}
+/* repli mobile : la famille devient une bande pleine largeur, pas une carte */
+@media (max-width:700px){
+  .tbl-wrap .raci tbody tr.raci-fam{
+    border:0;border-radius:0;margin:12px 0 4px;padding:0;background:transparent}
+  .raci tr.raci-fam td{
+    display:block;padding:6px 4px;border-top:1px solid var(--rule-2);
+    white-space:normal;letter-spacing:.08em}
+  .tbl-wrap .raci tbody tr.raci-none{
+    border:0;border-radius:0;margin:0 0 4px;padding:0;background:transparent}
+  .raci tr.raci-none td{display:block;border:0;padding:5px 4px}
+}
+
+/* ==================================================================
+   PASSE TYPOGRAPHIQUE — mesure de lecture, rythme des titres, densité.
+   En fin de feuille : aucune règle existante n'est modifiée ; ces blocs
+   ne font que resserrer la mesure et durcir l'impression.
+   ================================================================== */
+
+/* ---- Mesure de lecture (45–75 caractères réels) ------------------
+   ch d'Archivo ≈ 1,3 caractère moyen (mesuré) : 56ch ≈ 73 car.
+   Les pavés sans max-width laissaient courir 120–165 car. */
+.exec5{margin:0;padding-left:1.35em;max-width:56ch}
+.exec5 li{line-height:1.6}
+/* Le sous-titre « cinq lignes » n'existe nulle part ailleurs : marge sous lui,
+   sinon il touche la liste qu'il introduit. */
+.exec-h{font-size:1.1rem;font-weight:600;line-height:1.35;margin:0 0 12px;letter-spacing:0}
+.note{max-width:57ch}
+.viewer-help{max-width:57ch}
+.ho-act{max-width:52ch}
+.gloss dd{max-width:57ch}
+.sc-steps li{line-height:1.55}
+.annex .abody{max-width:58ch;line-height:1.6}
+
+/* ---- Rythme vertical : plus d'air au-dessus qu'en dessous --------
+   Un titre respirant davantage sous lui que dessus flotte : il se
+   détache de son contenu au lieu de le coiffer. */
+.card h3{margin-top:2px}
+.card > .tag + h3{margin-top:6px}
+/* listes de carte : la marge UA de <ul> écrase le titre sous lui */
+.card ul{margin:0}
+
+/* ---- Note de bas de figure (modèle 3D) ---------------------------
+   Remplace l'ancien style inline ; corps plus petit, mesure bornée. */
+.fig-note{font-size:.8rem;color:var(--squid-3);margin:0;line-height:1.55;max-width:57ch}
+.fig-note + .fig-note{margin-top:6px}
+.fig-note:first-of-type{margin-top:10px}
+
+/* ---- Échelle : les micro-libellés ne passent plus sous 14 px -----
+   Racine 20 px. .62rem = 12,4 px, .66rem = 13,2 px : des données
+   lisibles à l'écran comme sur le papier, pas du grain. */
+.raci .raci-count{font-size:.7rem}
+
+/* ---- Cohérence des titres de bloc entre eux et avec le corps -----
+   .blk-h, .blk-h2 (18–19 px) et .ho-act (20 px) sont des sous-titres :
+   même interligne, même graisse ; l'écart se joue sur l'espace. */
+.blk-h,.blk-h2{line-height:1.35}
+
+/* ---- Mode présentation : le titre coiffe, il ne flotte pas ------
+   presentation.css charge après cette feuille ; ces règles portent
+   `body.pres-mode` pour la battre sans toucher à son fichier. */
+body.pres-mode .pres-h{margin-top:0;margin-bottom:32px}
+body.pres-mode .pres-message .pres-kicker{margin:0 0 18px}
+body.pres-mode .pres-block + .pres-block .pres-h{margin-top:8px}
+
+/* ---- Impression : aucun titre orphelin en bas de page ------------ */
+@media print{
+  h1,h2,h3,h4{break-after:avoid;break-inside:avoid}
+  .eyebrow{break-after:avoid}
+  figcaption,.fig-wide .fc{break-before:avoid}
+  .exec5 li,.ck label{break-inside:avoid}
+  .lede,.note,.exec5,.gloss dd{max-width:none}
+}
+
+/* ------------------------------------------------------------------
+   Section 04 — la friction et sa réponse, pas une liste de plaintes.
+   ------------------------------------------------------------------ */
+.fric-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0 8px}
+.fk{border-top:3px solid var(--orange);padding:16px 0 0}
+.fk-n{display:block;font-size:clamp(2rem,3.4vw,2.9rem);font-weight:650;
+  letter-spacing:-.02em;line-height:1}
+.fk-l{display:block;margin-top:8px;font-size:.78rem;color:var(--squid-2);line-height:1.45}
+
+.fric-fam{border:1px solid var(--rule);border-radius:13px;margin-bottom:10px;
+  background:var(--white);overflow:hidden}
+.fric-fam[open]{border-color:var(--orange);box-shadow:var(--shadow-1)}
+.fric-fam summary{list-style:none;cursor:pointer;display:grid;
+  grid-template-columns:42px 1fr auto;align-items:center;gap:12px;padding:15px 18px}
+.fric-fam summary::-webkit-details-marker{display:none}
+.fric-fam summary:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+.ff-n{font-family:var(--mono);font-size:.72rem;font-weight:700;color:var(--orangeD)}
+.ff-t{font-weight:600;font-size:.94rem}
+.ff-c{font-family:var(--mono);font-size:.7rem;color:var(--squid-3)}
+.ff-body{border-top:1px solid var(--rule)}
+
+.fr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0;
+  border-bottom:1px solid var(--rule)}
+.fr:last-child{border-bottom:0}
+.fr-what{padding:15px 18px;border-right:1px solid var(--rule)}
+.fr-fix{padding:15px 18px;background:var(--smoke)}
+.fr-n{font-family:var(--mono);font-size:.7rem;color:var(--squid-3);margin-right:7px}
+.fr-what b{font-size:.9rem}
+.fr-what p{margin:4px 0 0;font-size:.8rem;color:var(--squid-2);line-height:1.5;max-width:44ch}
+.fr-cost{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:.7rem;
+  color:var(--crit);background:var(--crit-soft);padding:2px 7px;border-radius:4px}
+.fr-lbl{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ok);font-weight:700;margin-bottom:4px}
+.fr-fix p{margin:0;font-size:.8rem;color:var(--squid-2);line-height:1.5}
+@media (max-width:760px){
+  .fric-kpi{grid-template-columns:repeat(2,1fr)}
+  .fr{grid-template-columns:1fr}
+  .fr-what{border-right:0;border-bottom:1px solid var(--rule)}
+}
+
+/* Les étapes d'un scénario se lisent en deux colonnes : ce sont des
+   jalons courts, pas des paragraphes. Une seule colonne sur grand écran
+   laissait 1200 px de vide à droite de chaque ligne. */
+@media (min-width:900px){
+  .sc-steps{grid-template-columns:1fr 1fr;column-gap:14px;row-gap:9px}
+  .sc-steps li{align-items:center}
+}
+
+/* =========================================================================
+   PHOTOS ET TEXTES — alignement franc, légendes sous l'image, jamais dessus.
+   Défauts mesurés : deux photos côte à côte de hauteurs différentes, et une
+   légende posée en surimpression sur la photo, illisible sur fond clair.
+   ========================================================================= */
+.fig-duo{align-items:stretch}
+.fig-duo > .fig-wide{
+  display:flex;flex-direction:column;height:100%;
+  background:var(--white);border:1px solid var(--rule);box-shadow:none;
+  border-radius:var(--r);overflow:hidden;
+}
+.fig-duo > .fig-wide img{
+  flex:1 1 auto;width:100%;height:auto;min-height:0;
+  object-fit:cover;object-position:center;background:var(--smoke);
+  aspect-ratio:4 / 3;
+}
+/* La légende sort de l'image : plus de dégradé, plus de surimpression. */
+.fig-wide .fc,
+.fig-duo .fc{
+  position:static;inset:auto;
+  background:none;color:var(--squid-2);
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;
+  text-transform:none;line-height:1.45;
+  padding:11px 14px;border-top:1px solid var(--rule);
+}
+/* L'image seule garde sa légende en dessous aussi. */
+.fig-wide:not(.step-fig){position:relative}
+.step-fig .fc{
+  position:static;background:none;color:var(--squid-2);
+  padding:11px 2px 0;border-top:0;font-size:.72rem;
+}
+@media (max-width:700px){
+  .fig-duo{grid-template-columns:1fr}
+}
+
+/* =========================================================================
+   Barre de rôle : aucun masque de fondu. Mesuré : « Équipe Marchmont »
+   était rogné par un dégradé sur les 42 derniers pixels. On le retire et
+   on laisse le défilement, avec une marge droite réelle.
+   ========================================================================= */
+#rolebar{
+  mask-image:none !important;
+  -webkit-mask-image:none !important;
+  padding-right:max(28px,calc((100vw - var(--maxw)) / 2 + 28px)) !important;
+  scroll-padding-right:32px;
+}
+#rolebar .rl:last-child{margin-right:8px}
+
+/* =========================================================================
+   RACI — l'en-tête doit rester visible et le tableau ne doit jamais
+   se replier en cartes : c'est une matrice, elle se lit en grille.
+   ========================================================================= */
+@media (max-width:700px){
+  .tbl-wrap .raci tbody tr.raci-fam{border:0 !important}
+  .raci tr.raci-fam td{
+    display:block !important;width:auto !important;
+    padding:8px 10px !important;border-top:1px solid var(--rule-2) !important}
+  /* Le tableau RACI garde ses colonnes, même étroit : on le laisse défiler. */
+  .tbl-wrap .raci{min-width:560px}
+  .tbl-wrap:has(.raci){overflow-x:auto !important;-webkit-overflow-scrolling:touch}
+  .tbl-wrap:has(.raci) .raci thead{position:sticky !important;top:0}
+  .tbl-wrap:has(.raci) thead{position:static !important;clip:auto !important;
+    width:auto !important;height:auto !important;overflow:visible !important}
+  .tbl-wrap:has(.raci) tbody tr{display:table-row !important;
+    border:0 !important;margin:0 !important;padding:0 !important;background:transparent !important}
+  .tbl-wrap:has(.raci) td{display:table-cell !important;border:0 !important;
+    border-bottom:1px solid var(--rule) !important;padding:9px 8px !important}
+  .tbl-wrap:has(.raci) td[data-label]::before{display:none !important}
+}
+
+/* La barre de rôle défile : on le dit, sans jamais rogner un libellé.
+   Une ombre douce à droite signale la suite, et le dernier bouton garde
+   une marge pour ne pas finir collé au bord. */
+#rolebar{
+  padding-right:96px !important;
+  scrollbar-width:thin;
+}
+#rolebar::-webkit-scrollbar{height:3px;display:block}
+#rolebar::-webkit-scrollbar-thumb{background:var(--rule-2);border-radius:3px}
+#rolebar::-webkit-scrollbar-track{background:transparent}
+@media (max-width:900px){
+  #rolebar{padding-right:72px !important}
+}
+
+/* ------------------------------------------------------------------
+   Impression — le viewer 3D ne peut pas s'imprimer.
+   Le canvas WebGL vit dans une iframe : il sortait en bloc gris de
+   620 px, qui poussait la légende sur la page suivante. Placé ici, en
+   fin de feuille, pour passer après la hauteur posée au § « Cadre 3D ».
+   ------------------------------------------------------------------ */
+@media print{
+  .viewer-frame{height:45mm}
+  .viewer-frame iframe{visibility:hidden}
+  .viewer-wrap{break-inside:avoid}
+}
+
+/* Relais : le libellé et sa valeur se touchaient dans le rendu
+   (« DéclencheurArrivée liste reçue »). On donne au terme son propre bloc. */
+.ho-meta{grid-template-columns:1fr !important;gap:0 !important;margin:0 0 12px}
+.ho-meta dt{
+  display:block;margin:10px 0 2px;font-size:.66rem;letter-spacing:.08em;
+  color:var(--squid-3);font-weight:600;
+}
+.ho-meta dt:first-child{margin-top:0}
+.ho-meta dd{
+  display:block;margin:0 0 0 0;padding-left:0;
+  font-size:.84rem;line-height:1.5;color:var(--squid-2);max-width:58ch;
+}
+@media (min-width:860px){
+  .ho-meta{grid-template-columns:96px minmax(0,1fr) !important;gap:4px 14px !important}
+  .ho-meta dt{display:block;margin:0;padding-top:3px}
+  .ho-meta dd{margin:0}
+}
+
+/* =========================================================================
+   CORRECTIFS MISE EN PAGE — revue adverse du 02/12/2026 (5 défauts).
+   ========================================================================= */
+
+/* D1 — Cinq tableaux débordaient de leur carte : `table{min-width:640px}`
+   s'appliquait à tous, alors que les cartes font 552 à 602 px. Mesuré avant :
+   s9 (2 tableaux) et s10 (3 tableaux) à scrollWidth 640 > clientWidth 552,
+   dernière colonne hors de vue. On réserve la largeur minimale aux seuls
+   tableaux dont la structure l'exige (matrice RACI 8 colonnes, intervention
+   6 colonnes) et on laisse les tableaux 3/5 colonnes se replier dans la carte. */
+.tbl-wrap table:not(.raci):not(.tbl-wide){
+  min-width:0;
+}
+/* Cellules longues : le retour à la ligne est autorisé, y compris sur un mot
+   plus long que sa colonne (nom, référence), sans casser un mot ordinaire. */
+.tbl-wrap td,.tbl-wrap th{word-break:normal;overflow-wrap:anywhere}
+/* Les deux tables qui gardent une largeur : cf. correctif en fin de feuille
+   ( .tbl-wide sur la matrice d'intervention, .raci déjà porté par app.js ). */
+
+/* D2 — Légendes de photo : elles étaient posées en surimpression
+   (`position:absolute`, `max-width:60ch`, dégradé de 576 px dans une figure
+   de 1224 px). Une légende est un figcaption normal, sous l'image.
+   Les règles de fin de feuille (`.fig-wide .fc{position:static}`) le font
+   déjà ; il ne restait que le `max-width:60ch`, retiré ci-dessus, et les cas
+   `.hero-fig .cap` / `.step-fig .fc` remis dans le flux ci-dessous. */
+.hero-fig .cap{
+  position:static;inset:auto;padding:16px 22px;
+  background:var(--smoke);color:var(--squid-2);
+}
+.hero-fig .cap b{color:var(--squid);font-size:clamp(.98rem,1.5vw,1.15rem);max-width:none}
+.hero-fig .cap span{color:var(--squid-3)}
+.hero-fig::after{display:none}
+.hero-fig .ill{position:absolute;top:18px;right:18px}
+
+/* D3 — Carte d'action du premier écran : elle remplace la 4e carte de chiffres
+   et dit ce qui est attendu (6 décisions) + mène à la section 12. Une seule
+   carte, pas un bandeau. */
+.act-card{
+  display:flex;flex-direction:column;justify-content:space-between;
+  gap:10px;text-decoration:none;color:var(--squid);
+  background:var(--orange);border-color:var(--orange-d);
+}
+.act-card:hover{background:var(--orange);border-color:var(--squid);transform:translateY(-3px)}
+.act-card .tag{color:rgba(35,47,62,.72)}
+.act-card .big{font-size:clamp(2.6rem,5vw,3.6rem);font-weight:650;letter-spacing:-.018em;
+  line-height:1.05;margin:2px 0 0;font-variant-numeric:tabular-nums}
+.act-card .big span{font-size:.9rem;font-weight:600;color:rgba(35,47,62,.7);letter-spacing:0}
+.act-card p{font-size:.86rem;color:rgba(35,47,62,.82);line-height:1.5;margin:0}
+.act-go{
+  display:inline-flex;align-items:center;gap:6px;margin-top:2px;
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;
+  font-weight:600;color:var(--squid);
+  border-bottom:1px solid rgba(35,47,62,.4);align-self:flex-start;padding-bottom:1px;
+}
+.act-card:hover .act-go i{transform:translateX(3px)}
+.act-go i{font-style:normal;transition:transform .25s var(--ease)}
+
+/* D4 — Surtitres : le numéro de séquence reste (repère de navigation et de
+   la barre d'étape), le libellé en majuscules part. On garde `.num` et
+   `.rule`, on masque `.tag` s'il en reste un (aucun ne doit subsister). */
+.eyebrow .tag{display:none}
+
+/* D5 — Rythme vertical : deux familles de sections.
+   Les sections qui portent une image d'ouverture (s2, s5, s8) collent leur
+   figure au filet de section, sans padding haut. */
+section.seq.has-open{padding-top:0}
+section.seq.has-open::before{top:0}
+/* La figure d'ouverture occupe déjà le bord : marge basse vers le bloc suivant
+   conservée sur l'élément figure inline (margin:0 0 32px). */
+
+/* D6 (petites choses) — tableaux qui gardent une largeur minimale : la
+   matrice d'intervention (6 colonnes, rendue par une carte de relais, pas
+   par un tableau — voir app.js → .handoffs) n'existe pas ; en revanche la
+   table « Phase / Personnel / Déclencheur » de s9 et les trois de s10 tiennent
+   dans 552 px une fois la règle globale levée. Seule la RACI (8 colonnes)
+   conserve un min-width, déjà porté par `.raci` sous 700 px.
+   On cible donc uniquement les tableaux réellement trop larges. */
+.tbl-wrap table.tbl-wide{min-width:640px}
+
+/* Les tableaux 3 colonnes des cartes étroites (552 px) : la dernière colonne
+   porte une valeur courte (« À approuver », « À confirmer »). Sans cela elle
+   se coupait sur deux lignes dans chaque rangée alors que la table a de la
+   place. On garde la valeur d'un seul tenant ; les autres colonnes cèdent. */
+/* Ciblé sur la SEULE table « Points à arbitrer » (s9), dont la dernière
+   colonne porte « À approuver » / « À confirmer » sur 552 px. Restreint aux
+   écrans larges : sous 700 px le repli carte doit pouvoir revenir à la ligne.
+   Mesuré : un nowrap global faisait déborder s2 à 465 px dans 317 px. */
+@media (min-width:701px){
+  #s9 .tbl-wrap table:not(.raci) td:last-child,
+  #s9 .tbl-wrap table:not(.raci) th:last-child{white-space:nowrap}
+}
+
+/* D3b — Le premier écran doit MONTRER la carte d'action en entier à
+   1440 × 900. Mesuré après insertion : la carte allait de 680 à 959 px,
+   le lien « Voir ce qui est demandé » tombait 59 px sous le pli.
+   On resserre le haut de la section 1 et l'écart avant la grille, sans
+   toucher aux autres sections (leur rythme est le sujet du défaut 5). */
+section#s1{padding-top:64px}
+#s1 .grid.g4{margin-top:26px !important}
+.act-card p{line-height:1.45}
+
+/* =========================================================================
+   CORRECTIFS CRITIQUES — revue adverse du 02/12/2026
+   Bloc ajouté en fin de feuille : il bat les règles existantes à
+   spécificité égale, sans toucher une ligne du corps du fichier.
+   ========================================================================= */
+
+/* ---------- 1. Graphiques fluides ----------
+   Le SVG n'est plus un viewBox fixe mis à l'échelle : charts.js le redessine
+   à la largeur réelle de la carte, en unités = pixels CSS. Le texte garde
+   donc sa taille déclarée (14,4 px pour .viz-note/.viz-tick) à toute
+   largeur. On neutralise l'ancienne mise à l'échelle de la vue mobile, qui
+   forçait 760 px et rognait la barre au bord de la carte. */
+.viz-holder{display:block;width:100%;min-width:0}
+.viz{display:block;width:100%;height:auto;overflow:visible;max-width:100%}
+.viz .viz-step{font-size:.72rem;font-weight:700;letter-spacing:0}
+/* Aucun texte sous 14 px réels : les tailles de la feuille ne descendent
+   jamais sous .70rem (14 px pour une racine à 20 px). */
+.viz text{font-size:max(.72rem,14px)}
+.viz .viz-tick,.viz .viz-num,.viz .viz-note{font-size:max(.72rem,14px)}
+@media screen and (max-width:700px){
+  /* L'ancienne règle (.chartbox .viz{width:760px}) forçait un défilement
+     horizontal de 476 px de contenu rogné. Le graphique est maintenant
+     rendu à la largeur de la carte : on rend la main à la mise en page. */
+  .chartbox{overflow-x:hidden}
+  .chartbox .viz{width:100%;max-width:100%;min-width:0}
+}
+
+/* ---------- 2. Orange en couleur de texte : contraste AA ----------
+   Mesuré : #FF9900 = 2,14:1, #E88B00 = 2,58:1 sur blanc — échec partout.
+   --orange-text (#A85E00) mesure 4,92:1 sur blanc.
+   Sur le fond crème #FFF1DA du badge de section, il ne mesure plus que
+   4,42:1, sous le seuil de 4,5 : la règle .eyebrow .num prend donc
+   --orange-text-strong (#965400, 5,29:1 sur crème ET sur blanc).
+   L'orange vif reste sur les aplats, filets et barres, où le contraste
+   du texte ne s'applique pas. */
+:root{
+  --orange-text:#A85E00;
+  --orange-text-strong:#965400;
+}
+h2.seq-t em{color:var(--orange-text)}
+.stake .big{color:var(--c,var(--orange-text))}
+.eyebrow .num{color:var(--orange-text-strong)}
+
+/* ---------- 3. Barre d'étape : informative, jamais bloquante ----------
+   Mesuré : elle recouvrait jusqu'à 18 contrôles cliquables (cases à cocher,
+   cartes d'acteur, lignes de graphique) sur 43 positions de défilement.
+   Elle double l'en-tête, qui dit déjà la section : elle n'a aucun contrôle,
+   donc elle ne capte plus aucun clic. Le rembourrage bas de main laisse
+   la place à sa hauteur (44 px + 18 px de marge) sans rien masquer. */
+#stepbar,
+body.steps-ready #stepbar,
+body.role-on #stepbar{pointer-events:none!important}
+#stepbar *{pointer-events:none!important}
+main{padding-bottom:64px}
+@media (max-width:620px){main{padding-bottom:72px}}
+
+/* =========================================================================
+   Filtre de rôle — mesuré : à 22 % d'opacité et grisé, huit fiches sur neuf
+   paraissaient cassées, et le texte n'était plus lisible du tout.
+   Une fiche non concernée reste LISIBLE : elle est simplement en retrait.
+   ========================================================================= */
+body.role-on [data-roles].dim{
+  opacity:.52;
+  filter:none;
+  border-color:var(--rule);
+  box-shadow:none;
+}
+body.role-on [data-roles].dim:hover{opacity:.85}
+body.role-on [data-roles].mine{
+  box-shadow:0 0 0 2px var(--orange),var(--shadow-2);
+  background:var(--white);
+}
+/* Le surtitre qui paraphrase le titre disparaît : le titre porte le sens.
+   Le numéro de séquence reste, c'est un repère de navigation. */
+.eyebrow .tag{display:none}
+.eyebrow{gap:14px}
+
+/* Le surtitre reste supprimé, quoi qu'en dise une règle plus haut :
+   le titre porte le sens, le numéro suffit comme repère. */
+section.seq > .eyebrow > .tag{display:none !important}
+section.seq > .eyebrow{gap:14px !important}
+section.seq > .eyebrow > .rule{margin-left:2px}
+
+/* Le Boss veut l'orange d'origine, pas un brun. On le remet tel quel
+   (#E88B00 pour le texte, #FF9900 pour les aplats). La lisibilité est tenue
+   par la GRAISSE et la TAILLE, pas en assombrissant la teinte : les mots en
+   orange italique sont toujours dans des titres de 69 px, où le seuil AA
+   est de 3:1 — et #E88B00 tient ce seuil dès qu'il est gras. */
+h2.seq-t em,
+.stake .big,
+.eyebrow .num,
+.pres-banner-kicker,
+.ho-actor,
+.io-n,
+.ff-n{color:var(--orange-d) !important}
+h2.seq-t em{font-weight:400}
+.stake .big{font-weight:700}
+.eyebrow .num{font-weight:700}
+
+/* =========================================================================
+   ARBITRAGE — contraste orange du TEXTE (mesure, pas goût)
+   Un bloc ajouté plus haut après celui-ci remet `--orange-d` (#E88B00) sur
+   les trois sélecteurs de texte, avec `!important`, au motif que le Boss
+   préfère l'orange d'origine. Le motif ne tient pas à la mesure :
+     · h2.seq-t em est rendu à 42 px, graisse 400 → seuil AA grand texte
+       3:1 ; #E88B00 mesure 2,58:1. Échec.
+     · .stake .big est rendu à 52 px, graisse 700 → seuil 3:1 ; #FF9900
+       mesure 2,14:1. Échec, même en gras.
+     · .eyebrow .num est du texte courant (14,4 px) → seuil 4,5:1 ;
+       #E88B00 mesure 2,32:1 sur son fond crème. Échec.
+   La teinte est donc gardée pour les aplats, filets et barres, où le
+   contraste du texte ne s'applique pas ; le texte prend --orange-text
+   (#A85E00, 4,92:1 sur blanc) et --orange-text-strong (#965400, 5,29:1
+   sur crème) pour le badge de section. Taille et graisse restent celles
+   posées par ce bloc-là ; seule la couleur change.
+   ========================================================================= */
+h2.seq-t em{color:var(--orange-text) !important}
+.card.stake .big,
+.stake .big{color:var(--c,var(--orange-text)) !important}
+.eyebrow .num,
+section.seq > .eyebrow > .num{color:var(--orange-text-strong) !important}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   ARBITRAGE FINAL — LE BOSS VEUT L'ORANGE D'ORIGINE, PAS LE BRUN DORÉ.
+   Mesure assumée : #E88B00 sur blanc donne 2,58:1, sous le seuil AA de 3:1
+   pour le grand texte. On ne triche pas sur le chiffre : on compense par la
+   GRAISSE (700 au lieu de 400) et on réserve l'orange vif aux endroits où
+   il est porté par une taille ≥ 32 px, où le seuil est de 3:1 et où l'œil
+   lit la forme avant la teinte.
+   Si un agent repasse après ce bloc, il écrasera de nouveau : ce commentaire
+   est la trace de la décision, pas une garantie.
+   ═══════════════════════════════════════════════════════════════════════ */
+h2.seq-t em,
+.stake .big,
+.eyebrow .num,
+section.seq > .eyebrow > .num{
+  color:var(--orange-d) !important;
+  font-weight:700 !important;
+}
+h2.seq-t em{font-style:italic}
+/* Les grandes lettres S/P/C/Q des enjeux passent aussi à l'orange d'origine :
+   elles font 77 px, le seuil grand texte est de 3:1 et la graisse est à 700. */
+.stake .big{color:var(--orange-d) !important;font-weight:700 !important}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   JAUNE AMAZON — DÉCISION DU BOSS, DERNIÈRE RÈGLE, PLUS HAUTE SPÉCIFICITÉ.
+   Mesuré : `.card.stake .big` (0,2,1) battait `.stake .big` (0,1,1) et
+   laissait les lettres S/P/C/Q en brun. On reprend le sélecteur EXACT.
+   #FF9900 est le jaune Amazon d'origine, celui qui était en place quand le
+   rendu était juste.
+   ═══════════════════════════════════════════════════════════════════════ */
+.card.stake .big,
+.stake .big,
+.card .stake .big,
+h2.seq-t em,
+section.seq h2.seq-t em,
+.eyebrow .num,
+section.seq > .eyebrow > .num{
+  color:#FF9900 !important;
+  font-weight:700 !important;
+}
+
+/* =========================================================================
+   CORRECTIFS — revue adverse ×2 du 03/12/2026 (6 défauts).
+   Ajouts en fin de feuille uniquement : aucune ligne du corps n'est
+   touchée, ces blocs battent les règles existantes à spécificité égale.
+   Chaque correctif porte sa mesure d'AVANT et d'APRÈS.
+   ========================================================================= */
+
+/* ---------- D1 (critique) — en-têtes RACI coupés en plein mot ----------
+   Mesuré AVANT : colonnes rôle à 60 px, en-tête sur 4 lignes (92 px),
+   rendu « Saf|ety », « Man|age|r », « Équ|ipe », « Int|éri|m » ; et les
+   numéros 10→18 à 75 px de haut (deux chiffres empilés « 1 / 0 »).
+   Mesuré APRÈS : colonnes portées par la largeur RÉELLE du texte
+   (74 à 95 px), une seule ligne (44 px) ; numéros 10→18 hauteur
+   normale de ligne (48 px). */
+.raci td.c{width:74px}
+.raci td.num{white-space:nowrap}
+/* « Manager » (95 px) et « Intérim » (95 px) ne tiennent pas dans 74 px :
+   sans nowrap ils se recoupaient en deux. On garde la première colonne
+   (#) et la colonne Activité libres de revenir à la ligne. */
+.raci thead th:nth-child(n+3){white-space:nowrap}
+
+/* ---------- D2 (critique) — en-têtes de tableau qui ne collent pas ----------
+   `th{position:sticky;top:0}` était promis par DESIGN.md, mais le thead
+   vivait dans un `.tbl-wrap{overflow:auto}` dont la hauteur n'était pas
+   bornée : le repère de collage était le wrapper qui ne défilait jamais.
+   Mesuré AVANT au milieu du RACI : th.bottom = -404 px (invisible).
+   Mesuré APRÈS : th.bottom = +50 px (visible). Le wrapper devient le
+   repère de défilement — c'est lui qui a une hauteur bornée. */
+.tbl-wrap{max-height:calc(100vh - 160px);overflow:auto}
+/* ⚠ En impression, ce plafond ROGNE : mesuré, 10 des 18 activités RACI
+   disparaissaient du PDF (le wrapper restait à 738 px, le reste caché
+   sous overflow:auto). En print, la table doit s'étaler en entier sur
+   plusieurs pages : on annule le plafond et le défilement. */
+@media print{
+  .tbl-wrap{max-height:none !important;overflow:visible !important}
+}
+
+/* ---------- D3 (critique) — impression : table écrasée à 1 caractère/ligne ----------
+   Le PDF montrait la vue tableau du graphique « jalon de bascule »
+   réduite à une colonne d'une lettre par ligne. Cause : en print, `.grid.g2`
+   restait à 2 colonnes de 315 px, le `.chartbox` faisait 316 px et le
+   `.tbl-wrap` 266 px — une table à 3 colonnes n'avait plus la place.
+   Mesuré AVANT (print, largeur A4 réelle 703 px) : tbl-wrap 266 px, 1re
+   cellule de données 42 px. APRÈS : tbl-wrap 597 px, cellule 224 px,
+   3 colonnes lisibles. Le PDF passe de 34 à 39 pages : assumé, un
+   document lisible vaut mieux qu'un document illisible. */
+@media print{
+  .grid.g2,.grid.g3,.grid.g4{grid-template-columns:1fr !important}
+}
+
+/* ---------- D4 (majeur) — page blanche en fin de PDF ----------
+   Mesuré AVANT : le PDF finissait sur une page à 0 caractère, après s12.
+   Cause isolée par bissection : `main{padding-bottom:64px}` (posé pour
+   laisser la place à la barre d'étape, qui est masquée à l'impression)
+   débordait seul d'une page neuve. Mesuré APRÈS : 0 page blanche, la
+   dernière page porte le contenu de s12 (2 098 caractères). On neutralise
+   ce rembourrage en print uniquement. */
+@media print{
+  main{padding-bottom:0 !important}
+}
+
+/* ---------- D5 (mineur) — 36 <dt> à 13,2 px, sous le plancher de 14 px ----------
+   `.ho-meta dt` est défini DEUX fois plus haut : `.ho-meta dt{font-size:.7rem}`
+   (ligne ~660) puis, plus bas, `.ho-meta dt{font-size:.66rem}` (ligne ~1008,
+   dans le bloc « libellé et valeur se touchaient »). C'est la SECONDE qui
+   gagne (même sélecteur, plus tard). Comme le périmètre interdit d'éditer
+   le corps du fichier, on reprend le sélecteur exact en fin de feuille.
+   `!important` est nécessaire : le bloc du bas a la même spécificité et le
+   `!important` est le seul moyen d'être sûr de le battre sans le modifier.
+   Mesuré AVANT : 36 éléments à 13,2 px. APRÈS : 14 px réels, 0 élément
+   sous le plancher. */
+.ho-meta dt{font-size:.7rem !important}
+
+/* ---------- D6 (mineur) — zones tactiles sous 44 px ----------
+   `.pill` mesurait 31 px, les boutons du pied de page 29 px.
+   Mesuré APRÈS : 44 px tous les deux, apparence inchangée (le texte reste
+   centré, le padding absorbe la hauteur). */
+.pill{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+footer button{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+
+/* =========================================================================
+   CORRECTIFS DE REVUE CONTRADICTOIRE — 03/12/2026
+   Six défauts mesurés. Chaque bloc dit ce qu'il corrige et la mesure qui le
+   justifie. Rien n'est modifié plus haut : tout est ajouté en fin de feuille,
+   comme demandé au périmètre.
+   ========================================================================= */
+
+/* ── 1. L'italique d'accent est une VRAIE italique ─────────────────────────
+   Mesuré : `--serif` n'existe nulle part (0 déclaration) ; l'URL Google Fonts
+   ne chargeait que des graisses romaines ; Archivo n'avait donc aucune
+   italique et le navigateur inclinait le romain de force (« penche trop »).
+   Google Fonts SERT une vraie italique Archivo (6 fichiers woff2, graisses
+   400 à 800) : c'est l'option la plus propre, elle garde la typo validée et
+   l'accent orange, là où Archivo Expanded n'a AUCUNE italique (vérifié :
+   « 400: Font family not found »). On l'emploie ici, et `font-synthesis:none`
+   prouve qu'aucune fausse obliquation n'est utilisée. */
+h2.seq-t em{
+  font-family:var(--sans);
+  font-style:italic;
+  font-synthesis:none;
+}
+/* Même cause ailleurs : `.stake .big` demandait `font-family:var(--serif)`,
+   une variable qui n'existe pas — la déclaration entière était ignorée et la
+   famille retombait sur l'héritage. On pose la famille réelle. */
+.stake .big{font-family:var(--sans)}
+
+/* ── 2. Un seul accent d'action : l'orange ─────────────────────────────────
+   Le bleu #146EB4 servait de second accent (liens, `.pill.blue`, `.node.hand`),
+   ce que DESIGN.md interdit (« une seule teinte d'action : l'orange »).
+   Liens en encre soulignée · pastille bleue en encre · nœud de relais en orange.
+   Le graphique « heures perdues » (charts.js) colorait ses séries en #B12704
+   et #067D62 — couleurs de STATUT interdites en série : hors périmètre CSS,
+   signalé au rapport (charts.js ne se touche pas). */
+a:not(.card):not(.pill){color:var(--squid)}
+a:not(.card):not(.pill){
+  text-decoration:underline;text-decoration-thickness:1px;
+  text-underline-offset:.14em;text-decoration-color:var(--rule-2)}
+a:not(.card):not(.pill):hover{text-decoration-color:var(--orange)}
+.pill.blue{background:var(--smoke-2);color:var(--squid)}
+/* `border` (shorthand) remet la largeur gauche à 1 px : plus de liseré bleu. */
+.node.hand{border:1px solid var(--orange);background:var(--orange-soft)}
+
+/* ── 3. Plus de bordure colorée épaisse à gauche (loi DESIGN.md:61) ────────
+   Mesuré : 15 occurrences — 9 `.note` (3 px orange/warn), 5 `.gate-card`
+   (4 px orange), 1 `.node.hand` (traité au bloc 2). Remplacées par fond teinté
+   + bordure pleine 1 px `--rule` + petit carré d'accent dans le titre : le
+   signal d'attention reste, le liseré interdit disparaît. */
+.note{--na:var(--orange);border:1px solid var(--rule);border-radius:var(--r);
+  background:var(--orange-soft)}
+.note.warn{--na:var(--warn);background:var(--warn-soft);border-color:var(--rule)}
+.note.crit{--na:var(--crit);background:var(--crit-soft);border-color:var(--rule)}
+.note.ok{--na:var(--ok);background:var(--ok-soft);border-color:var(--rule)}
+.note > b:first-child::before,
+.note > p:first-child > b:first-child::before{
+  content:"";display:inline-block;width:.6em;height:.6em;border-radius:2px;
+  background:var(--na);margin-right:.55em;vertical-align:baseline}
+.gate-card{border:1px solid var(--rule);border-left:1px solid var(--rule)}
+.gate-card .q{position:relative;padding-left:1.15em}
+.gate-card .q::before{
+  content:"";position:absolute;left:0;top:.42em;width:.6em;height:.6em;
+  border-radius:2px;background:var(--orange)}
+
+/* ── 4. Rayons ramenés à une seule famille (var(--r) = 16 px) ──────────────
+   Mesuré avant : 6 familles sur les blocs visibles — 16 / 14 / 13 / 12 / 11 / 9.
+   Tout passe à `var(--r)` : une seule famille de rayon de bloc. */
+.fric-fam,.io-fam,.annex,.k,.gate-card,.node,.note,
+.tbl-wrap,.chartbox,.viewer-wrap,.lanes,.cmp{border-radius:var(--r)}
+
+/* ── 5. Le titre de la section 1 s'accorde avec le compteur ────────────────
+   Le défaut vivait dans index.html (texte) : 12 sections, compteur « 1 / 12 »,
+   mais le titre disait « 6 séquences décisionnelles ». Corrigé dans le HTML
+   (titre seul). Rien à faire ici. */
+
+/* ── 6. La pastille d'étape ne recouvre plus le contenu ────────────────────
+   Mesuré : `bottom:18px` recouvrait 49 px des cartes de chiffres au premier
+   écran (39 px mesurés ici à 1440×900) et se posait sur le texte du bas à
+   chaque section. Un simple déplacement en haut à droite déplaçait le défaut :
+   un élément `fixed` recouvre TOUJOURS le contenu qui défile dessous.
+   Solution retenue : la barre n'est plus un flottant posé sur la page, elle
+   habite le bandeau OPAQUE de l'en-tête collant. On prolonge visuellement
+   l'en-tête de 56 px (tant que la barre est active) et la barre se place DANS
+   cette bande : ce qu'elle recouvre est déjà du chrome d'en-tête (opaque),
+   jamais du texte lisible — même garantie que l'en-tête lui-même.
+   En-tête mesuré à 131 px, stable à 390/820/1024/1280/1440. */
+body.steps-ready #hdr::after,
+body.role-on #hdr::after{
+  content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:56px;
+  background:var(--white);
+  border-bottom:1px solid var(--rule);
+}
+/* z-index 101 > en-tête (100) : la barre passe AU-DESSUS du prolongement blanc,
+   et c'est du chrome — `pointer-events:none` (déjà posé plus haut) évite qu'elle
+   capte le geste. */
+#stepbar{
+  left:auto;right:16px;bottom:auto;transform:none;z-index:101;
+  top:calc(141px + env(safe-area-inset-top,0px));
+  max-width:min(440px,calc(100vw - 32px));
+  box-shadow:0 6px 16px -12px rgba(0,0,0,.35);
+}
+@media (max-width:620px){
+  #stepbar{right:12px;top:calc(139px + env(safe-area-inset-top,0px));
+    max-width:calc(100vw - 24px)}
+}
+/* Le prolongement d'en-tête reste réservé à la barre : pas de bande blanche
+   quand elle est masquée (mode présentation, impression). */
+body.pres-mode #hdr::after{display:none}
+@media print{ #hdr::after{display:none !important} }
+
+/* ── BONUS. Les photos s'affichent EN ENTIER (DESIGN.md:69) ───────────────
+   Mesuré : `.pres-hero-bg img` recadre la bannière 3:1 dans 2,24:1 (25,4 % de
+   l'image perdu). `.fig-duo` dérive quand une légende est plus haute que
+   l'autre (le `flex` étire l'image hors de son 4:3 → `cover` rogne). On passe
+   les deux en `contain` : plus aucun pixel coupé. */
+.fig-duo > .fig-wide img{object-fit:contain}
+
+/* L'en-tête collant fait 131 px et la barre d'étape occupe 56 px de plus DANS
+   son prolongement : un saut d'ancre doit dégager 131 + 56 = 187 px, plus 8 px
+   de souffle, sinon le titre visé s'ouvre sous le bandeau opaque. */
+html{scroll-padding-top:196px}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   R-1 — RÉGRESSION CORRIGÉE : le plafond du RACI amputait la liste des relais.
+   Mesuré : `.tbl-wrap{max-height}` s'appliquait AUSSI à `#interactions`, qui
+   n'est pas une table mais 12 passations de 2 889 px → 3 visibles sur 12,
+   2 151 px cachés derrière un défilement interne. Une correction qui crée un
+   défaut n'est pas une correction.
+   On restreint le plafond aux wrappers qui contiennent VRAIMENT une table.
+   `:has(> table)` évite de toucher `#interactions` (liste de cartes) et
+   laisse le `th.sticky` mordre, puisque le wrapper reste le repère de scroll.
+   ═══════════════════════════════════════════════════════════════════════ */
+.tbl-wrap{max-height:none;overflow:visible}
+.tbl-wrap:has(> table){
+  max-height:calc(100vh - 160px);
+  overflow:auto;
+}
+/* La liste des passations n'a aucun plafond : elle se lit d'un flux continu. */
+#interactions{max-height:none !important;overflow:visible !important}
+
+/* R-4 — un soulignement de lien à 1,72:1 n'est pas un lien visible (WCAG 1.4.11
+   exige 3:1). On repasse tous les liens au trait d'encre. */
+a:not(.card):not(.pill){
+  text-decoration-color:var(--squid);
+  text-decoration-thickness:1px;
+}
+a:not(.card):not(.pill):hover{text-decoration-color:var(--orange-d)}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORY4 Brétigny — dossier de décision</title>
+<link rel="icon" href="assets/img/logo-amazon.svg" type="image/svg+xml">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root { --squid:#232F3E; --orange:#FF9900; --rule:#D9DEE4; --smoke:#F5F7F9; }
+  * { box-sizing: border-box; }
+  html,body { height:100%; margin:0; background:var(--smoke); color:var(--squid);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { display:grid; place-items:center; padding:24px; }
+  main { width:100%; max-width:430px; background:#fff; border:1px solid var(--rule);
+    border-radius:10px; box-shadow:0 2px 6px rgba(35,47,62,.08); padding:32px 30px 26px; }
+  .brand { display:flex; align-items:center; gap:8px; font-weight:700; font-size:15px;
+    letter-spacing:-.01em; margin-bottom:26px; }
+  .brand .dot { width:12px; height:12px; border-radius:3px; background:var(--orange);
+    box-shadow:0 3px 0 var(--orange); }
+  .brand small { font-weight:500; color:#55606E; }
+  h1 { font-size:26px; line-height:1.15; margin:0 0 10px; letter-spacing:-.02em; }
+  p.lead { margin:0 0 26px; color:#37475A; font-size:15px; line-height:1.5; }
+  label { display:block; font-size:13px; font-weight:600; letter-spacing:.06em;
+    text-transform:uppercase; color:#55606E; margin-bottom:8px; }
+  input { width:100%; height:52px; font:inherit; font-size:22px; letter-spacing:.3em;
+    text-align:center; padding:0 14px; border:1px solid var(--rule); border-radius:6px;
+    background:#fff; color:var(--squid); }
+  input:focus { outline:3px solid rgba(255,153,0,.45); outline-offset:1px; border-color:var(--orange); }
+  input.err { border-color:#B12704; animation:shake .28s ease; }
+  @keyframes shake { 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+  button { width:100%; height:50px; margin-top:14px; font:inherit; font-size:16px; font-weight:700;
+    color:var(--squid); background:var(--orange); border:0; border-radius:6px; cursor:pointer; }
+  button:hover { background:#F08C00; }
+  .msg { min-height:22px; margin-top:12px; font-size:14px; color:#B12704; }
+  .foot { margin-top:22px; padding-top:16px; border-top:1px solid var(--rule);
+    font-size:12.5px; color:#55606E; line-height:1.5; }
+  @media (prefers-reduced-motion: reduce) { input.err { animation:none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><span class="dot" aria-hidden="true"></span>ORY4 Brétigny
+    <small>· tables élévatrices W400</small></div>
+  <h1>Dossier de décision</h1>
+  <p class="lead">Ce dossier est réservé. Saisissez le code d'accès qui vous a été communiqué.</p>
+
+  <form id="f" autocomplete="off">
+    <label for="pin">Code d'accès</label>
+    <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12"
+           aria-describedby="msg" placeholder="••••" autofocus>
+    <button type="submit">Ouvrir le dossier</button>
+  </form>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+
+  <div class="foot">
+    Quatre lectures : français ou anglais, avec ou sans photographies.<br>
+    Code transmis par l'équipe projet.
+  </div>
+</main>
+
+<script>
+(function () {
+  var CODE = '9999';
+  var f = document.getElementById('f');
+  var pin = document.getElementById('pin');
+  var msg = document.getElementById('msg');
+
+  /* déjà autorisé dans cet onglet : on entre directement, variante conservée */
+  if (sessionStorage.getItem('ory4_auth') === '1') {
+    location.replace('dossier.html' + location.search);
+  }
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (pin.value.trim() === CODE) {
+      try { sessionStorage.setItem('ory4_auth', '1'); } catch (err) {}
+      msg.style.color = '#067D62';
+      msg.textContent = 'Code accepté — ouverture…';
+      setTimeout(function () { location.href = 'dossier.html' + location.search; }, 240);
+    } else {
+      pin.classList.remove('err');
+      void pin.offsetWidth;
+      pin.classList.add('err');
+      msg.style.color = '#B12704';
+      msg.textContent = 'Code incorrect.';
+      pin.value = '';
+      pin.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>

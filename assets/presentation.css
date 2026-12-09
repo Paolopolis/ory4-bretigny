@@ -1,0 +1,570 @@
+/* =========================================================================
+   ORY4 Brétigny — MODE PRÉSENTATION
+   Une accroche : un membre du Top Management comprend en dix secondes
+   de quoi il s'agit, ce qu'on lui demande, et pourquoi maintenant.
+
+   Composition autonome, pilotée par la classe `pres-mode` sur <body>.
+   Une seule colonne de lecture (≤ 65 caractères pour le texte courant).
+   Racine 20 px, plancher typographique 15 px (aucun texte < 14 px).
+   Un seul accent : l'orange. L'orange sert de repère (filets, marqueurs)
+   et de grand chiffre sur fond encre (contraste 6,3:1) — jamais de petit
+   texte orange sur blanc, qui ne passe pas AA.
+   Aucune animation à l'entrée : la page est lisible d'emblée.
+   ========================================================================= */
+
+/* ---------- bascule ---------- */
+#pres{display:none}
+body.pres-mode #pres{display:block}
+body.pres-mode main > section.seq{display:none}
+body.pres-mode #rolebar{display:none}
+body.pres-mode #stepbar{display:none}
+
+/* ---------- enveloppe ---------- */
+.pres{position:relative;z-index:2}
+.pres-wrap{
+  max-width:940px;margin:0 auto;padding:0 28px 44px;
+  font-family:var(--sans);color:var(--squid);line-height:1.5;
+}
+
+/* =========================================================================
+   1 — BANDEAU D'OUVERTURE, PLEINE LARGEUR
+   La photo réelle du site, jamais rognée (ratio natif 3:1). Surtitre, titre
+   d'accroche, logos. Le tiers gauche de l'image est calme : le filet sombre
+   n'y mange aucune information.
+   ========================================================================= */
+.pres-banner{
+  position:relative;width:100vw;
+  margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);
+  margin-bottom:0;overflow:hidden;background:var(--squid);
+}
+.pres-banner > img{display:block;width:100%;height:clamp(290px,27vw,375px);object-fit:cover}
+.pres-banner::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,
+    rgba(35,47,62,.93) 0%,rgba(35,47,62,.84) 28%,
+    rgba(35,47,62,.46) 52%,rgba(35,47,62,.06) 74%,rgba(35,47,62,0) 100%);
+}
+.pres-banner-txt{
+  position:absolute;left:0;top:0;bottom:0;z-index:2;
+  display:flex;flex-direction:column;justify-content:center;gap:12px;
+  width:min(660px,54%);padding-top:8px;padding-bottom:8px;
+  padding-left:max(28px,calc((100vw - 940px)/2 + 28px));
+  padding-right:24px;color:#fff;
+}
+.pres-logos{display:flex;align-items:center;gap:14px;margin:0 0 8px}
+.pres-logos img{display:block}
+/* Les SVG Amazon sont fournis sans viewBox : on impose le ratio pour que la
+   hauteur seule détermine la largeur (sinon largeur intrinsèque 603 px).
+   Spécificité .pres-logos .pres-logo-* pour battre `.pres-logos img`. */
+.pres-logos .pres-logo-amz--light,
+.pres-logos .pres-logo-amz--dark{height:28px;width:auto;aspect-ratio:603 / 182}
+.pres-logos .pres-logo-amz--dark{display:none}
+.pres-logos .pres-logo-mar{height:20px;width:auto;aspect-ratio:566 / 140}
+.pres-logos-x{color:rgba(255,255,255,.45);font-size:1rem;line-height:1}
+.pres-mar-txt{display:none;font-family:var(--display);font-weight:700;font-size:.9rem;
+  letter-spacing:.26em;color:var(--squid)}
+.pres-banner-kicker{
+  margin:0;font-family:var(--mono);font-size:.75rem;font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--orange);
+}
+.pres-banner-line{
+  margin:0;font-family:var(--display);font-weight:700;
+  font-size:clamp(1.65rem,2.7vw,2.4rem);line-height:1.07;letter-spacing:-.02em;
+  text-wrap:balance;max-width:20ch;
+}
+.pres-banner-sub{margin:0;font-size:.8rem;color:rgba(255,255,255,.82);letter-spacing:.02em}
+
+/* =========================================================================
+   2 — LE MESSAGE EN CINQ LIGNES
+   Une phrase par ligne, numérotée. C'est le cœur de l'accroche.
+   ========================================================================= */
+.pres-message{margin:38px 0 0}
+.pres-lines{list-style:none;margin:0;padding:0;border-top:2px solid var(--squid)}
+.pres-lines li{
+  display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:0 20px;
+  padding:13px 0;border-bottom:1px solid var(--rule);align-items:start;
+}
+.pres-lines-n{
+  position:relative;padding-top:.3rem;
+  font-family:var(--mono);font-size:.9rem;font-weight:700;
+  color:var(--squid);letter-spacing:.02em;
+}
+.pres-lines-n::before{
+  content:"";position:absolute;left:0;top:-4px;width:22px;height:3px;background:var(--orange);
+}
+.pres-lines-b{min-width:0}
+.pres-lines-k{
+  margin:0 0 5px;font-family:var(--mono);font-size:.75rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--squid-3);
+}
+.pres-lines-t{
+  margin:0;font-size:1.14rem;line-height:1.45;letter-spacing:-.004em;
+  color:var(--squid);max-width:60ch;text-wrap:pretty;
+}
+
+/* =========================================================================
+   3 — TITRES DE BLOC
+   ========================================================================= */
+.pres-block{margin:0 0 34px}
+.pres-block:last-of-type{margin-bottom:0}
+.pres-h{
+  display:flex;align-items:baseline;gap:12px;margin:0 0 24px;
+  font-family:var(--sans);font-size:1.5rem;font-weight:700;
+  letter-spacing:-.02em;line-height:1.2;
+  padding-bottom:14px;border-bottom:1px solid var(--rule);
+}
+.pres-n{
+  position:relative;padding-left:16px;flex:0 0 auto;
+  font-family:var(--mono);font-size:.8rem;font-weight:700;letter-spacing:.08em;
+  color:var(--squid);
+}
+.pres-n::before{
+  content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:8px;height:8px;background:var(--orange);
+}
+
+/* =========================================================================
+   4 — LES QUATRE ENJEUX
+   Risque · Gain · Mesure. Douze mots maximum par élément.
+   ========================================================================= */
+.pres-stakes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pres-stake{
+  min-width:0;border:1px solid var(--rule);border-radius:12px;
+  padding:16px 20px 14px;background:var(--white);
+}
+.pres-stake h3{
+  margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--rule);
+  font-family:var(--display);font-size:1.1rem;font-weight:700;letter-spacing:.01em;
+}
+.pres-stake-row{display:grid;grid-template-columns:4.8rem minmax(0,1fr);gap:14px;align-items:baseline}
+.pres-stake-row + .pres-stake-row{border-top:1px solid var(--rule);padding-top:8px;margin-top:8px}
+.pres-k{
+  margin:0;font-family:var(--mono);font-size:.75rem;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--squid-3);
+}
+.pres-v{margin:0;font-size:1rem;line-height:1.4;color:var(--squid-2)}
+
+/* =========================================================================
+   5 — CE QUI EST DEMANDÉ AUJOURD'HUI
+   Le bloc le plus important pour un décideur : bande encre pleine largeur,
+   trois demandes, leur nombre en grand, une phrase chacune.
+   ========================================================================= */
+.pres-askb{
+  width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);
+  margin-top:0;margin-bottom:40px;padding:38px 0;
+  background:var(--squid);color:#fff;
+}
+.pres-askb-in{max-width:940px;margin:0 auto;padding:0 28px}
+.pres-kick{
+  margin:0 0 12px;font-family:var(--mono);font-size:.75rem;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--orange);
+}
+.pres-askb .pres-h{color:#fff;border-bottom-color:rgba(255,255,255,.18)}
+.pres-askb .pres-n{color:var(--orange)}
+.pres-askb .pres-n::before{background:var(--orange)}
+.pres-demands{display:grid;gap:0;margin-top:4px}
+.pres-demand{
+  display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:28px;
+  padding:16px 0;border-top:1px solid rgba(255,255,255,.16);align-items:baseline;
+}
+.pres-demand:first-child{border-top:0;padding-top:0}
+.pres-demand-n{
+  font-family:var(--display);font-size:3.2rem;font-weight:700;line-height:.9;
+  letter-spacing:-.02em;color:var(--orange);
+}
+.pres-demand-b{min-width:0}
+.pres-demand-k{margin:0 0 6px;font-size:1.05rem;font-weight:700;color:#fff;letter-spacing:.01em}
+.pres-demand-t{margin:0;font-size:1rem;line-height:1.45;color:rgba(255,255,255,.82);max-width:54ch}
+
+/* =========================================================================
+   6 — LES QUATRE CHIFFRES CLÉS
+   ========================================================================= */
+.pres-figs{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  border-top:2px solid var(--orange);border-bottom:1px solid var(--rule);
+}
+.pres-fig{padding:24px 22px 20px;min-width:0}
+.pres-fig + .pres-fig{border-left:1px solid var(--rule)}
+.pres-fig-n{
+  display:block;font-family:var(--display);font-size:2.9rem;font-weight:700;
+  line-height:1;letter-spacing:-.02em;color:var(--squid);
+}
+.pres-fig-l{display:block;margin-top:12px;font-size:.9rem;line-height:1.4;color:var(--squid-2)}
+
+/* =========================================================================
+   7 — LES NEUF INDICATEURS
+   Tableau compact à trois colonnes : Indicateur · Cible · Suivi.
+   ========================================================================= */
+.pres-kpi{width:100%;border-collapse:collapse;font-size:.95rem}
+.pres-kpi caption{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);
+}
+.pres-kpi thead th{
+  padding:0 14px 12px;text-align:left;
+  font-family:var(--mono);font-size:.75rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--squid-3);
+  border-bottom:1px solid var(--rule-2);
+}
+.pres-kpi thead th:last-child{text-align:right}
+.pres-kpi tbody th{
+  padding:11px 14px;text-align:left;font-size:.95rem;font-weight:600;
+  color:var(--squid);border-bottom:1px solid var(--rule);
+}
+.pres-kpi tbody td{
+  padding:11px 14px;border-bottom:1px solid var(--rule);color:var(--squid-2);vertical-align:baseline;
+}
+.pres-kpi tbody td.cible{
+  font-family:var(--mono);font-weight:600;color:var(--squid);
+  white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.pres-kpi tbody td.suivi{text-align:right;white-space:nowrap}
+.pres-kpi tr:last-child th,.pres-kpi tr:last-child td{border-bottom:0}
+.pres-pill{
+  display:inline-block;padding:3px 10px;border-radius:999px;
+  font-family:var(--mono);font-size:.75rem;font-weight:600;letter-spacing:.03em;
+}
+.pres-pill-c{background:var(--orange-soft);color:var(--squid)}
+.pres-pill-n{color:var(--squid-3)}
+
+/* =========================================================================
+   8 — SORTIE VERS L'OUTIL DE TRAVAIL
+   ========================================================================= */
+.pres-switch{margin:0;padding-top:26px;border-top:1px solid var(--rule);text-align:center}
+.pres-switch-b{
+  font-family:var(--sans);font-size:1rem;font-weight:700;color:var(--squid);
+  background:var(--white);border:2px solid var(--squid);border-radius:10px;
+  padding:16px 34px;cursor:pointer;
+  transition:background .2s ease,color .2s ease;
+}
+.pres-switch-b:hover,.pres-switch-b:focus-visible{background:var(--squid);color:#fff}
+.pres-switch-b:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* =========================================================================
+   ADAPTATION
+   ========================================================================= */
+@media (max-width:1040px){
+  .pres-figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pres-fig:nth-child(3){border-left:0}
+  .pres-fig:nth-child(n+3){border-top:1px solid var(--rule)}
+}
+
+@media (max-width:760px){
+  .pres-wrap{padding:0 20px 72px}
+  /* bandeau : la photo entière, le texte dessous sur encre (aucun rognage) */
+  .pres-banner::after{display:none}
+  .pres-banner-txt{
+    position:static;width:auto;gap:8px;
+    padding:22px max(20px,calc((100vw - 940px)/2 + 20px)) 26px;
+  }
+  .pres-message{margin-top:44px}
+  .pres-lines li{grid-template-columns:2.6rem minmax(0,1fr);gap:0 14px;padding:18px 0}
+  .pres-lines-t{font-size:1.06rem}
+  .pres-stakes{grid-template-columns:minmax(0,1fr)}
+  .pres-h{font-size:1.3rem}
+  .pres-demand{grid-template-columns:3.8rem minmax(0,1fr);gap:18px;padding:22px 0}
+  .pres-demand-n{font-size:2.4rem}
+  .pres-askb{padding:48px 0}
+  .pres-askb-in{padding:0 20px}
+  .pres-block{margin-bottom:56px}
+}
+
+@media (max-width:560px){
+  .pres-figs{grid-template-columns:minmax(0,1fr)}
+  .pres-fig + .pres-fig{border-left:0;border-top:1px solid var(--rule)}
+  .pres-fig:nth-child(3){border-top:1px solid var(--rule)}
+  /* indicateurs : chaque ligne devient une carte lisible (la règle globale
+     `table{min-width:640px}` de styles.css est neutralisée ici) */
+  .pres-kpi{min-width:0;width:100%}
+  .pres-kpi,.pres-kpi thead,.pres-kpi tbody,.pres-kpi tr,.pres-kpi th,.pres-kpi td{display:block}
+  .pres-kpi thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .pres-kpi tbody tr{
+    border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin-bottom:12px;
+  }
+  .pres-kpi tbody tr:last-child{margin-bottom:0}
+  .pres-kpi tbody th{padding:0 0 8px;border-bottom:1px solid var(--rule)}
+  .pres-kpi tbody td{
+    display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-bottom:0;
+  }
+  .pres-kpi tbody td::before{
+    content:attr(data-label);font-family:var(--mono);font-size:.75rem;font-weight:600;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--squid-3);
+  }
+  .pres-kpi tbody td.suivi{text-align:left}
+}
+
+/* =========================================================================
+   IMPRESSION — 2 à 3 pages A4, aucun bloc coupé
+   Le bandeau et la bande « demandé » passent en encre sur blanc : lisible
+   même sans fonds imprimés. Les logos blancs sont remplacés par les versions
+   sombres (Amazon) et le mot MARCHMONT.
+   ========================================================================= */
+@media print{
+  body.pres-mode #pres{display:block}
+  body.pres-mode main > section.seq{display:none}
+  #hdr,#stepbar,#progress,#rolebar,footer,footer .fin,.pres-switch{display:none !important}
+
+  .pres-wrap{max-width:none;padding:0}
+  .pres{color:#232F3E}
+
+  /* bandeau : photo entière, puis textes en encre sur blanc */
+  .pres-banner{display:block;width:auto;margin:0 0 6mm;background:transparent;overflow:visible}
+  .pres-banner > img{height:44mm;width:100%;object-fit:cover;aspect-ratio:auto}
+  .pres-banner::after{display:none}
+  .pres-banner-txt{position:static;width:auto;padding:4mm 0 0;color:#232F3E;gap:4pt}
+  .pres-logos .pres-logo-amz--light{display:none}
+  .pres-logos .pres-logo-amz--dark{display:block;height:22pt;aspect-ratio:603 / 182}
+  .pres-logos .pres-logo-mar{display:none}
+  .pres-mar-txt{display:inline-block;font-size:12pt}
+  .pres-logos-x{color:#55606E;font-size:11pt}
+  .pres-banner-kicker{color:#55606E;font-size:8pt}
+  .pres-banner-line{color:#232F3E;font-size:22pt}
+  .pres-banner-sub{color:#37475A;font-size:8.5pt}
+
+  /* message */
+  .pres-message{margin-top:8mm}
+  .pres-lines li{grid-template-columns:12mm minmax(0,1fr);gap:0 6mm;padding:4mm 0;break-inside:avoid}
+  .pres-lines-n{font-size:9pt;padding-top:1pt}
+  .pres-lines-n::before{top:-2pt;width:12pt;height:2pt}
+  .pres-lines-k{font-size:8pt;margin-bottom:1pt}
+  .pres-lines-t{font-size:10.5pt;line-height:1.4;max-width:none}
+
+  /* blocs */
+  .pres-block{margin-bottom:10mm;break-inside:avoid}
+  .pres-h{font-size:13pt;margin-bottom:6mm;padding-bottom:3mm}
+  .pres-n{font-size:9pt;padding-left:10pt}
+  .pres-n::before{width:6pt;height:6pt}
+
+  /* enjeux */
+  .pres-stakes{gap:4mm}
+  .pres-stake{padding:4mm;break-inside:avoid;border-color:#D9DEE4}
+  .pres-stake h3{font-size:10.5pt;margin-bottom:3mm;padding-bottom:2mm}
+  .pres-stake-row{grid-template-columns:16mm minmax(0,1fr);gap:3mm}
+  .pres-stake-row + .pres-stake-row{padding-top:2mm;margin-top:2mm}
+  .pres-k{font-size:8pt}
+  .pres-v{font-size:9pt}
+
+  /* bande « demandé » : encre sur blanc, encadrée */
+  .pres-askb{
+    width:auto;margin-left:0;margin-right:0;margin-bottom:10mm;
+    padding:6mm 0;background:#fff;color:#232F3E;
+    border:1px solid #D9DEE4;border-radius:6px;break-inside:avoid;
+  }
+  .pres-askb-in{padding:0 6mm}
+  .pres-kick{color:#55606E;font-size:8pt}
+  .pres-askb .pres-h{color:#232F3E;border-bottom-color:#D9DEE4}
+  .pres-askb .pres-n{color:#232F3E}
+  .pres-askb .pres-n::before{background:#232F3E}
+  .pres-demand{grid-template-columns:18mm minmax(0,1fr);gap:6mm;padding:4mm 0;border-top-color:#D9DEE4}
+  .pres-demand-n{color:#232F3E;font-size:24pt}
+  .pres-demand-k{color:#232F3E;font-size:10.5pt}
+  .pres-demand-t{color:#37475A;font-size:9.5pt;max-width:none}
+
+  /* chiffres */
+  .pres-figs{grid-template-columns:repeat(4,minmax(0,1fr));break-inside:avoid;border-top-color:#232F3E}
+  .pres-fig{padding:4mm 3mm}
+  .pres-fig-n{font-size:20pt}
+  .pres-fig-l{font-size:8.5pt;margin-top:2mm}
+
+  /* indicateurs */
+  .pres-figs,.pres-kpi{break-inside:avoid}
+  .pres-kpi{font-size:9pt}
+  .pres-kpi thead th{font-size:8pt;padding:0 3mm 2mm}
+  .pres-kpi tbody th,.pres-kpi tbody td{padding:2.2mm 3mm;font-size:9pt}
+  .pres-pill{font-size:8pt;padding:1pt 6pt}
+  .pres-pill-c{background:transparent;border:1px solid #232F3E}
+
+  @page{margin:14mm 12mm}
+}
+
+/* ---------- Bandeau : titre contenu, logos lisibles ----------
+   Mesuré : le titre partait sur cinq lignes et les logos se perdaient dans
+   le dégradé. On élargit la zone de texte, on réduit le titre d'un cran et
+   on pose un fond local derrière les logos pour qu'ils ne dépendent plus
+   de la photo. */
+.pres-banner-txt{
+  width:min(720px,58%);
+  padding-left:max(32px,calc((100vw - 900px)/2 + 32px));
+  gap:10px;
+}
+.pres-banner-line{
+  font-size:clamp(1.5rem,2.35vw,2.15rem);
+  max-width:24ch;line-height:1.1;
+}
+.pres-banner-kicker{font-size:.7rem;margin-bottom:2px}
+.pres-banner-sub{font-size:.74rem}
+.pres-logos{
+  display:flex;align-items:center;gap:12px;margin:0 0 12px;
+  background:rgba(16,22,29,.55);backdrop-filter:blur(8px);
+  padding:8px 14px;border-radius:10px;width:max-content;
+  border:1px solid rgba(255,255,255,.1);
+}
+.pres-logos .pres-logo-amz--light,
+.pres-logos .pres-logo-amz--dark{height:24px}
+.pres-logos .pres-logo-mar{height:17px}
+@media (max-width:900px){
+  .pres-banner-txt{width:min(560px,64%)}
+  .pres-banner-line{font-size:clamp(1.35rem,3.6vw,1.9rem)}
+}
+
+/* ---------- Bandeau : le titre doit tenir DANS la hauteur ----------
+   Mesuré : 41 px de corps, sept lignes, 319 px de haut pour un bandeau de
+   375 px — les logos étaient chassés hors du cadre. On plafonne le titre en
+   hauteur de ligne et on donne au bandeau un peu plus de hauteur. */
+.pres-banner{min-height:clamp(360px,30vw,470px)}
+.pres-banner-line{
+  font-size:clamp(1.25rem,1.9vw,1.85rem) !important;
+  line-height:1.16;max-width:26ch;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.pres-banner-txt{
+  justify-content:flex-start;padding-top:28px;padding-bottom:28px;
+  gap:8px;
+}
+.pres-logos{margin:0 0 10px}
+.pres-banner-kicker{margin:0}
+@media (max-width:900px){
+  .pres-banner{min-height:0}
+  .pres-banner-line{font-size:clamp(1.2rem,4vw,1.6rem) !important;-webkit-line-clamp:5}
+  .pres-banner-txt{justify-content:flex-end;padding-top:16px}
+}
+
+/* Correctif mesuré : la troncature à 4 lignes coupait le titre (« par des
+   table… »). On la retire — le bandeau a la hauteur pour six lignes — et on
+   réserve la place du sous-titre. */
+.pres-banner-line{
+  display:block;overflow:visible;
+  -webkit-line-clamp:none;-webkit-box-orient:initial;
+  font-size:clamp(1.2rem,1.75vw,1.7rem) !important;
+  line-height:1.14;max-width:27ch;
+}
+.pres-banner{min-height:clamp(420px,33vw,520px)}
+.pres-banner-txt{justify-content:center;padding-top:24px;padding-bottom:24px}
+.pres-banner-sub{display:block;white-space:normal;line-height:1.4}
+@media (max-width:900px){
+  .pres-banner-line{font-size:clamp(1.15rem,3.6vw,1.5rem) !important;max-width:24ch}
+}
+
+/* =========================================================================
+   EN-TÊTE — photo à la taille du texte, pas de bandeau, pas de fond bleu.
+   Le titre porte ; l'image montre la table ; les logos se posent sur blanc.
+   ========================================================================= */
+.pres-hero{
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(28px,4vw,64px);align-items:center;
+  margin:0 0 clamp(48px,6vw,84px);
+  padding:clamp(20px,3vw,40px) 0 0;
+}
+.pres-hero-txt{min-width:0;display:flex;flex-direction:column;gap:16px}
+.pres-hero-fig{margin:0;min-width:0}
+.pres-hero-fig img{
+  display:block;width:100%;height:auto;border-radius:16px;
+  box-shadow:0 30px 70px -40px rgba(35,47,62,.5);
+}
+/* Logos sur fond clair : pas de plaque, pas de voile. */
+.pres-hero .pres-logos{
+  background:none;backdrop-filter:none;border:0;padding:0;
+  display:flex;align-items:center;gap:12px;margin:0 0 6px;width:max-content;
+}
+.pres-hero .pres-logos .pres-logo-amz--light{display:none}
+.pres-hero .pres-logos .pres-logo-amz--dark{display:block;height:26px;width:auto;aspect-ratio:603/182}
+.pres-hero .pres-logos .pres-logo-mar{display:block;height:19px;width:auto;aspect-ratio:566/140;
+  filter:invert(1) brightness(.22)}
+.pres-hero .pres-logos-x{color:var(--rule-2);font-size:.9rem}
+.pres-hero .pres-banner-kicker{
+  margin:0;color:var(--orangeD);font-size:.72rem;letter-spacing:.15em;
+}
+.pres-hero .pres-banner-line{
+  margin:0;color:var(--squid);font-family:var(--display);font-weight:700;
+  font-size:clamp(2.1rem,3.6vw,3.4rem) !important;
+  line-height:1.04;letter-spacing:-.025em;max-width:19ch;
+  display:block;overflow:visible;-webkit-line-clamp:none;
+}
+.pres-hero .pres-banner-sub{
+  margin:0;color:var(--squid-3);font-size:.78rem;letter-spacing:.01em;
+}
+/* L'ancien bandeau ne sert plus. */
+.pres-banner{display:none !important}
+@media (max-width:900px){
+  .pres-hero{grid-template-columns:1fr;gap:22px}
+  .pres-hero-fig{order:2}
+  .pres-hero .pres-banner-line{font-size:clamp(1.8rem,7vw,2.4rem) !important;max-width:20ch}
+}
+@media print{
+  .pres-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:10mm;margin-bottom:10mm}
+  .pres-hero-fig img{box-shadow:none;border:1px solid #ccc}
+  .pres-hero .pres-banner-line{font-size:24pt !important}
+}
+
+/* =========================================================================
+   EN-TÊTE — l'image passe DERRIÈRE le texte, en pleine largeur.
+   Les textes ne changent pas d'un pixel : on ne touche qu'au fond et au flux.
+   ========================================================================= */
+.pres-hero{
+  position:relative;isolation:isolate;
+  display:block;
+  min-height:clamp(420px,38vw,560px);
+  padding:clamp(28px,4vw,52px) clamp(24px,3vw,48px);
+  margin:0 0 clamp(48px,6vw,84px);
+  border-radius:18px;overflow:hidden;
+}
+.pres-hero-bg{
+  position:absolute;inset:0;z-index:-1;margin:0;
+  background:var(--smoke);
+}
+.pres-hero-bg img{
+  display:block;width:100%;height:100%;object-fit:cover;
+  object-position:38% center;
+}
+/* Voile léger, seulement à gauche, pour que les textes restent lisibles.
+   Aucun bleu : un dégradé blanc cassé qui s'efface vers la droite. */
+.pres-hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,
+    rgba(255,255,255,.96) 0%,
+    rgba(255,255,255,.93) 30%,
+    rgba(255,255,255,.72) 46%,
+    rgba(255,255,255,.18) 62%,
+    rgba(255,255,255,0) 74%);
+}
+.pres-hero-txt{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;gap:16px;
+  max-width:min(640px,52%);
+}
+/* La photo d'illustration n'est plus une colonne : on masque l'ancienne. */
+.pres-hero-fig{display:none}
+@media (max-width:900px){
+  .pres-hero{min-height:0;padding:22px 20px 26px}
+  .pres-hero-txt{max-width:100%}
+  .pres-hero-bg::after{
+    background:linear-gradient(180deg,
+      rgba(255,255,255,.97) 0%,rgba(255,255,255,.94) 55%,
+      rgba(255,255,255,.86) 78%,rgba(255,255,255,.55) 100%);
+  }
+  .pres-hero-bg img{object-position:70% center}
+}
+@media print{
+  .pres-hero{min-height:0;border-radius:8px}
+  .pres-hero-bg::after{background:rgba(255,255,255,.94)}
+}
+
+/* =========================================================================
+   CORRECTIFS DE REVUE — 03/12/2026 (mode présentation)
+   ========================================================================= */
+
+/* BONUS — la bannière s'affiche EN ENTIER (DESIGN.md:69).
+   Mesuré avant : le fichier `banner-real.jpg` fait 2400 × 800 (3:1) ; il était
+   posé en `object-fit:cover` dans une boîte de 2,24:1 — 25,4 % de l'image
+   perdus. En `contain`, la photo entière tient dans le cadre ; l'encre du
+   fond comble les bandes latérales (déjà `background:var(--squid)`). */
+.pres-hero-bg img{object-fit:contain;object-position:center right}
+
+/* Rayons : le fond de bannière et le cadre d'ouverture rejoignent var(--r). */
+.pres-hero{border-radius:var(--r)}
+.pres-hero-bg{border-radius:var(--r)}
+
+/* Rayons : les blocs de présentation passent à la famille unique var(--r). */
+.pres-stake{border-radius:var(--r)}
+.pres-logos{border-radius:var(--r)}
+.pres-fig{border-radius:var(--r)}

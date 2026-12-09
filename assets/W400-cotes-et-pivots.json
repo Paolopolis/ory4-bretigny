@@ -1,0 +1,723 @@
+{
+  "reference": "WFI W400 400-16060-01",
+  "unites": {
+    "dimensions": "mm",
+    "glb": "m"
+  },
+  "axes": {
+    "X": "+ droite",
+    "Y": "+ haut",
+    "Z": "+ avant",
+    "origine": "projection du centre du plateau au sol"
+  },
+  "cotesWfiMm": {
+    "largeurPlateau": 1600,
+    "profondeurPlateau": 600,
+    "epaisseurPlateau": 24,
+    "chantABS": 2,
+    "hauteurMinimum": 700,
+    "hauteurMaximum": 1150,
+    "course": 450,
+    "hauteurBatiMin": 676,
+    "hauteurBatiMax": 1126
+  },
+  "poseGltfMm": {
+    "dessusPlateau": 839.562,
+    "dessousPlateau": 815.562
+  },
+  "detailTraverseP04": {
+    "grilles": 2,
+    "colonnesParGrille": 7,
+    "rangeesParGrille": 3,
+    "pasXYMm": [
+      38,
+      38
+    ],
+    "coteCarreMmApprox": 9,
+    "xCentresAbsolusMmApprox": [
+      398,
+      436,
+      474,
+      512,
+      550,
+      588,
+      626
+    ],
+    "yCentresMmApprox": [
+      244,
+      282,
+      320
+    ],
+    "source": "Relevé du maillage à la pose de référence"
+  },
+  "groupes": {
+    "P01": {
+      "nom": "Plateau stratifié",
+      "deltaEclatementMm": [
+        0,
+        580,
+        100
+      ],
+      "etapeEclatement": 1,
+      "monteAvecPlateau": true,
+      "note": "Largeur 1600, profondeur 600, épaisseur 24, chant ABS 2. Reconstitué aux cotes WFI.",
+      "pivotMm": [
+        0.0,
+        827.562,
+        0.0
+      ],
+      "aabbMinMm": [
+        -800.0,
+        815.562,
+        -300.0
+      ],
+      "aabbMaxMm": [
+        800.0,
+        839.562,
+        300.0
+      ],
+      "tailleAabbMm": [
+        1600.0,
+        24.0,
+        600.0
+      ]
+    },
+    "P02": {
+      "nom": "Cadre supérieur",
+      "deltaEclatementMm": [
+        0,
+        320,
+        170
+      ],
+      "etapeEclatement": 3,
+      "monteAvecPlateau": true,
+      "note": "Cadre sous plateau, profils longitudinaux et platines transversales.",
+      "pivotMm": [
+        -0.042,
+        798.062,
+        -29.45
+      ],
+      "aabbMinMm": [
+        -795.29,
+        780.561,
+        -295.95
+      ],
+      "aabbMaxMm": [
+        795.206,
+        815.562,
+        237.05
+      ],
+      "tailleAabbMm": [
+        1590.5,
+        35.0,
+        533.0
+      ]
+    },
+    "P03": {
+      "nom": "Cadre arrière ouvert",
+      "deltaEclatementMm": [
+        0,
+        220,
+        -460
+      ],
+      "etapeEclatement": 4,
+      "monteAvecPlateau": true,
+      "note": "Cadre vertical ouvert, deux lisses et deux montants. Emboîtement dans les lumières du cadre supérieur.",
+      "pivotMm": [
+        -0.292,
+        635.562,
+        -274.951
+      ],
+      "aabbMinMm": [
+        -760.29,
+        455.562,
+        -294.951
+      ],
+      "aabbMaxMm": [
+        759.705,
+        815.562,
+        -254.95
+      ],
+      "tailleAabbMm": [
+        1520.0,
+        360.0,
+        40.0
+      ]
+    },
+    "P04": {
+      "nom": "Traverse basse perforée",
+      "deltaEclatementMm": [
+        0,
+        15,
+        330
+      ],
+      "etapeEclatement": 6,
+      "monteAvecPlateau": true,
+      "note": "Traverse entre colonnes, perforations aux extrémités.",
+      "pivotMm": [
+        0.002,
+        282.062,
+        -178.807
+      ],
+      "aabbMinMm": [
+        -689.55,
+        212.061,
+        -192.807
+      ],
+      "aabbMaxMm": [
+        689.554,
+        352.062,
+        -164.807
+      ],
+      "tailleAabbMm": [
+        1379.1,
+        140.0,
+        28.0
+      ]
+    },
+    "P05L": {
+      "nom": "Console gauche",
+      "deltaEclatementMm": [
+        -255,
+        145,
+        -70
+      ],
+      "etapeEclatement": 4,
+      "monteAvecPlateau": true,
+      "note": "Console triangulée latérale, bride côté extérieur.",
+      "pivotMm": [
+        -764.29,
+        618.062,
+        -79.6
+      ],
+      "aabbMinMm": [
+        -790.29,
+        455.562,
+        -300.251
+      ],
+      "aabbMaxMm": [
+        -738.29,
+        780.562,
+        141.05
+      ],
+      "tailleAabbMm": [
+        52.0,
+        325.0,
+        441.3
+      ]
+    },
+    "P06L": {
+      "nom": "Colonne extérieure gauche",
+      "deltaEclatementMm": [
+        -105,
+        20,
+        0
+      ],
+      "etapeEclatement": 6,
+      "monteAvecPlateau": true,
+      "note": "Grand profil visible, mobile à la montée.",
+      "pivotMm": [
+        -717.55,
+        497.062,
+        -108.5
+      ],
+      "aabbMinMm": [
+        -754.05,
+        199.562,
+        -210.001
+      ],
+      "aabbMaxMm": [
+        -681.05,
+        794.562,
+        -6.999
+      ],
+      "tailleAabbMm": [
+        73.0,
+        595.0,
+        203.0
+      ]
+    },
+    "P07L": {
+      "nom": "Profil intérieur gauche",
+      "deltaEclatementMm": [
+        -105,
+        -40,
+        -365
+      ],
+      "etapeEclatement": 7,
+      "monteAvecPlateau": false,
+      "note": "Profil intérieur relié à la semelle.",
+      "pivotMm": [
+        -723.05,
+        351.5,
+        -108.5
+      ],
+      "aabbMinMm": [
+        -748.05,
+        49.0,
+        -200.5
+      ],
+      "aabbMaxMm": [
+        -698.05,
+        654.0,
+        -16.5
+      ],
+      "tailleAabbMm": [
+        50.0,
+        605.0,
+        184.0
+      ]
+    },
+    "P08L": {
+      "nom": "Semelle et patins gauche",
+      "deltaEclatementMm": [
+        -105,
+        -180,
+        25
+      ],
+      "etapeEclatement": 7,
+      "monteAvecPlateau": false,
+      "note": "Semelle longitudinale avec deux patins réglables.",
+      "pivotMm": [
+        -717.75,
+        24.5,
+        -32.961
+      ],
+      "aabbMinMm": [
+        -762.75,
+        0.0,
+        -297.961
+      ],
+      "aabbMaxMm": [
+        -672.75,
+        49.0,
+        232.039
+      ],
+      "tailleAabbMm": [
+        90.0,
+        49.0,
+        530.0
+      ]
+    },
+    "P09L": {
+      "nom": "Actionneur gauche",
+      "deltaEclatementMm": [
+        260,
+        0,
+        -130
+      ],
+      "etapeEclatement": 5,
+      "monteAvecPlateau": true,
+      "note": "Corps moteur et éléments visibles rassemblés pour l’éclaté. Voir la note cinématique.",
+      "pivotMm": [
+        -637.38,
+        489.562,
+        -113.425
+      ],
+      "aabbMinMm": [
+        -718.98,
+        184.562,
+        -153.85
+      ],
+      "aabbMaxMm": [
+        -555.78,
+        794.562,
+        -73.0
+      ],
+      "tailleAabbMm": [
+        163.2,
+        610.0,
+        80.85
+      ]
+    },
+    "P05R": {
+      "nom": "Console droite",
+      "deltaEclatementMm": [
+        255,
+        145,
+        -70
+      ],
+      "etapeEclatement": 4,
+      "monteAvecPlateau": true,
+      "note": "Console triangulée latérale, bride côté extérieur.",
+      "pivotMm": [
+        764.205,
+        618.062,
+        -79.6
+      ],
+      "aabbMinMm": [
+        738.205,
+        455.562,
+        -300.251
+      ],
+      "aabbMaxMm": [
+        790.205,
+        780.562,
+        141.05
+      ],
+      "tailleAabbMm": [
+        52.0,
+        325.0,
+        441.3
+      ]
+    },
+    "P06R": {
+      "nom": "Colonne extérieure droite",
+      "deltaEclatementMm": [
+        105,
+        20,
+        0
+      ],
+      "etapeEclatement": 6,
+      "monteAvecPlateau": true,
+      "note": "Grand profil visible, mobile à la montée.",
+      "pivotMm": [
+        717.554,
+        497.062,
+        -108.5
+      ],
+      "aabbMinMm": [
+        681.054,
+        199.562,
+        -210.001
+      ],
+      "aabbMaxMm": [
+        754.054,
+        794.562,
+        -6.999
+      ],
+      "tailleAabbMm": [
+        73.0,
+        595.0,
+        203.0
+      ]
+    },
+    "P07R": {
+      "nom": "Profil intérieur droite",
+      "deltaEclatementMm": [
+        105,
+        -40,
+        -365
+      ],
+      "etapeEclatement": 7,
+      "monteAvecPlateau": false,
+      "note": "Profil intérieur relié à la semelle.",
+      "pivotMm": [
+        723.054,
+        351.5,
+        -108.5
+      ],
+      "aabbMinMm": [
+        698.054,
+        49.0,
+        -200.5
+      ],
+      "aabbMaxMm": [
+        748.054,
+        654.0,
+        -16.5
+      ],
+      "tailleAabbMm": [
+        50.0,
+        605.0,
+        184.0
+      ]
+    },
+    "P08R": {
+      "nom": "Semelle et patins droite",
+      "deltaEclatementMm": [
+        105,
+        -180,
+        25
+      ],
+      "etapeEclatement": 7,
+      "monteAvecPlateau": false,
+      "note": "Semelle longitudinale avec deux patins réglables.",
+      "pivotMm": [
+        717.754,
+        24.5,
+        -32.961
+      ],
+      "aabbMinMm": [
+        672.754,
+        0.0,
+        -297.961
+      ],
+      "aabbMaxMm": [
+        762.754,
+        49.0,
+        232.039
+      ],
+      "tailleAabbMm": [
+        90.0,
+        49.0,
+        530.0
+      ]
+    },
+    "P09R": {
+      "nom": "Actionneur droite",
+      "deltaEclatementMm": [
+        -260,
+        0,
+        -130
+      ],
+      "etapeEclatement": 5,
+      "monteAvecPlateau": true,
+      "note": "Corps moteur et éléments visibles rassemblés pour l’éclaté. Voir la note cinématique.",
+      "pivotMm": [
+        637.378,
+        489.562,
+        -103.575
+      ],
+      "aabbMinMm": [
+        555.775,
+        184.562,
+        -144.0
+      ],
+      "aabbMaxMm": [
+        718.981,
+        794.562,
+        -63.15
+      ],
+      "tailleAabbMm": [
+        163.21,
+        610.0,
+        80.85
+      ]
+    },
+    "P10": {
+      "nom": "Boîtier de commande",
+      "deltaEclatementMm": [
+        220,
+        145,
+        -185
+      ],
+      "etapeEclatement": 2,
+      "monteAvecPlateau": true,
+      "note": "Boîtier noir sous le plateau. Câbles visibles liés au boîtier dans le maillage.",
+      "pivotMm": [
+        237.533,
+        796.809,
+        -45.921
+      ],
+      "aabbMinMm": [
+        98.718,
+        778.055,
+        -97.454
+      ],
+      "aabbMaxMm": [
+        376.347,
+        815.562,
+        5.612
+      ],
+      "tailleAabbMm": [
+        277.63,
+        37.51,
+        103.07
+      ]
+    },
+    "P11": {
+      "nom": "Commande manuelle",
+      "deltaEclatementMm": [
+        340,
+        205,
+        380
+      ],
+      "etapeEclatement": 2,
+      "monteAvecPlateau": true,
+      "note": "Commande à deux boutons, sous le bord avant. Côté droit dans le modèle, latéralité configurable.",
+      "pivotMm": [
+        704.086,
+        806.963,
+        288.872
+      ],
+      "aabbMinMm": [
+        662.966,
+        798.364,
+        262.188
+      ],
+      "aabbMaxMm": [
+        745.205,
+        815.562,
+        315.556
+      ],
+      "tailleAabbMm": [
+        82.24,
+        17.2,
+        53.37
+      ]
+    },
+    "P12A": {
+      "nom": "Fixations proches des consoles",
+      "deltaEclatementMm": [
+        0,
+        150,
+        -350
+      ],
+      "etapeEclatement": 3,
+      "monteAvecPlateau": true,
+      "note": "Fixations visibles près des consoles et emboîtements, sans correspondance exhaustive avec la notice.",
+      "pivotMm": [
+        -0.043,
+        635.562,
+        -199.951
+      ],
+      "aabbMinMm": [
+        -784.79,
+        468.562,
+        -287.951
+      ],
+      "aabbMaxMm": [
+        784.705,
+        802.562,
+        -111.95
+      ],
+      "tailleAabbMm": [
+        1569.5,
+        334.0,
+        176.0
+      ]
+    },
+    "P12B": {
+      "nom": "Fixations cadre supérieur",
+      "deltaEclatementMm": [
+        0,
+        410,
+        170
+      ],
+      "etapeEclatement": 3,
+      "monteAvecPlateau": true,
+      "note": "Fixations visibles sous le plateau, dont les huit fixations aux têtes de colonnes.",
+      "pivotMm": [
+        -0.042,
+        794.062,
+        -104.95
+      ],
+      "aabbMinMm": [
+        -747.29,
+        777.562,
+        -223.95
+      ],
+      "aabbMaxMm": [
+        747.205,
+        810.562,
+        14.05
+      ],
+      "tailleAabbMm": [
+        1494.5,
+        33.0,
+        238.0
+      ]
+    },
+    "P12C": {
+      "nom": "Fixations traverse basse",
+      "deltaEclatementMm": [
+        0,
+        70,
+        330
+      ],
+      "etapeEclatement": 5,
+      "monteAvecPlateau": true,
+      "note": "Petits éléments de fixation visibles autour des extrémités de la traverse.",
+      "pivotMm": [
+        0.002,
+        282.062,
+        -178.741
+      ],
+      "aabbMinMm": [
+        -689.55,
+        234.312,
+        -183.925
+      ],
+      "aabbMaxMm": [
+        689.554,
+        329.812,
+        -173.557
+      ],
+      "tailleAabbMm": [
+        1379.1,
+        95.5,
+        10.37
+      ]
+    }
+  },
+  "visserieNotice": [
+    {
+      "ref": "M8 × 16",
+      "quantite": 8,
+      "coupleNm": "24",
+      "liaison": "Cadre supérieur aux têtes de colonnes",
+      "pagePDF": 5
+    },
+    {
+      "ref": "M6 × 12",
+      "quantite": 4,
+      "coupleNm": "6,1",
+      "liaison": "Traverse basse perforée aux colonnes",
+      "pagePDF": 5
+    },
+    {
+      "ref": "M8 × 20",
+      "quantite": 2,
+      "coupleNm": "15",
+      "liaison": "Cadre arrière dans les lumières du cadre supérieur",
+      "pagePDF": 5
+    },
+    {
+      "ref": "M8 × 12",
+      "quantite": 4,
+      "coupleNm": "15",
+      "liaison": "Consoles latérales, deux par côté",
+      "pagePDF": 6
+    },
+    {
+      "ref": "M8 × 20",
+      "quantite": 2,
+      "coupleNm": "15",
+      "liaison": "Consoles latérales, une par côté",
+      "pagePDF": 6
+    },
+    {
+      "ref": "TRX 6 × 20",
+      "quantite": null,
+      "coupleNm": "4–15",
+      "liaison": "Cadre arrière au plateau",
+      "pagePDF": 6
+    },
+    {
+      "ref": "TRX 5 × 20",
+      "quantite": null,
+      "coupleNm": "4–15",
+      "liaison": "Cadre supérieur au plateau",
+      "pagePDF": 6
+    },
+    {
+      "ref": "TRX 5 × 50",
+      "quantite": 2,
+      "coupleNm": "4–15",
+      "liaison": "Boîtier sous plateau",
+      "pagePDF": 7
+    },
+    {
+      "ref": "TRX 5 × 20",
+      "quantite": 2,
+      "coupleNm": "4–15",
+      "liaison": "Commande manuelle",
+      "pagePDF": 7
+    }
+  ],
+  "sources": {
+    "ficheWfi": "https://www.wfi.se/en/workstations/workbenches/motorized-workbenches/workbench-w400-1600x600-mm-grey-laminate-400-16060-01",
+    "maillageConfigurateurWfi": "https://configurator.wfi.se/resources/playcanvas/files/assets/148968620/1/WorkbenchMotorized-W400-1600x600.model.json",
+    "noticeWfiRev02": "https://www.wfi.se/storage/B0C1EB78AFBAA5FC1F87E4E463858DC3C27655E06C8C887A017CA3D91A6CADA1/6648eb8a0f98446c9e69abfc456ec665/pdf/media/506c0831421e409a8e83ff82cc6b3a26/W%20400%20Mounting%20Instructions.pdf",
+    "videoUtilisateur": "tablea 3D.mp4"
+  },
+  "limites": [
+    "Maillage de visualisation : cotes AABB, jeux, tolérances et détails masqués non homologués.",
+    "Couleurs calibrées visuellement, textures non reprises.",
+    "Visserie GLB partielle ; les quantités de montage sont celles de la notice.",
+    "L’actionneur est un groupe d’éclatement, sans rig interne de course.",
+    "La commande dépasse le plateau en Z dans le maillage.",
+    "Les blocs de visserie P12 regroupent plusieurs positions et ne constituent pas une seule pièce réelle."
+  ]
+}
