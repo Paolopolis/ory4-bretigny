@@ -85,6 +85,7 @@
     if (key && table[key]) n.setAttribute(name, table[key]);
   });
 
+
   /* ------------------------- sections masquées --------------------------- */
   if (Array.isArray(C.hide)) {
     C.hide.forEach(id => {
@@ -288,5 +289,31 @@
   document.addEventListener('DOMContentLoaded', () => {
     sweepActors();
     retouch();
+    traduireAttributs();
+  window.addEventListener('load', () => { traduireAttributs(); setTimeout(traduireAttributs, 300); });
   }, { once: true });
+
+  /* Traduction des attributs, appelée APRÈS le rendu d'app.js : les cartes,
+     les scénarios et les graphiques créent leurs aria-label à ce moment-là. */
+  /* app.js enregistre son propre DOMContentLoaded APRÈS ce fichier : ses cartes
+     et ses graphiques n'existent pas encore quand on arrive ici. On repasse
+     une fois la page chargée, puis une seconde fois après le premier rendu. */
+  function traduireAttributs() {
+    if (lang !== 'en' || !C.ui || !C.ui.strings) return;
+    const T = C.ui.strings;
+    document.querySelectorAll('[aria-label]').forEach(n => {
+      const v = n.getAttribute('aria-label');
+      if (T[v]) n.setAttribute('aria-label', T[v]);
+    });
+    document.querySelectorAll('img[alt]').forEach(n => {
+      const v = n.getAttribute('alt');
+      if (T[v]) n.setAttribute('alt', T[v]);
+    });
+    document.querySelectorAll('[data-i18n-attr]').forEach(n => {
+      const name = n.dataset.i18nAttr;
+      const v = n.getAttribute(name);
+      if (T[v]) n.setAttribute(name, T[v]);
+    });
+  }
+  traduireAttributs();
 })();
