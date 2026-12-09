@@ -304,3 +304,14 @@ a[target="_blank"],
   text-align: center;
   justify-content: center;
 }
+
+/* ═══ 9. Impression : les photos et la 3D ═══
+   Mesuré sur le PDF : sans défilement préalable, `loading="lazy"` laissait
+   des cadres vides (3 images sur 9). On force le chargement en média print. */
+@media print {
+  img[loading="lazy"] { content-visibility: visible !important; }
+  figure figcaption { break-before: avoid; }
+  h2, h3 { break-after: avoid; }
+  tr, .card, .fr { break-inside: avoid; }
+  section.seq { break-inside: auto; }
+}
