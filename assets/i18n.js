@@ -75,6 +75,16 @@
   }
   sweep(document);
 
+
+  /* Attributs traduisibles (titre d'iframe, aria-label) : même mécanique,
+     la valeur française sert de clé dans ui.strings. */
+  document.querySelectorAll('[data-i18n-attr]').forEach(n => {
+    const name = n.dataset.i18nAttr;
+    const key = n.getAttribute(name);
+    const table = (C.ui && C.ui.strings) || {};
+    if (key && table[key]) n.setAttribute(name, table[key]);
+  });
+
   /* ------------------------- sections masquées --------------------------- */
   if (Array.isArray(C.hide)) {
     C.hide.forEach(id => {

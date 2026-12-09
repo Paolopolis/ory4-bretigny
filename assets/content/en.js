@@ -203,8 +203,8 @@ window.ORY4_CONTENT.en = {
   },
 
   s12: {
-    title: 'Decisions, points to freeze and annexes',
-    lead: 'Points to freeze before signature, available tools, and what everyone must remember.',
+    title: 'Decisions, site rules and annexes',
+    lead: 'The enforceable site rules, the annexes the field team needs, the glossary and answers to common questions.',
     freezeTitle: 'Points to freeze before signature',
     freeze: [
       { t: '"Cab management" terminology', d: 'Confirm "cabinet layout / cabinet management" with the Amazon ORY4 business team.' },

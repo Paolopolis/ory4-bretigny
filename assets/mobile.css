@@ -41,7 +41,8 @@ a[href$="#w400-frame"], a[target="_blank"], .sc-panel a, #annexes a {
   table.raci th:nth-child(2), table.raci td:nth-child(2) {
     position: sticky; left: 0; background: #fff; z-index: 2;
   }
-  table.raci tr.raci-fam td { position: sticky; left: 0; }
+  /* La ligne de famille n'est jamais figée : elle porte un colspan. */
+  table.raci tr.raci-fam td { position: static; }
 
   /* Tableaux à libellés : la première colonne reste lisible. */
   table td[data-label], table th[data-label] { font-size: .84rem; }
@@ -150,4 +151,24 @@ a[href$="#w400-frame"], a[target="_blank"], .sc-panel a, #annexes a {
   section.seq { padding-top: 40px !important; padding-bottom: 34px !important; }
   section.seq .eyebrow { margin-bottom: 14px; }
   h2.seq-t { margin-bottom: 14px; }
+}
+
+/* La ligne de famille du RACI porte un colspan="8" : la règle de styles.css
+   la passe en display:block et le titre s'empile verticalement.
+   Mesuré : 47 px × 480 px au lieu de 693 × 40. Ici on rétablit la cellule. */
+@media (max-width: 767px) {
+  .tbl-wrap .raci tbody tr.raci-fam td,
+  table.raci tbody tr.raci-fam td,
+  #raci table tbody tr.raci-fam td {
+    display: table-cell !important;
+    width: auto !important;
+    position: static !important;
+    white-space: normal !important;
+    padding: 8px 10px !important;
+    border-top: 1px solid #D9DEE4 !important;
+  }
+  #raci table tbody tr.raci-fam td .raci-count {
+    display: inline-block; margin-left: 8px; float: none;
+  }
+  .langbar a, #rolebar .rl { min-width: 44px; }
 }

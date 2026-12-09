@@ -116,6 +116,18 @@
     'Propreté': 'Cleanliness',
     'Cab management ORY4': 'ORY4 cab management',
 
+    /* restes signalés par la revue desktop */
+    'Oui': 'Yes',
+    '/ j': '/ day',
+    'Escalade 3x8': '3-shift escalation',
+    'Blocage': 'Blockage',
+    'Blocages hors horaires': 'Blockages outside hours',
+    '10 à 20 tables et zone disponible': '10 to 20 tables and zone available',
+    'Vue 3D interactive de la table élévatrice WFI W400 : éclatement, pièces, visserie':
+      'Interactive 3D view of the WFI W400 lifting table: exploded parts and fasteners',
+    'Workbench réglable en hauteur': 'Height-adjustable workbench'
+,
+
     '12 points de contrôle': '12 control points',
     ': jeu de photos de référence à joindre, confirmé par écrit par Ops.':
       ': reference photo set to attach, confirmed in writing by Ops.',

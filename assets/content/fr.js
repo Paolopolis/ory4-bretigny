@@ -105,11 +105,11 @@ window.ORY4_CONTENT.fr = {
 
   s8: {
     title: 'Standards visuels et référence 3D',
-    lead: 'Table W400 : Workbench réglable en hauteur, plateau stratifié, montée en hauteur. Le fournisseur propose une vue éclatée interactive : on tourne, on zoome, on clique une pièce pour ouvrir sa fiche.',
+    lead: 'Table W400 : table de travail réglable en hauteur, plateau stratifié, montée en hauteur. Le fournisseur propose une vue éclatée interactive : on tourne, on zoome, on clique une pièce pour ouvrir sa fiche.',
     specsTitle: 'Fiche technique',
     specs: [
       ['Modèle', 'W400'],
-      ['Type', 'Workbench réglable en hauteur'],
+      ['Type', 'Table de travail réglable en hauteur'],
       ['Vue éclatée', 'WFI 400-16060-01'],
       ['Plateau', '1 600 × 600 × 24 mm'],
       ['Charge', '400 kg'],
@@ -118,7 +118,7 @@ window.ORY4_CONTENT.fr = {
     specsNote: 'Hauteur réglable ; plage exacte et implantation à relever sur site. Ce visuel illustre la table, il ne vaut pas plan contractuel.',
     cardCabTitle: 'Table W400',
     cardCabList: [
-      'Modèle : W400 — Workbench réglable en hauteur (WFI AB, Gnosjö, SE). Vue éclatée : WFI 400-16060-01.',
+      'Modèle : W400 — table de travail réglable en hauteur (WFI AB, Gnosjö, SE). Vue éclatée : WFI 400-16060-01.',
       'Plateau 1 600 × 600 × 24 mm, charge 400 kg (source : vue 3D du fournisseur, absente de la note v1.0).',
       'Hauteur réglable ; plage exacte et implantation à relever sur site.'
     ],
@@ -131,7 +131,7 @@ window.ORY4_CONTENT.fr = {
     ],
     cabNote: 'Cab management ORY4 : jeu de photos de référence à joindre, confirmé par écrit par Ops.',
     view3dLabel: 'Référence 3D',
-    view3dTitle: 'WFI W400 — Workbench réglable en hauteur',
+    view3dTitle: 'WFI W400 — table de travail réglable en hauteur',
     view3dTag: 'W400 · 400-16060-01',
     view3dHelp: 'Glisser pour tourner, molette pour zoomer, cliquer une pièce pour ouvrir sa fiche.',
     view3dOpen: 'Ouvrir la vue 3D du fournisseur',
@@ -199,7 +199,7 @@ window.ORY4_CONTENT.fr = {
   },
 
   s12: {
-    title: 'Décisions, points à figer et annexes',
+    title: 'Décisions, règles de site et annexes',
     lead: 'Les règles de site opposables, les annexes utiles au terrain, le glossaire et les réponses aux questions courantes.',
     freezeTitle: 'Points à figer avant signature',
     freeze: [
