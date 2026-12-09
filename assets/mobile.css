@@ -142,3 +142,12 @@ a[href$="#w400-frame"], a[target="_blank"], .sc-panel a, #annexes a {
   .pres-banner-line { color: #232F3E; }
   .pres-banner-sub { color: #37475A; }
 }
+
+/* Sur un écran de 844 px de haut, 132 px de réserve en haut et 108 px en bas
+   font plus d'un quart d'écran vide entre deux sections. On garde la respiration,
+   à l'échelle du pouce. */
+@media (max-width: 767px) {
+  section.seq { padding-top: 40px !important; padding-bottom: 34px !important; }
+  section.seq .eyebrow { margin-bottom: 14px; }
+  h2.seq-t { margin-bottom: 14px; }
+}
