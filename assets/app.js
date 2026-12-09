@@ -293,7 +293,10 @@
     });
   }
   function renderOpenPoints() {
+    /* Le bloc « Points à figer » a été retiré à la demande du client : sans
+       conteneur, la fonction ne fait rien plutôt que de casser tout le rendu. */
     const host = $('#openPoints');
+    if (!host) return;
     const wrap = el('div', 'ck'); wrap.id = 'open-ck';
     D.OPEN_POINTS.forEach(p => {
       const l = el('label', '');

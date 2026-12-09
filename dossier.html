@@ -1,18 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<meta charset="utf-8">
 <script>
-/* Garde de la page : ouverte sans le code, elle renvoie à la porte. */
 (function () {
-  try {
-    if (sessionStorage.getItem('ory4_auth') !== '1') {
-      location.replace('index.html' + location.search);
-    }
-  } catch (e) { location.replace('index.html' + location.search); }
+  try { if (sessionStorage.getItem('ory4_auth') !== '1') location.replace('index.html' + location.search); }
+  catch (e) { location.replace('index.html' + location.search); }
 })();
 </script>
 
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ORY4 Brétigny — Décision & coopération | Marchmont × Amazon</title>
 <meta name="description" content="Parcours de décision et de coopération opérationnelle pour le remplacement des tables de préparation Amazon ORY4 Brétigny par Marchmont.">
@@ -22,6 +18,7 @@
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/presentation.css">
 <link rel="stylesheet" href="assets/i18n.css">
+<link rel="stylesheet" href="assets/mobile.css">
 <script type="importmap">
 {
   "imports": {
@@ -48,8 +45,8 @@
     <nav class="langbar" id="langbar" aria-label="Langue et variante">
       <a href="?lang=fr&amp;photos=1" data-lang="fr">FR</a>
       <a href="?lang=en&amp;photos=1" data-lang="en">EN</a>
-      <a href="?lang=fr&amp;photos=0" data-lang="fr" data-nophoto="1">FR sans photo</a>
-      <a href="?lang=en&amp;photos=0" data-lang="en" data-nophoto="1">EN no photo</a>
+      <a href="?lang=fr&amp;photos=0" data-lang="fr" data-nophoto="1" class="lb-wide">FR sans photo</a>
+      <a href="?lang=en&amp;photos=0" data-lang="en" data-nophoto="1" class="lb-wide">EN no photo</a>
     </nav>
   </div>
   <div id="rolebar" role="group" aria-label="Filtrer selon mon rôle"></div>
@@ -622,16 +619,8 @@
   <h2 class="seq-t" data-i18n="s12.title">Engager le <em>plan d’actions daté</em> et lever les réserves</h2>
   <p class="lede" data-i18n="s12.lead">Ce qui reste à décider, ce qui reste à figer, et où trouver les annexes utiles au terrain.</p>
 
-  <div class="grid g2" style="margin-top:28px;align-items:start">
-    <div>
-      <h3 class="blk-h">Points à figer avant signature</h3>
-      <div id="openPoints"></div>
-    </div>
-    <div>
-      <h3 class="blk-h">Règles de site non négociables</h3>
-      <div id="rules"></div>
-    </div>
-  </div>
+  <h3 class="blk-h">Règles de site non négociables</h3>
+  <div id="rules"></div>
 
   <h3 class="blk-h2 detail-only">Annexes dynamiques</h3>
   <div class="grid g2" style="align-items:start" id="annexes"></div>

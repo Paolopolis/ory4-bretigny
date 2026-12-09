@@ -200,7 +200,7 @@ window.ORY4_CONTENT.fr = {
 
   s12: {
     title: 'Décisions, points à figer et annexes',
-    lead: 'Points à figer avant signature, outils à disposition, et ce que chacun doit retenir.',
+    lead: 'Les règles de site opposables, les annexes utiles au terrain, le glossaire et les réponses aux questions courantes.',
     freezeTitle: 'Points à figer avant signature',
     freeze: [
       { t: 'Terminologie « cab management »', d: 'Confirmer « cabinet layout / cabinet management » auprès du métier Amazon ORY4.' },

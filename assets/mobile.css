@@ -1,0 +1,144 @@
+/* ORY4 — socle mobile. Chargé en dernier : il ne touche pas au desktop
+   au-delà de 767 px, sauf les zones tactiles (utiles partout).
+
+   Mesuré le 09/12 sur le site en ligne, iPhone 390 et 360 px :
+   cases à cocher 18×18, onglets de scénario qui sortent de l'écran,
+   matrice RACI de 731 px dans une page de 390, lien « plein écran » à 16 px de haut.
+*/
+
+/* 1. Zones tactiles : 44 px minimum, partout. La case garde sa taille
+   visuelle, c'est sa cible qui grandit. */
+.ck label, label:has(> input[type="checkbox"]), label:has(> input[type="radio"]) {
+  min-height: 44px;
+  align-items: center;
+}
+.ck input, input[type="checkbox"], input[type="radio"] {
+  width: 20px; height: 20px; flex: none;
+}
+.ck label { min-height: 48px; }
+a[href$="#w400-frame"], a[target="_blank"], .sc-panel a, #annexes a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* 2. Sous 768 px seulement */
+@media (max-width: 767px) {
+
+  /* La page ne défile jamais de côté ; ce qui est large défile dans sa boîte. */
+  html, body { overflow-x: hidden; }
+
+  /* Onglets de scénario : une ligne qui défile, jamais rognée par le parent. */
+  .tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .tabs button { flex: none; min-height: 44px; padding: 12px 16px; }
+
+  /* Matrice RACI : elle se parcourt horizontalement dans sa carte. */
+  /* La matrice est large : c'est son conteneur qui défile, jamais la page. */
+  #raci { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; display: block; }
+  .tbl-wrap, .viz-holder { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  #raci table, table.raci { min-width: 640px; }
+  /* Colonne d'activité figée : on ne perd jamais le nom de la ligne. */
+  table.raci th:nth-child(2), table.raci td:nth-child(2) {
+    position: sticky; left: 0; background: #fff; z-index: 2;
+  }
+  table.raci tr.raci-fam td { position: sticky; left: 0; }
+
+  /* Tableaux à libellés : la première colonne reste lisible. */
+  table td[data-label], table th[data-label] { font-size: .84rem; }
+
+  /* Titres : plus de débordement possible, et la hauteur suit le contenu. */
+  h1, h2, h3, h4, .seq-t { overflow-wrap: anywhere; hyphens: auto; }
+  h2.seq-t { font-size: clamp(1.6rem, 7.2vw, 2.2rem); line-height: 1.14; }
+
+  /* Grilles : une colonne par défaut, deux quand c'est vraiment court. */
+  .grid.g2, .grid.g3, .grid.g4 { grid-template-columns: 1fr; }
+  .grid.g4 > .card.stat, .grid.g2 > .card { width: 100%; }
+
+  /* Le bandeau de présentation respire, sans logo chassé hors cadre. */
+  .pres-hero-txt { padding: 22px 18px; }
+  .pres-banner-line { font-size: clamp(1.35rem, 6.4vw, 1.9rem); line-height: 1.16; }
+  .pres-logos img { max-width: 42vw; height: auto; }
+
+  /* Barre des rôles : elle défile, le dernier rôle reste atteignable. */
+  #rolebar { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 6px; overflow: visible; }
+  /* Les noms de rôle sont longs : ils passent à la ligne dans leur case,
+     plutôt que d'être coupés ou de déborder de la grille. */
+  #rolebar .rl {
+    min-width: 0; font-size: .72rem; padding: 8px 8px; line-height: 1.25;
+    white-space: normal !important; flex: 1 1 auto; aspect-ratio: auto;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    overflow-wrap: anywhere;
+  }
+  #rolebar .rl { flex: none; min-height: 44px; }
+
+  /* Barre de défilement d'étape : ne recouvre plus le contenu. */
+  #stepbar { max-width: calc(100vw - 24px); }
+  body { padding-bottom: 96px; }
+  #stepbar { pointer-events: none; bottom: 8px; opacity: .95; }
+
+  /* Simulateur : ses boutons passent à la ligne. */
+  #scTabs, .sc-tabs { flex-wrap: wrap; }
+
+  /* La 3D et ses commandes restent accessibles au doigt. */
+  .viewer-frame, .viewer-wrap { max-width: 100%; }
+  .vctl button { min-width: 44px; min-height: 44px; }
+}
+
+/* 3. Confort natif : pas de zoom involontaire au focus, pas de flash gris. */
+@media (max-width: 767px) {
+  input, select, textarea { font-size: 16px; }
+  button, a, label, summary { -webkit-tap-highlight-color: rgba(255,153,0,.18); }
+  button, .rl, .tabs button { touch-action: manipulation; }
+}
+
+/* 4. Impression et mouvement réduit inchangés. */
+@media print {
+  .tabs { overflow: visible; }
+  #raci table, table.raci { min-width: 0; }
+}
+
+/* Le bandeau supérieur reste dans son cadre : marque tronquée proprement,
+   contrôles alignés, aucune pastille qui sort de la page à droite. */
+@media (max-width: 767px) {
+  #hdr .hdr-in { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  #hdr .brand { min-width: 0; flex: 1 1 auto; }
+  #hdr .brand b, #hdr .brand em { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #hdr .brand em { display: none; }            /* le sous-titre tient sur desktop */
+  .modes { flex: 0 0 auto; order: 2; }
+  .langbar { order: 3; flex-wrap: wrap; gap: 4px; flex: 1 1 100%; padding-right: 0; }
+  /* Les deux variantes « sans photo » restent accessibles en bas de page :
+     le bandeau mobile ne porte que la langue, pour rester lisible. */
+  .langbar a.lb-wide { display: none; }
+  .pres-to-photos { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 0; }
+  .pres-to-photos a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid var(--rule); border-radius: 6px; }
+
+  .langbar a { padding: 8px 9px; font-size: .8rem; white-space: nowrap; }
+  #rolebar { order: 4; width: 100%; }
+  #rolebar .rl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #hdr { position: static; }          /* libère la barre d'étape et le bas de page */
+  #stepbar { top: auto; bottom: 12px; }
+  #stepbar { max-width: 100%; }
+}
+
+/* Le bouton revient sous le doigt, et le bandeau de présentation ne laisse
+   plus un bloc vide au-dessus du titre. */
+@media (max-width: 767px) {
+  #hdr .hdr-in { position: relative; }
+  .langbar { padding-right: 96px; }
+  .pres-hero { min-height: 0; }
+  .pres-hero-txt { margin-top: 0; padding-top: 26px; }
+}
+
+/* Le bandeau garde sa photo : on ne remplace pas le visuel par un aplat.
+   Seule la réserve haute est supprimée, et le titre reprend sa couleur. */
+@media (max-width: 767px) {
+  .pres-hero-bg { display: block; }
+  .pres-hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+  .pres-hero { background: transparent; min-height: 0; }
+  .pres-hero-txt {
+    background: linear-gradient(180deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.90) 72%, rgba(255,255,255,.72) 100%);
+    border-radius: 0 0 12px 12px;
+  }
+  .pres-banner-line { color: #232F3E; }
+  .pres-banner-sub { color: #37475A; }
+}
