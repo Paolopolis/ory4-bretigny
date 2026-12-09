@@ -116,6 +116,9 @@ a[target="_blank"],
   /* barre d'étape : en bas, allégée, jamais bloquante */
   #stepbar {
     max-width: calc(100vw - 24px);
+    top: auto;            /* sinon `top` ET `bottom` s'appliquent : la barre
+                             s'étirait de 139 px jusqu'en bas (697 px mesurés) */
+    right: 12px;
     bottom: 8px;
     pointer-events: none;
     opacity: .95;
