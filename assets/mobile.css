@@ -74,7 +74,7 @@ a[href$="#w400-frame"], a[target="_blank"], .sc-panel a, #annexes a {
   /* Barre de défilement d'étape : ne recouvre plus le contenu. */
   #stepbar { max-width: calc(100vw - 24px); }
   body { padding-bottom: 96px; }
-  #stepbar { pointer-events: none; bottom: 8px; opacity: .95; }
+  #stepbar { pointer-events: none; bottom: 8px; opacity: .95; box-shadow: 0 6px 22px rgba(35,47,62,.22); }
 
   /* Simulateur : ses boutons passent à la ligne. */
   #scTabs, .sc-tabs { flex-wrap: wrap; }
