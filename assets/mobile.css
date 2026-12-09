@@ -91,26 +91,39 @@ a[target="_blank"],
   .langbar a.lb-wide { display: none; }
 
   /* rôles : grille à deux colonnes, libellés qui passent à la ligne */
+  /* Les cases suivent la gouttière du texte (28 px) et forment une grille
+     régulière : même largeur, même hauteur, mêmes marges internes. */
   #rolebar {
     order: 4;
     width: 100%;
+    margin: 12px 0 4px;
+    /* 28 px de chaque côté, comme le texte ; !important car une règle de
+       styles.css pose 72 px de marge droite sous 900 px (réservée au défilement
+       horizontal, qui n'existe plus ici). */
+    padding: 0 28px !important;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;   /* toutes les rangées de la même hauteur */
+    gap: 10px;
     overflow: visible;
   }
   #rolebar .rl {
     min-width: 0;
-    min-height: 48px;
-    padding: 8px;
-    font-size: .72rem;
-    line-height: 1.25;
+    min-height: 56px;
+    height: 100%;
+    align-self: stretch;
+    padding: 10px 12px;
+    font-size: .74rem;
+    line-height: 1.3;
     white-space: normal;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    hyphens: none;   /* « Mana-ger » coupé au tiret : on préfère un retour à la ligne */
+    border-radius: 10px;
+    margin: 0 !important;  /* styles.css pose 8 px de marge droite sur le dernier */
   }
 
   /* barre d'étape : en bas, allégée, jamais bloquante */
@@ -214,7 +227,7 @@ a[target="_blank"],
   .tbl-wrap th, .tbl-wrap td {
     word-break: normal;
     overflow-wrap: break-word;
-    hyphens: auto;
+    hyphens: none;   /* « Mana-ger » coupé au tiret : on préfère un retour à la ligne */
     padding: 4px 6px !important;
   }
   .tbl-wrap { font-size: 8.5pt; }
