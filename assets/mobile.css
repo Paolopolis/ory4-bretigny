@@ -289,3 +289,18 @@ a[target="_blank"],
   .pres-block { margin-top: 20px !important; }
   .pres-h { font-size: 1.15rem !important; margin-bottom: 10px !important; }
 }
+
+/* ═══ 8. Le voile du sélecteur suit la case, à toutes les largeurs ═══
+   Le voile est posé à 50 % en dur. Sur desktop les deux libellés n'ont pas
+   la même longueur (« Présentation » 122 px, « Dossier complet » 147 px) :
+   mesuré, le voile débordait de 11 px du bouton actif. On égalise les deux
+   cases par une grille, et le 50 % redevient exact. */
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.modes button {
+  min-width: 0;
+  text-align: center;
+  justify-content: center;
+}
